@@ -1,0 +1,11 @@
+id_service,categoria,metrica_atipica,valor_observado,mediana_grupo,interpretacion_negocio
+H15,Generación + Mora extrema,injec_total / facturas_vencidas,917.6 kWh iny. | 14 fact. venc. (453d),0.0 kWh iny. | 1 fact. venc.,Único autogenerador solar del dataset; acumula 14 facturas vencidas y 85.4% de exceso reactivo.
+H22,Penalización reactiva (CREG),pct_multa_reactiva en factura,41.5% de la factura,6.8%,Sobrecosto severo por factor multiplicador M en energía reactiva; palanca inmediata de ahorro.
+H15,Penalización reactiva (CREG),pct_multa_reactiva en factura,39.7% de la factura,6.8%,Sobrecosto severo por factor multiplicador M en energía reactiva; palanca inmediata de ahorro.
+H13,Pico extremo de potencia,cons_max / ia_max,2.81 kWh/h (Ia máx 23.7 A),1.36 kWh/h,Demanda puntual muy alta (cargas resistivas/motores de arranque alto); riesgo en hora pico.
+H02,Hábito horario atípico,pct_consumo_madrugada (00–05h),36.7% en madrugada,16.3%,"Consumo nocturno inusualmente alto (posible equipo continuo, climatización o actividad nocturna)."
+H02,Error/Anomalía de registro,platform_payments (PSE),"$22,286,630 COP","$160,235 COP",Valor de transacción PSE desproporcionado (~265x la factura); requiere limpieza antes de modelar.
+H09,Error/Anomalía de registro,platform_payments (PSE),"$22,286,630 COP","$160,235 COP",Valor de transacción PSE desproporcionado (~265x la factura); requiere limpieza antes de modelar.
+H11,Error/Anomalía de registro,platform_payments (PSE),"$22,286,630 COP","$160,235 COP",Valor de transacción PSE desproporcionado (~265x la factura); requiere limpieza antes de modelar.
+H17,Error/Anomalía de registro,platform_payments (PSE),"$22,286,630 COP","$160,235 COP",Valor de transacción PSE desproporcionado (~265x la factura); requiere limpieza antes de modelar.
+"H15, H18, H20",Arquitectura eléctrica,Voltaje Va ~220–240V (Vb = 0),Va prom: 228.4 V,Bifásico ~118V / 118V,3 hogares operan en acometida monofásica 220V; no confundir Vb=0 con falla de medición.

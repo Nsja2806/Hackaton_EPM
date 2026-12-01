@@ -1,0 +1,71 @@
+{
+  "config_experimento": {
+    "horizonte": 24,
+    "emb_dim": 6,
+    "stride_train": 12,
+    "stride_eval": 24,
+    "batch_size": 512,
+    "max_epochs": 12,
+    "patience": 3,
+    "lr_inicial": 0.0025,
+    "weight_decay": 0.0001,
+    "peso_loss_cons": 0.7,
+    "peso_loss_react": 0.3,
+    "fecha_fin_train": "2026-06-30 23:00:00",
+    "fecha_fin_val": "2026-08-15 23:00:00",
+    "semilla": 42
+  },
+  "mejor_config": {
+    "lookback": 96,
+    "hidden_size": 64,
+    "dropout": 0.1
+  },
+  "mapa_hogar_id": {
+    "H01": 0,
+    "H02": 1,
+    "H03": 2,
+    "H04": 3,
+    "H05": 4,
+    "H06": 5,
+    "H07": 6,
+    "H08": 7,
+    "H09": 8,
+    "H10": 9,
+    "H11": 10,
+    "H12": 11,
+    "H13": 12,
+    "H14": 13,
+    "H15": 14,
+    "H16": 15,
+    "H17": 16,
+    "H18": 17,
+    "H19": 18,
+    "H20": 19,
+    "H21": 20,
+    "H22": 21
+  },
+  "features": [
+    "cons",
+    "reactive_in",
+    "reactive_cap",
+    "reactive_ex",
+    "injec",
+    "cons_roll24_mean",
+    "cons_roll24_std",
+    "cons_roll168_mean",
+    "react_roll24_mean",
+    "sin_hora",
+    "cos_hora",
+    "sin_dow",
+    "cos_dow",
+    "sin_mes",
+    "cos_mes",
+    "es_finde",
+    "es_prosumer",
+    "es_monofasico_220v"
+  ],
+  "scale_targets": {
+    "cons": 0.16232776257381004,
+    "reactive_ex": 0.036334644865210264
+  }
+}
