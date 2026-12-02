@@ -1,0 +1,2598 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Energía Resiliente · Dashboard Ejecutivo de Pitch | EPM 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Paleta corporativa ecotech estricta */
+      --forest: #2E7D32;
+      --forest-deep: #1B4D2E;
+      --teal: #0D7377;
+      --epm-blue: #006EB6;
+      --sky: #2684C5;
+      --lime: #82B926;
+      --emerald: #1B9C5E;
+      --energy-yellow: #F2B705;
+      --alert-coral: #D9532F;
+
+      /* Fondos y neutros */
+      --bg-page: #F7F7F5;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #EFF3F0;
+      --border-soft: rgba(26, 36, 33, 0.08);
+      --border-mid: rgba(26, 36, 33, 0.14);
+
+      /* Textos */
+      --text-primary: #1A2421;
+      --text-secondary: #5A6562;
+      --text-white: #FFFFFF;
+
+      /* Degradados y sombras */
+      --grad-main: linear-gradient(135deg, #2E7D32 0%, #0D7377 52%, #006EB6 100%);
+      --grad-line: linear-gradient(90deg, #2E7D32 0%, #0D7377 52%, #006EB6 100%);
+      --shadow-card: 0 10px 30px -12px rgba(27, 77, 46, 0.09), 0 2px 8px -2px rgba(26, 36, 33, 0.04);
+      --shadow-card-hover: 0 18px 38px -12px rgba(13, 115, 119, 0.16), 0 4px 12px -2px rgba(26, 36, 33, 0.06);
+      --shadow-hero: 0 24px 54px -16px rgba(0, 110, 182, 0.28);
+
+      --radius-card: 22px;
+      --radius-hero: 24px;
+      --radius-pill: 9999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Barra de progreso superior */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--grad-line);
+      z-index: 1000;
+      transition: width 0.1s linear;
+    }
+
+    /* Navegación superior limpia */
+    .top-nav {
+      position: sticky;
+      top: 12px;
+      z-index: 900;
+      max-width: 1240px;
+      margin: 14px auto 0;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(26, 36, 33, 0.07);
+      border-radius: var(--radius-pill);
+      box-shadow: 0 8px 26px -10px rgba(27, 77, 46, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--grad-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: 0 6px 14px -4px rgba(13, 115, 119, 0.4);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+      background: rgba(13, 115, 119, 0.08);
+    }
+
+    .nav-link.active {
+      color: #fff;
+      background: var(--grad-main);
+      box-shadow: 0 4px 12px -3px rgba(0, 110, 182, 0.35);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--grad-main);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 6px 16px -6px rgba(0, 110, 182, 0.45);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px -6px rgba(0, 110, 182, 0.55);
+    }
+
+    /* Contenedor principal */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    section {
+      margin-top: 64px;
+      scroll-margin-top: 90px;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      position: relative;
+      background: var(--grad-main);
+      border-radius: var(--radius-hero);
+      padding: 46px 46px 42px;
+      color: var(--text-white);
+      overflow: hidden;
+      box-shadow: var(--shadow-hero);
+    }
+
+    /* Círculos grandes translúcidos en las esquinas */
+    .hero-circle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.03) 72%);
+    }
+
+    .hero-circle-1 {
+      width: 420px;
+      height: 420px;
+      top: -170px;
+      right: -110px;
+    }
+
+    .hero-circle-2 {
+      width: 300px;
+      height: 300px;
+      bottom: -150px;
+      left: -90px;
+      background: radial-gradient(circle at center, rgba(130, 185, 38, 0.22) 0%, rgba(255,255,255,0.02) 72%);
+    }
+
+    .hero-circle-3 {
+      width: 210px;
+      height: 210px;
+      top: 38%;
+      right: 22%;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .hero-silhouette {
+      position: absolute;
+      right: 24px;
+      bottom: 0;
+      width: 420px;
+      max-width: 55%;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .pill-badge-light {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      color: #FFFFFF;
+      backdrop-filter: blur(8px);
+    }
+
+    .pill-badge-soft {
+      background: rgba(13, 115, 119, 0.08);
+      border: 1px solid rgba(13, 115, 119, 0.20);
+      color: var(--teal);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 0 4px rgba(130, 185, 38, 0.28);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-title {
+      font-size: clamp(1.9rem, 3.4vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      max-width: 790px;
+      margin-top: 18px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.90);
+      max-width: 720px;
+      margin-top: 14px;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    /* Botones CTA redondeados */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-white {
+      background: #FFFFFF;
+      color: var(--text-primary);
+      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.22);
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -6px rgba(0, 0, 0, 0.28);
+    }
+
+    .btn-ghost-white {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-ghost-white:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .btn-grad {
+      background: var(--grad-main);
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px -8px rgba(0, 110, 182, 0.5);
+    }
+
+    .btn-grad:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -6px rgba(0, 110, 182, 0.6);
+    }
+
+    /* KPIs dentro del Hero */
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 34px;
+    }
+
+    .hero-kpi {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 20px;
+      padding: 20px 20px 18px;
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .hero-kpi:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.17);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.84);
+      margin-bottom: 6px;
+    }
+
+    .kpi-figure {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-number {
+      font-size: clamp(1.85rem, 2.6vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .kpi-unit {
+      font-size: 0.95rem;
+      font-weight: 400;
+      opacity: 0.88;
+    }
+
+    .kpi-note {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+
+    /* Encabezados de sección con línea redondeada en degradado */
+    .section-header {
+      margin-bottom: 26px;
+    }
+
+    .section-bar {
+      width: 52px;
+      height: 5px;
+      border-radius: var(--radius-pill);
+      background: var(--grad-line);
+      margin-bottom: 14px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      max-width: 780px;
+      margin-top: 8px;
+    }
+
+    /* Tarjetas secundarias blancas */
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+      transition: box-shadow 0.22s ease, transform 0.22s ease;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .card-subtitle {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Tarjeta Hero Secundaria (con degradado y círculos) */
+    .gradient-card {
+      position: relative;
+      background: var(--grad-main);
+      color: #FFFFFF;
+      border-radius: var(--radius-hero);
+      padding: 30px 32px;
+      overflow: hidden;
+      box-shadow: var(--shadow-hero);
+    }
+
+    .gradient-card .hero-circle-s1 {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      top: -95px;
+      right: -65px;
+      background: rgba(255, 255, 255, 0.11);
+      pointer-events: none;
+    }
+
+    .gradient-card .hero-circle-s2 {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      bottom: -85px;
+      left: -55px;
+      background: rgba(130, 185, 38, 0.18);
+      pointer-events: none;
+    }
+
+    .gradient-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Grillas utilitarias */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-12-8 {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    /* Badges de Semáforo ICE */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .status-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .status-good {
+      background: rgba(27, 156, 94, 0.12);
+      color: #137043;
+      border-color: rgba(27, 156, 94, 0.28);
+    }
+    .status-good .dot { background: var(--emerald); }
+
+    .status-warn {
+      background: rgba(242, 183, 5, 0.16);
+      color: #7D5B00;
+      border-color: rgba(242, 183, 5, 0.42);
+    }
+    .status-warn .dot { background: var(--energy-yellow); }
+
+    .status-alert {
+      background: rgba(217, 83, 47, 0.12);
+      color: #A63316;
+      border-color: rgba(217, 83, 47, 0.30);
+    }
+    .status-alert .dot { background: var(--alert-coral); }
+
+    /* Flujo de solución (4 pasos del proyecto) */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .flow-step {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    .flow-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(13, 115, 119, 0.10);
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .flow-step h4 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .flow-step p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Barras horizontales de perfiles */
+    .profile-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .profile-item {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--bg-page);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .profile-item:hover {
+      background: #FFFFFF;
+      border-color: rgba(13, 115, 119, 0.22);
+      box-shadow: 0 8px 20px -10px rgba(13, 115, 119, 0.16);
+    }
+
+    .profile-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .profile-name {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .profile-count {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .profile-count span {
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .bar-track {
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(26, 36, 33, 0.08);
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .profile-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* Lista de hallazgos sorprendentes */
+    .finding-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .finding-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px;
+      border-radius: 18px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+    }
+
+    .finding-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .finding-body h4 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .finding-body p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Tarjetas del Semáforo ICE */
+    .semaforo-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .semaforo-stripe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+    }
+
+    .semaforo-big {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 14px 0 6px;
+    }
+
+    .semaforo-big .num {
+      font-size: 2.6rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .semaforo-big .unit {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    /* Pilares ICE */
+    .pillar-card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pillar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .pillar-weight {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .pillar-score {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .pillar-score span {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    /* Controles tipo segmented pill */
+    .pill-tabs {
+      display: inline-flex;
+      background: #E9ECEA;
+      padding: 5px;
+      border-radius: var(--radius-pill);
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .pill-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .pill-tab.active {
+      background: var(--grad-main);
+      color: #FFFFFF;
+      box-shadow: 0 6px 14px -4px rgba(13, 115, 119, 0.45);
+    }
+
+    /* Barra apilada animada del semáforo */
+    .stacked-bar {
+      display: flex;
+      height: 22px;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      background: #EAECEB;
+      gap: 3px;
+      padding: 3px;
+    }
+
+    .stacked-seg {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      min-width: 0;
+    }
+
+    /* Contenedor SVG responsivo + tooltip flotante */
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      margin-top: 16px;
+    }
+
+    .chart-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .chart-tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: rgba(26, 36, 33, 0.95);
+      color: #FFFFFF;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.32);
+      z-index: 2000;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      max-width: 270px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Explorador de 22 hogares */
+    .explorer-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--border-mid);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--teal);
+      color: var(--text-primary);
+    }
+
+    .filter-chip.active {
+      background: var(--grad-main);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    .table-scroll {
+      max-height: 540px;
+      overflow-y: auto;
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+    }
+
+    table.homes-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    table.homes-table thead th {
+      position: sticky;
+      top: 0;
+      background: #F2F5F3;
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      z-index: 2;
+    }
+
+    table.homes-table tbody tr {
+      cursor: pointer;
+      border-bottom: 1px solid rgba(26, 36, 33, 0.05);
+      transition: background 0.15s ease;
+    }
+
+    table.homes-table tbody tr:hover {
+      background: rgba(13, 115, 119, 0.06);
+    }
+
+    table.homes-table tbody tr.selected {
+      background: rgba(13, 115, 119, 0.12);
+    }
+
+    table.homes-table td {
+      padding: 11px 14px;
+      vertical-align: middle;
+    }
+
+    .home-id-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 28px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    /* Panel de detalle de hogar */
+    .detail-panel {
+      position: sticky;
+      top: 86px;
+    }
+
+    .mini-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .mini-stat {
+      background: var(--bg-page);
+      border-radius: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .mini-stat-label {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .mini-stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    .mini-stat-val span {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .prod-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(0, 110, 182, 0.09);
+      color: var(--epm-blue);
+      border: 1px solid rgba(0, 110, 182, 0.20);
+    }
+
+    .prod-tag.app-tag {
+      background: rgba(27, 156, 94, 0.11);
+      color: #137043;
+      border-color: rgba(27, 156, 94, 0.25);
+    }
+
+    /* Tarjeta de transparencia / piloto */
+    .pilot-box {
+      border-radius: var(--radius-card);
+      padding: 26px 28px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+    }
+
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: 14px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .check-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    /* Footer verde bosque profundo con silueta ecotech */
+    .site-footer {
+      position: relative;
+      background: var(--forest-deep);
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 84px;
+      padding: 64px 20px 36px;
+      overflow: hidden;
+    }
+
+    .footer-skyline {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: 70px;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .footer-bottom {
+      max-width: 1240px;
+      margin: 34px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    /* Responsividad */
+    @media (max-width: 1060px) {
+      .hero-kpis, .flow-grid, .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid-12-8, .explorer-layout, .footer-inner {
+        grid-template-columns: 1fr;
+      }
+      .detail-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .top-nav {
+        border-radius: 20px;
+        padding: 12px 14px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hero-card {
+        padding: 30px 22px;
+      }
+      .hero-kpis, .grid-2, .grid-3, .grid-4, .flow-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Impresión / PDF limpio para soporte del pitch */
+    @media print {
+      .top-nav, .scroll-progress, .btn-pill { display: none !important; }
+      body { background: #fff; }
+      .card, .hero-card, .gradient-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="chart-tooltip" id="tooltip"></div>
+
+  <!-- Navegación fija superior -->
+  <nav class="top-nav" aria-label="Navegación principal del pitch">
+    <a href="#resumen" class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">Mi Energía Resiliente</span>
+        <span class="brand-sub">Innóvate Grupo EPM 2026</span>
+      </div>
+    </a>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#resumen" class="nav-link active">Resumen</a>
+      <a href="#perfiles" class="nav-link">Perfiles</a>
+      <a href="#semaforo" class="nav-link">Semáforo ICE</a>
+      <a href="#nino" class="nav-link">El Niño</a>
+      <a href="#portafolio" class="nav-link">Rutas EPM</a>
+      <a href="#hogares" class="nav-link">22 Hogares</a>
+    </div>
+
+    <a href="#nino" class="nav-cta">Simulador El Niño &rarr;</a>
+  </nav>
+
+  <main class="container">
+
+    <!-- ==================== HERO BANNER ==================== -->
+    <header id="resumen" class="hero-card">
+      <div class="hero-circle hero-circle-1"></div>
+      <div class="hero-circle hero-circle-2"></div>
+      <div class="hero-circle hero-circle-3"></div>
+
+      <!-- Silueta vectorial minimalista ecotech (casas, solar, árboles, red) -->
+      <svg class="hero-silhouette" viewBox="0 0 460 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M10 148 H450" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <!-- Árboles suaves -->
+        <circle cx="52" cy="112" r="18" fill="white"/>
+        <rect x="49" y="128" width="6" height="20" fill="white"/>
+        <circle cx="82" cy="122" r="13" fill="white"/>
+        <rect x="80" y="133" width="4" height="15" fill="white"/>
+        <!-- Casa 1 con panel solar -->
+        <path d="M118 148 V98 L162 66 L206 98 V148 Z" fill="white"/>
+        <path d="M138 78 L160 62 L178 75 L156 91 Z" stroke="#1B4D2E" stroke-width="2.5" fill="rgba(130,185,38,0.85)"/>
+        <rect x="151" y="116" width="22" height="32" rx="3" fill="#0D7377"/>
+        <!-- Casa 2 moderna -->
+        <path d="M226 148 V86 L278 52 L330 86 V148 Z" fill="white"/>
+        <rect x="246" y="102" width="18" height="18" rx="3" fill="#006EB6"/>
+        <rect x="292" y="102" width="18" height="18" rx="3" fill="#006EB6"/>
+        <rect x="268" y="114" width="20" height="34" rx="3" fill="#0D7377"/>
+        <!-- Torre / energía limpia -->
+        <path d="M376 148 L392 46 L408 148 M381 112 H403 M386 80 H398 M370 72 H414 M375 96 H409" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="392" cy="36" r="10" stroke="white" stroke-width="2.5"/>
+      </svg>
+
+      <div class="hero-content">
+        <div class="hero-top">
+          <span class="pill-badge pill-badge-light">
+            <span class="pulse-dot"></span>
+            Innóvate Grupo EPM 2026 &middot; Resumen Ejecutivo para Pitch
+          </span>
+          <span class="pill-badge pill-badge-light">
+            249.450 lecturas horarias &middot; 345 facturas &middot; 22 hogares piloto
+          </span>
+        </div>
+
+        <h1 class="hero-title">
+          Convertimos los datos del medidor en rutas simples que cuidan el bolsillo y la energía del hogar
+        </h1>
+        <p class="hero-subtitle">
+          Traducimos el comportamiento eléctrico y de pagos en un semáforo fácil de entender (<strong>Vas bien!</strong>, <strong>No te confíes!</strong>, <strong>Pilas!</strong>), anticipamos el consumo del día siguiente y conectamos cada hogar con la solución exacta del portafolio EPM frente al Fenómeno de El Niño.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#nino" class="btn-pill btn-white">
+            Ver impacto ante El Niño <span>&rarr;</span>
+          </a>
+          <a href="#hogares" class="btn-pill btn-ghost-white">
+            Explorar los 22 hogares <span>&rarr;</span>
+          </a>
+        </div>
+
+        <div class="hero-kpis">
+          <div class="hero-kpi">
+            <div class="kpi-label">Ahorro energético simulado</div>
+            <div class="kpi-figure">
+              <span class="kpi-number">11,4</span>
+              <span class="kpi-unit">% menos / mes</span>
+            </div>
+            <div class="kpi-note">373,6 kWh/mes &middot; 2,24 MWh en 6 meses de El Niño</div>
+          </div>
+
+          <div class="hero-kpi">
+            <div class="kpi-label">Alivio estimado en facturas</div>
+            <div class="kpi-figure">
+              <span class="kpi-number">$3,20</span>
+              <span class="kpi-unit">M COP / 6 meses</span>
+            </div>
+            <div class="kpi-note">$533.382 COP/mes en el grupo de 22 hogares*</div>
+          </div>
+
+          <div class="hero-kpi">
+            <div class="kpi-label">Hogares en alerta «Pilas!»</div>
+            <div class="kpi-figure">
+              <span class="kpi-number">4 &rarr; 0</span>
+              <span class="kpi-unit">hogares</span>
+            </div>
+            <div class="kpi-note">18 de 22 hogares alcanzan el nivel «Vas bien!» con ruta</div>
+          </div>
+
+          <div class="hero-kpi">
+            <div class="kpi-label">Mejora promedio del ICE</div>
+            <div class="kpi-figure">
+              <span class="kpi-number">+14,7</span>
+              <span class="kpi-unit">puntos</span>
+            </div>
+            <div class="kpi-note">Sube de 63,4 pts (sin ruta) a 78,1 pts (con ruta)</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Cadena de valor resumida -->
+    <div class="flow-grid" aria-label="Cómo funciona la solución">
+      <div class="flow-step">
+        <div class="flow-num">01</div>
+        <h4>Entendemos el hogar</h4>
+        <p>Cruzamos lecturas por hora y facturas reales para identificar hábitos, picos nocturnos y pagos tardíos.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">02</div>
+        <h4>Semáforo ICE (0–100)</h4>
+        <p>Resumimos todo en una nota clara: <strong>Vas bien!</strong>, <strong>No te confíes!</strong> o <strong>Pilas!</strong>, señalando qué mejorar primero.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">03</div>
+        <h4>Anticipación inteligente</h4>
+        <p>Un modelo estima el consumo de las próximas 24 h para proyectar qué pasa si llega El Niño (+8 % consumo, +25 % tarifa).</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">04</div>
+        <h4>Ruta y portafolio a la medida</h4>
+        <p>Asignamos hasta 2 productos oficiales EPM según la necesidad real del hogar, más nuestra propuesta de App Mi ICE.</p>
+      </div>
+    </div>
+
+    <!-- ==================== SECCIÓN 1: PERFILES Y HALLAZGOS ==================== -->
+    <section id="perfiles">
+      <div class="section-header">
+        <div class="section-bar"></div>
+        <div class="section-eyebrow">1. Radiografía del consumo y pagos</div>
+        <h2 class="section-title">No todos los hogares gastan energía de la misma manera</h2>
+        <p class="section-desc">
+          Al analizar 18 meses de mediciones horarias (abril 2025 a septiembre 2026), identificamos 5 perfiles cotidianos de uso y 4 hallazgos críticos que normalmente pasan desapercibidos en una factura tradicional.
+        </p>
+      </div>
+
+      <div class="grid-12-8">
+        <!-- Tarjeta de Perfiles -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+            <div>
+              <h3 class="card-title">5 perfiles de comportamiento energético</h3>
+              <p class="card-subtitle">Agrupación exploratoria a partir de señales del medidor (sin necesidad de instalar sensores en cada aparato)</p>
+            </div>
+            <span class="pill-badge pill-badge-soft">22 hogares analizados</span>
+          </div>
+
+          <div class="profile-list" id="profileList"></div>
+        </div>
+
+        <!-- Tarjeta de 4 Hallazgos Sorprendentes -->
+        <div class="card">
+          <h3 class="card-title">4 hallazgos clave que revelan los datos</h3>
+          <p class="card-subtitle">Oportunidades concretas detectadas al cruzar medidor, cobros y fechas reales de pago</p>
+
+          <div class="finding-list">
+            <div class="finding-item">
+              <div class="finding-icon" style="background: rgba(242, 183, 5, 0.18); color:#8A6400;">41%</div>
+              <div class="finding-body">
+                <h4>Recargos silenciosos en la factura</h4>
+                <p>En <strong>H22 (41,5 %)</strong> y <strong>H15 (39,7 %)</strong> casi la mitad de la factura corresponde a penalizaciones por energía desaprovechada, frente a solo 6,8 % en un hogar típico.</p>
+              </div>
+            </div>
+
+            <div class="finding-item">
+              <div class="finding-icon" style="background: rgba(217, 83, 47, 0.14); color:#A63316;">3/10</div>
+              <div class="finding-body">
+                <h4>Pagos tardíos ocultos bajo el «al día»</h4>
+                <p>De los 10 hogares sin facturas vencidas hoy, <strong>3 suelen pagar tarde</strong>. Por ejemplo, H16 pagó el 100 % de sus facturas después del vencimiento (469 días acumulados).</p>
+              </div>
+            </div>
+
+            <div class="finding-item">
+              <div class="finding-icon" style="background: rgba(27, 156, 94, 0.14); color:#137043;">☀</div>
+              <div class="finding-body">
+                <h4>Tener paneles solares no garantiza tranquilidad</h4>
+                <p><strong>H15</strong> es el único hogar que genera e inyecta energía solar (917,6 kWh), pero concentra su compra en hora pico (31,3 %), sufre altos recargos y suma 14 facturas vencidas.</p>
+              </div>
+            </div>
+
+            <div class="finding-item">
+              <div class="finding-icon" style="background: rgba(0, 110, 182, 0.12); color:#006EB6;">✓</div>
+              <div class="finding-body">
+                <h4>Hallazgo clave de calidad de datos para EPM</h4>
+                <p>Detectamos <strong>9 contradicciones</strong> entre estado y fecha de pago, y registros atípicos en pagos PSE ($22,3 M). Limpiar y unificar la llave de factura es el paso #1 para escalar.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 2: SEMÁFORO ICE ==================== -->
+    <section id="semaforo">
+      <div class="section-header">
+        <div class="section-bar"></div>
+        <div class="section-eyebrow">2. Índice de Comportamiento Energético (ICE)</div>
+        <h2 class="section-title">Un semáforo de 0 a 100 que cualquier familia entiende al instante</h2>
+        <p class="section-desc">
+          En lugar de reportes técnicos difíciles de leer, el ICE combina cuatro aspectos cotidianos del hogar en una sola calificación clara y accionable. Hoy, el puntaje promedio es de <strong>66,6 puntos</strong> y la mayoría de los hogares está en zona de advertencia.
+        </p>
+      </div>
+
+      <!-- 3 Tarjetas de Semáforo Actual -->
+      <div class="grid-3">
+        <div class="semaforo-card">
+          <div class="semaforo-stripe" style="background: linear-gradient(90deg, #82B926, #1B9C5E);"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="status-pill status-good"><span class="dot"></span>Vas bien!</span>
+            <span style="font-size:0.8rem; font-weight:700; color:var(--text-secondary);">75 a 100 pts</span>
+          </div>
+          <div class="semaforo-big">
+            <span class="num" style="color:var(--emerald);">4</span>
+            <span class="unit">hogares (18 %)</span>
+          </div>
+          <p style="font-size:0.86rem; color:var(--text-secondary);">
+            Consumo controlado y buena disciplina general (<strong>H01, H05, H12, H18</strong>). Ideales para reconocimiento y programas comunitarios.
+          </p>
+        </div>
+
+        <div class="semaforo-card">
+          <div class="semaforo-stripe" style="background: var(--energy-yellow);"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="status-pill status-warn"><span class="dot"></span>No te confíes!</span>
+            <span style="font-size:0.8rem; font-weight:700; color:var(--text-secondary);">50 a 74 pts</span>
+          </div>
+          <div class="semaforo-big">
+            <span class="num" style="color:#B88600;">15</span>
+            <span class="unit">hogares (68 %)</span>
+          </div>
+          <p style="font-size:0.86rem; color:var(--text-secondary);">
+            Es el gran grupo mayoritario: hoy se sostienen, pero un alza de tarifas o consumo en El Niño podría desestabilizar su factura.
+          </p>
+        </div>
+
+        <div class="semaforo-card">
+          <div class="semaforo-stripe" style="background: var(--alert-coral);"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="status-pill status-alert"><span class="dot"></span>Pilas!</span>
+            <span style="font-size:0.8rem; font-weight:700; color:var(--text-secondary);">Menos de 50 pts</span>
+          </div>
+          <div class="semaforo-big">
+            <span class="num" style="color:var(--alert-coral);">3</span>
+            <span class="unit">hogares (14 %)</span>
+          </div>
+          <p style="font-size:0.86rem; color:var(--text-secondary);">
+            Atención urgente (<strong>H15, H19, H22</strong>): combinan alto consumo, recargos técnicos severos o atrasos acumulados en sus pagos.
+          </p>
+        </div>
+      </div>
+
+      <!-- Los 4 Pilares del ICE -->
+      <div class="grid-4" style="margin-top:20px;">
+        <div class="pillar-card">
+          <div>
+            <div class="pillar-top">
+              <span style="font-weight:700; font-size:0.95rem;">Salud de pago</span>
+              <span class="pillar-weight">Peso 35 %</span>
+            </div>
+            <div class="pillar-score" style="color:var(--alert-coral);">55,2 <span>/ 100 pts</span></div>
+            <div class="bar-track" style="margin:10px 0 8px;">
+              <div class="bar-fill" style="width:55.2%; background:var(--alert-coral);"></div>
+            </div>
+          </div>
+          <p style="font-size:0.81rem; color:var(--text-secondary);">
+            <strong>El punto más débil:</strong> es la prioridad #1 en <strong>7 hogares</strong>. Mide puntualidad histórica, atrasos y facturas vencidas.
+          </p>
+        </div>
+
+        <div class="pillar-card">
+          <div>
+            <div class="pillar-top">
+              <span style="font-weight:700; font-size:0.95rem;">Eficiencia de consumo</span>
+              <span class="pillar-weight">Peso 30 %</span>
+            </div>
+            <div class="pillar-score" style="color:var(--emerald);">76,7 <span>/ 100 pts</span></div>
+            <div class="bar-track" style="margin:10px 0 8px;">
+              <div class="bar-fill" style="width:76.7%; background:var(--emerald);"></div>
+            </div>
+          </div>
+          <p style="font-size:0.81rem; color:var(--text-secondary);">
+            Punto débil en <strong>6 hogares</strong> que superan el umbral subsidiado de 130 kWh/mes (promedio grupal: 149,7 kWh/mes).
+          </p>
+        </div>
+
+        <div class="pillar-card">
+          <div>
+            <div class="pillar-top">
+              <span style="font-weight:700; font-size:0.95rem;">Hábitos de horario</span>
+              <span class="pillar-weight">Peso 20 %</span>
+            </div>
+            <div class="pillar-score" style="color:var(--sky);">67,7 <span>/ 100 pts</span></div>
+            <div class="bar-track" style="margin:10px 0 8px;">
+              <div class="bar-fill" style="width:67.7%; background:var(--sky);"></div>
+            </div>
+          </div>
+          <p style="font-size:0.81rem; color:var(--text-secondary);">
+            Punto débil en <strong>6 hogares</strong>. En promedio, el 22,0 % del consumo ocurre en la hora pico nocturna (6 a 9 p.m.).
+          </p>
+        </div>
+
+        <div class="pillar-card">
+          <div>
+            <div class="pillar-top">
+              <span style="font-weight:700; font-size:0.95rem;">Calidad de energía</span>
+              <span class="pillar-weight">Peso 15 %</span>
+            </div>
+            <div class="pillar-score" style="color:var(--epm-blue);">71,3 <span>/ 100 pts</span></div>
+            <div class="bar-track" style="margin:10px 0 8px;">
+              <div class="bar-fill" style="width:71.3%; background:var(--epm-blue);"></div>
+            </div>
+          </div>
+          <p style="font-size:0.81rem; color:var(--text-secondary);">
+            Punto débil en <strong>3 hogares</strong> donde fallas en equipos o instalaciones generan cobros adicionales en la factura.
+          </p>
+        </div>
+      </div>
+
+      <!-- Evolución mensual del ICE -->
+      <div class="card" style="margin-top:22px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;">
+          <div>
+            <h3 class="card-title">¿Por qué actuar hoy? El desgaste silencioso en el tiempo</h3>
+            <p class="card-subtitle">
+              Evolución mensual del ICE promedio frente a Salud de Pago (noviembre 2025 – septiembre 2026, cohorte completa de 22 hogares)
+            </p>
+          </div>
+          <div class="pill-tabs" id="trendRangeTabs">
+            <button class="pill-tab active" data-range="full22">22 hogares completos (Nov 25 – Sep 26)</button>
+            <button class="pill-tab" data-range="all">Historial total (Abr 25 – Sep 26)</button>
+          </div>
+        </div>
+
+        <div class="chart-wrap" id="monthlyChartWrap"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-top:12px; padding-top:12px; border-top:1px solid var(--border-soft); font-size:0.84rem; color:var(--text-secondary);">
+          <div style="display:flex; gap:18px; flex-wrap:wrap; align-items:center;">
+            <span style="display:inline-flex; align-items:center; gap:7px;"><span style="width:14px; height:4px; border-radius:4px; background:var(--teal); display:inline-block;"></span><strong>ICE Promedio</strong></span>
+            <span style="display:inline-flex; align-items:center; gap:7px;"><span style="width:14px; height:4px; border-radius:4px; background:var(--energy-yellow); display:inline-block;"></span><strong>Salud de Pago</strong></span>
+            <span style="display:inline-flex; align-items:center; gap:7px;"><span style="width:14px; height:4px; border-radius:4px; background:var(--lime); display:inline-block;"></span><strong>Eficiencia</strong></span>
+          </div>
+          <span><strong>Lectura clave:</strong> la eficiencia se mantuvo estable (~74 pts), pero la salud de pago bajó de 60,1 a 52,9 pts.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 3: SIMULACIÓN EL NIÑO ==================== -->
+    <section id="nino">
+      <div class="section-header">
+        <div class="section-bar"></div>
+        <div class="section-eyebrow">3. Estrategia preventiva ante El Niño</div>
+        <h2 class="section-title">El impacto de acompañar a los hogares antes de que suba la factura</h2>
+        <p class="section-desc">
+          Simulamos un escenario de Fenómeno de El Niño de 6 meses (<strong>+8 %</strong> en demanda por calor y <strong>+25 %</strong> en tarifa) apoyado en nuestro pronóstico horario a 24 h. Cambia el escenario para ver cómo se transforma el semáforo en vivo.
+        </p>
+      </div>
+
+      <!-- Panel interactivo de escenario -->
+      <div class="card" style="margin-bottom:22px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:22px;">
+          <div>
+            <h3 class="card-title">Comparador interactivo de escenarios</h3>
+            <p class="card-subtitle" id="scenarioSubtitle">Situación observada hoy antes de un evento climático</p>
+          </div>
+          <div class="pill-tabs" id="scenarioTabs" role="tablist">
+            <button class="pill-tab" data-scenario="actual">Hoy (Línea base)</button>
+            <button class="pill-tab" data-scenario="sin">El Niño sin acompañamiento</button>
+            <button class="pill-tab active" data-scenario="con">El Niño con Ruta EPM</button>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:22px;">
+          <div style="padding:18px; border-radius:18px; background:rgba(27,156,94,0.09); border:1px solid rgba(27,156,94,0.22);">
+            <span class="status-pill status-good"><span class="dot"></span>Vas bien!</span>
+            <div style="margin-top:10px; display:flex; align-items:baseline; gap:6px;">
+              <span id="scGood" style="font-size:2.3rem; font-weight:800; color:var(--emerald); line-height:1;">18</span>
+              <span style="font-size:0.9rem; color:var(--text-secondary);">hogares</span>
+            </div>
+            <div id="scGoodPct" style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;">82 % del total</div>
+          </div>
+
+          <div style="padding:18px; border-radius:18px; background:rgba(242,183,5,0.11); border:1px solid rgba(242,183,5,0.32);">
+            <span class="status-pill status-warn"><span class="dot"></span>No te confíes!</span>
+            <div style="margin-top:10px; display:flex; align-items:baseline; gap:6px;">
+              <span id="scWarn" style="font-size:2.3rem; font-weight:800; color:#A87A00; line-height:1;">4</span>
+              <span style="font-size:0.9rem; color:var(--text-secondary);">hogares</span>
+            </div>
+            <div id="scWarnPct" style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;">18 % del total</div>
+          </div>
+
+          <div style="padding:18px; border-radius:18px; background:rgba(217,83,47,0.09); border:1px solid rgba(217,83,47,0.22);">
+            <span class="status-pill status-alert"><span class="dot"></span>Pilas!</span>
+            <div style="margin-top:10px; display:flex; align-items:baseline; gap:6px;">
+              <span id="scAlert" style="font-size:2.3rem; font-weight:800; color:var(--alert-coral); line-height:1;">0</span>
+              <span style="font-size:0.9rem; color:var(--text-secondary);">hogares</span>
+            </div>
+            <div id="scAlertPct" style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;">0 % en alerta crítica</div>
+          </div>
+
+          <div style="padding:18px; border-radius:18px; background:var(--bg-page); border:1px solid var(--border-soft);">
+            <span class="pill-badge pill-badge-soft" style="padding:4px 10px;">ICE promedio</span>
+            <div style="margin-top:10px; display:flex; align-items:baseline; gap:6px;">
+              <span id="scIceAvg" style="font-size:2.3rem; font-weight:800; color:var(--text-primary); line-height:1;">78,1</span>
+              <span style="font-size:0.9rem; color:var(--text-secondary);">/ 100 pts</span>
+            </div>
+            <div id="scKwhInfo" style="font-size:0.8rem; color:var(--text-secondary); margin-top:4px;">Consumo: 2.908,2 kWh/mes</div>
+          </div>
+        </div>
+
+        <!-- Barra apilada dinámica -->
+        <div class="stacked-bar" aria-label="Distribución proporcional de los 22 hogares">
+          <div class="stacked-seg" id="barGood" style="width:81.8%; background:linear-gradient(90deg, #82B926, #1B9C5E);"></div>
+          <div class="stacked-seg" id="barWarn" style="width:18.2%; background:#F2B705;"></div>
+          <div class="stacked-seg" id="barAlert" style="width:0%; background:#D9532F;"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:8px; font-size:0.8rem; color:var(--text-secondary);">
+          <span>0 hogares</span>
+          <span id="scenarioHighlight" style="font-weight:700; color:var(--teal);">Con acompañamiento personalizado, ningún hogar queda en estado «Pilas!»</span>
+          <span>22 hogares</span>
+        </div>
+      </div>
+
+      <!-- Dumbbell chart de los 22 hogares + Hero secundario de ahorros -->
+      <div class="grid-12-8">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <h3 class="card-title">Salto del puntaje ICE en cada hogar ante El Niño</h3>
+              <p class="card-subtitle">Compara el puntaje sin acompañamiento (punto gris) frente al puntaje con Ruta EPM (punto verde/azul)</p>
+            </div>
+            <div class="pill-tabs" id="dumbbellSortTabs">
+              <button class="pill-tab active" data-sort="delta">Mayor mejora</button>
+              <button class="pill-tab" data-sort="base">Menor ICE inicial</button>
+            </div>
+          </div>
+          <div class="chart-wrap" id="dumbbellWrap"></div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <!-- Hero Card Secundaria: Ahorro consolidado -->
+          <div class="gradient-card" style="flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+            <div class="hero-circle-s1"></div>
+            <div class="hero-circle-s2"></div>
+
+            <div>
+              <span class="pill-badge pill-badge-light">Resultado simulado &middot; 6 meses de El Niño</span>
+              <h3 style="font-size:1.38rem; font-weight:800; margin-top:14px; line-height:1.25;">
+                Menos presión para la red eléctrica y más respiro para las familias
+              </h3>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:22px;">
+                <div style="background:rgba(255,255,255,0.13); border:1px solid rgba(255,255,255,0.22); border-radius:16px; padding:16px;">
+                  <div style="font-size:0.78rem; opacity:0.85;">Consumo sin ruta</div>
+                  <div style="font-size:1.55rem; font-weight:800; margin-top:4px;">3.281,8 <span style="font-size:0.82rem; font-weight:400;">kWh/mes</span></div>
+                </div>
+                <div style="background:rgba(255,255,255,0.13); border:1px solid rgba(255,255,255,0.22); border-radius:16px; padding:16px;">
+                  <div style="font-size:0.78rem; opacity:0.85;">Consumo con ruta</div>
+                  <div style="font-size:1.55rem; font-weight:800; margin-top:4px;">2.908,2 <span style="font-size:0.82rem; font-weight:400;">kWh/mes</span></div>
+                </div>
+              </div>
+
+              <div style="margin-top:16px; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.26); border-radius:18px; padding:18px;">
+                <div style="font-size:0.8rem; opacity:0.9;">Ahorro acumulado en 6 meses (22 hogares)</div>
+                <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:10px; margin-top:6px;">
+                  <div style="font-size:1.95rem; font-weight:800; line-height:1.1;">2.241,6 <span style="font-size:0.9rem; font-weight:400;">kWh</span></div>
+                  <div style="font-size:1.55rem; font-weight:800; color:#E8FFBA;">$3.200.305 <span style="font-size:0.82rem; font-weight:400; color:#fff;">COP</span></div>
+                </div>
+                <div style="font-size:0.78rem; opacity:0.82; margin-top:8px;">
+                  Equivalente a <strong>2,24 MWh</strong> ahorrados y un alivio promedio de <strong>$24.245 COP/mes</strong> por hogar (hasta $55.667/mes en H15).
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top:20px;">
+              <a href="#portafolio" class="btn-pill btn-white" style="width:100%; justify-content:center;">
+                Ver qué rutas generan mayor impacto <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Tarjeta sobria del pronóstico inteligente -->
+          <div class="card" style="padding:22px 24px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+              <h4 style="font-size:1rem; font-weight:700;">Motor de pronóstico diario (24 horas)</h4>
+              <span class="pill-badge pill-badge-soft">Validado en 43 días</span>
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:8px;">
+              Para no depender solo de promedios pasados, entrenamos un modelo inteligente que anticipa el consumo y la energía desaprovechada del día siguiente para cada hogar:
+            </p>
+            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:14px;">
+              <div class="mini-stat" style="text-align:center;">
+                <div class="mini-stat-label">Mejora consumo</div>
+                <div class="mini-stat-val" style="color:var(--emerald);">+10,0<span>%</span></div>
+              </div>
+              <div class="mini-stat" style="text-align:center;">
+                <div class="mini-stat-label">Mejora recargos</div>
+                <div class="mini-stat-val" style="color:var(--teal);">+12,1<span>%</span></div>
+              </div>
+              <div class="mini-stat" style="text-align:center;">
+                <div class="mini-stat-label">Error total</div>
+                <div class="mini-stat-val" style="color:var(--epm-blue);">4,1<span>%</span></div>
+              </div>
+            </div>
+            <p style="font-size:0.77rem; color:var(--text-secondary); margin-top:10px;">
+              *Mejora frente a la referencia tradicional de repetir la semana anterior. El pronóstico horario sirve de línea base para proyectar los escenarios mensuales de El Niño.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 4: RUTAS Y PORTAFOLIO EPM ==================== -->
+    <section id="portafolio">
+      <div class="section-header">
+        <div class="section-bar"></div>
+        <div class="section-eyebrow">4. Rutas de acompañamiento y portafolio EPM</div>
+        <h2 class="section-title">Soluciones concretas del portafolio oficial para cada necesidad</h2>
+        <p class="section-desc">
+          En lugar de ofrecer lo mismo a todos, cada hogar recibe una ruta según su punto más débil y como máximo <strong>2 productos oficiales de EPM</strong> respaldados por evidencia, complementados por nuestra propuesta digital transversal.
+        </p>
+      </div>
+
+      <div class="grid-12-8">
+        <!-- Gráfica interactiva de impacto por Ruta -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div>
+              <h3 class="card-title">Impacto por ruta de acompañamiento (6 meses)</h3>
+              <p class="card-subtitle">La <strong>Ruta 3</strong> (7 hogares) concentra el 56 % del ahorro energético y el 47 % del alivio económico</p>
+            </div>
+            <div class="pill-tabs" id="routeMetricTabs">
+              <button class="pill-tab active" data-metric="cop">Ahorro en COP</button>
+              <button class="pill-tab" data-metric="kwh">Ahorro en kWh</button>
+            </div>
+          </div>
+
+          <div class="chart-wrap" id="routesChartWrap"></div>
+        </div>
+
+        <!-- Demanda de productos oficiales + Propuesta App ICE -->
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <div class="card">
+            <h3 class="card-title">¿Qué productos del portafolio EPM más necesitan?</h3>
+            <p class="card-subtitle">38 recomendaciones oficiales personalizadas (máx. 2 por hogar)</p>
+
+            <div id="portfolioBars" style="display:flex; flex-direction:column; gap:13px; margin-top:18px;"></div>
+          </div>
+
+          <!-- Propuesta diferenciadora App Mi ICE -->
+          <div class="gradient-card" style="padding:24px 26px;">
+            <div class="hero-circle-s1"></div>
+            <span class="pill-badge pill-badge-light">Propuesta nueva del equipo &middot; 22/22 hogares</span>
+            <h3 style="font-size:1.22rem; font-weight:800; margin-top:12px;">
+              App «Mi ICE EPM»: el semáforo en el bolsillo del usuario
+            </h3>
+            <p style="font-size:0.88rem; color:rgba(255,255,255,0.9); margin-top:8px; line-height:1.58;">
+              Una experiencia digital sencilla que muestra al hogar si está en <strong>Vas bien!</strong>, <strong>No te confíes!</strong> o <strong>Pilas!</strong>, envía alertas tempranas si se acerca al límite subsidiado de 130 kWh, avisa antes del vencimiento de su factura y sugiere el servicio EPM adecuado en un clic.
+            </p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
+              <span class="pill-badge pill-badge-light" style="font-size:0.74rem;">Alertas de hora pico</span>
+              <span class="pill-badge pill-badge-light" style="font-size:0.74rem;">Recordatorio amigable de pago</span>
+              <span class="pill-badge pill-badge-light" style="font-size:0.74rem;">Retos de ahorro</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 5: EXPLORADOR DE LOS 22 HOGARES ==================== -->
+    <section id="hogares">
+      <div class="section-header">
+        <div class="section-bar"></div>
+        <div class="section-eyebrow">5. Explorador interactivo para preguntas del jurado</div>
+        <h2 class="section-title">Consulta en vivo el diagnóstico y la ruta de cualquiera de los 22 hogares</h2>
+        <p class="section-desc">
+          Filtra por estado actual del semáforo o por ruta asignada, y haz clic en cualquier hogar (por ejemplo <strong>H15</strong>, <strong>H19</strong> o <strong>H01</strong>) para ver sus 4 pilares, ahorro proyectado y recomendaciones personalizadas.
+        </p>
+      </div>
+
+      <div class="explorer-layout">
+        <!-- Tabla interactiva -->
+        <div class="card" style="padding:22px;">
+          <div class="filter-row" id="statusFilterRow">
+            <span style="font-size:0.8rem; font-weight:700; color:var(--text-secondary); margin-right:4px;">Semáforo hoy:</span>
+            <button class="filter-chip active" data-status="all">Todos (22)</button>
+            <button class="filter-chip" data-status="Crítico">Pilas! (3)</button>
+            <button class="filter-chip" data-status="En Transición">No te confíes! (15)</button>
+            <button class="filter-chip" data-status="Resiliente">Vas bien! (4)</button>
+          </div>
+
+          <div class="filter-row" id="routeFilterRow" style="margin-bottom:14px;">
+            <span style="font-size:0.8rem; font-weight:700; color:var(--text-secondary); margin-right:4px;">Ruta:</span>
+            <button class="filter-chip active" data-route="all">Todas</button>
+            <button class="filter-chip" data-route="R1">R1</button>
+            <button class="filter-chip" data-route="R2">R2</button>
+            <button class="filter-chip" data-route="R3">R3</button>
+            <button class="filter-chip" data-route="R4">R4</button>
+            <button class="filter-chip" data-route="R5">R5</button>
+            <button class="filter-chip" data-route="R6">R6</button>
+          </div>
+
+          <div class="table-scroll">
+            <table class="homes-table">
+              <thead>
+                <tr>
+                  <th>Hogar</th>
+                  <th>Estado hoy</th>
+                  <th>ICE hoy</th>
+                  <th>Con Ruta</th>
+                  <th>Ruta</th>
+                  <th>Ahorro / 6m</th>
+                </tr>
+              </thead>
+              <tbody id="homesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Panel de detalle del hogar seleccionado -->
+        <div class="card detail-panel" id="homeDetailPanel">
+          <!-- Renderizado dinámicamente por JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 6: RIGOR Y HOJA DE RUTA AL PILOTO ==================== -->
+    <section id="piloto">
+      <div class="section-header">
+        <div class="section-bar"></div>
+        <div class="section-eyebrow">6. Transparencia y escalabilidad</div>
+        <h2 class="section-title">Rigor metodológico: qué tenemos listo y cómo escalarlo a un piloto EPM</h2>
+        <p class="section-desc">
+          Diferenciamos claramente entre lo observado en los datos y lo simulado bajo supuestos, dando a EPM una hoja de ruta realista y confiable para llevar esta solución a campo.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="pilot-box">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="status-pill status-good"><span class="dot"></span>Logrado en este prototipo</span>
+          </div>
+          <h3 class="card-title" style="margin-top:12px;">Cadena completa de diagnóstico, semáforo y simulación</h3>
+          <ul class="check-list">
+            <li>
+              <span class="check-dot" style="background:rgba(27,156,94,0.14); color:var(--emerald);">✓</span>
+              <span><strong>Perfilamiento integral:</strong> 22 hogares segmentados con 249.450 lecturas horarias y 345 facturas consolidadas.</span>
+            </li>
+            <li>
+              <span class="check-dot" style="background:rgba(27,156,94,0.14); color:var(--emerald);">✓</span>
+              <span><strong>Índice ICE explicable y mensual sin fuga:</strong> 4 pilares auditables que priorizan qué atender primero en cada familia.</span>
+            </li>
+            <li>
+              <span class="check-dot" style="background:rgba(27,156,94,0.14); color:var(--emerald);">✓</span>
+              <span><strong>Personalización comercial real:</strong> hasta 2 productos oficiales de EPM por hogar con justificación individual y verificaciones previas.</span>
+            </li>
+            <li>
+              <span class="check-dot" style="background:rgba(27,156,94,0.14); color:var(--emerald);">✓</span>
+              <span><strong>Escenarios transparentes de El Niño:</strong> cifras trazables por hogar, por ruta y a nivel global para dimensionar decisiones.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="pilot-box">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="status-pill status-warn"><span class="dot"></span>Próximos pasos para piloto en campo</span>
+          </div>
+          <h3 class="card-title" style="margin-top:12px;">Qué validar antes de prometer ahorros masivos</h3>
+          <ul class="check-list">
+            <li>
+              <span class="check-dot" style="background:rgba(242,183,5,0.22); color:#8A6400;">1</span>
+              <span><strong>Ampliar muestra con grupo de control:</strong> pasar de 22 hogares a un piloto representativo por estrato y zona para medir ahorros reales antes y después.</span>
+            </li>
+            <li>
+              <span class="check-dot" style="background:rgba(242,183,5,0.22); color:#8A6400;">2</span>
+              <span><strong>Unificar llaves de facturación:</strong> incluir el identificador único de factura y conciliar los 9 casos con contradicción estado/fecha antes de predecir mora futura.</span>
+            </li>
+            <li>
+              <span class="check-dot" style="background:rgba(242,183,5,0.22); color:#8A6400;">3</span>
+              <span><strong>Validación técnica en sitio:</strong> confirmar techo, instalaciones y elegibilidad antes de ofertar paneles solares o reparaciones técnicas.</span>
+            </li>
+            <li>
+              <span class="check-dot" style="background:rgba(242,183,5,0.22); color:#8A6400;">4</span>
+              <span><strong>Prueba de adopción digital:</strong> testear la App «Mi ICE EPM» con usuarios reales para medir qué alertas generan mayor cambio de hábito.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER CORPORATIVO VERDE BOSQUE PROFUNDO ==================== -->
+  <footer class="site-footer">
+    <!-- Silueta vectorial minimalista ecotech en el borde superior del footer -->
+    <svg class="footer-skyline" viewBox="0 0 1440 80" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M0 78 H1440" stroke="#82B926" stroke-width="2"/>
+      <path d="M80 78 V48 L112 26 L144 48 V78 Z" fill="#82B926"/>
+      <circle cx="185" cy="54" r="14" fill="#82B926"/>
+      <rect x="183" y="64" width="4" height="14" fill="#82B926"/>
+      <path d="M290 78 V40 L330 16 L370 40 V78 Z" fill="#82B926"/>
+      <path d="M460 78 L472 20 L484 78 M456 38 H488 M460 54 H484" stroke="#82B926" stroke-width="3"/>
+      <circle cx="560" cy="52" r="16" fill="#82B926"/>
+      <path d="M710 78 V44 L750 20 L790 44 V78 Z" fill="#82B926"/>
+      <path d="M815 78 V52 L845 34 L875 52 V78 Z" fill="#82B926"/>
+      <circle cx="950" cy="54" r="15" fill="#82B926"/>
+      <path d="M1080 78 L1094 18 L1108 78 M1074 36 H1114 M1079 54 H1109" stroke="#82B926" stroke-width="3"/>
+      <path d="M1210 78 V42 L1254 16 L1298 42 V78 Z" fill="#82B926"/>
+      <circle cx="1355" cy="56" r="13" fill="#82B926"/>
+    </svg>
+
+    <div class="footer-inner">
+      <div>
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+          <div style="width:34px; height:34px; border-radius:10px; background:var(--grad-main); display:flex; align-items:center; justify-content:center;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <span style="font-weight:800; font-size:1.05rem; color:#FFFFFF;">Mi Energía Resiliente · EPM</span>
+        </div>
+        <p style="font-size:0.86rem; color:rgba(255,255,255,0.78); max-width:420px; line-height:1.6;">
+          Dashboard de apoyo ejecutivo para el pitch del reto <strong>Innóvate Grupo EPM 2026</strong>. Transformamos datos de consumo y facturación en bienestar para los hogares y resiliencia para la red.
+        </p>
+      </div>
+
+      <div>
+        <div style="font-weight:700; color:#FFFFFF; font-size:0.9rem; margin-bottom:10px;">Semáforo ICE del Hogar</div>
+        <div style="display:flex; flex-direction:column; gap:8px; font-size:0.84rem;">
+          <span><strong style="color:#A8E063;">● Vas bien!</strong> (75 – 100 pts)</span>
+          <span><strong style="color:#F2B705;">● No te confíes!</strong> (50 – 74 pts)</span>
+          <span><strong style="color:#FF8B6A;">● Pilas!</strong> (menos de 50 pts)</span>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-weight:700; color:#FFFFFF; font-size:0.9rem; margin-bottom:10px;">Nota de transparencia</div>
+        <p style="font-size:0.82rem; color:rgba(255,255,255,0.74); line-height:1.55;">
+          *Las reducciones de consumo y ahorros en COP corresponden a escenarios simulados bajo supuestos metodológicos (+8 % demanda, +25 % tarifa a 6 meses) sobre 22 hogares piloto; no representan ahorros garantizados por EPM sin validación previa en campo.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>Fuente de datos verificada: salidas consolidadas del proyecto (22 hogares · H01–H22 seudónimos)</span>
+      <span>Diseño Ecotech Sostenible &middot; Apoyo visual para presentación</span>
+    </div>
+  </footer>
+
+  <script>
+    // ==================== DATOS VERIFICADOS DEL PROYECTO ====================
+    const DATA = {
+      homes: [
+        { id:"H15", ice_actual:36.3, cat_actual:"Crítico", p_ef:100.0, p_hor:22.8, p_reac:0.0, p_pago:5.0, pilar_debil:"Calidad de energía", cons_mes:97.0, pct_pico:31.3, multa_reac:39.7, vencidas:14, puntualidad:0.0, grupo:"Hogar con energía solar", ruta:"R1", ruta_nombre:"Atención Integral Hogar Solar", kwh_sin:96.2, kwh_con:91.4, ice_sin:36.6, cat_sin:"Crítico", ice_con:64.9, cat_con:"En Transición", delta_ice:28.4, fac_sin:153612, fac_con:97946, ahorro_mes_cop:55667, ahorro_6m_cop:334001, ahorro_pct_fac:36.2, productos:["Energía prepago","Solar + Baterías"], dias_atraso_tot:3249, accion:"Almacenar su excedente solar diurno para cubrir la hora pico (6–9 p.m.), revisar instalación/inversor para eliminar recargos y ordenar pagos con prepago." },
+        { id:"H22", ice_actual:42.8, cat_actual:"Crítico", p_ef:46.8, p_hor:87.0, p_reac:44.6, p_pago:13.3, pilar_debil:"Salud de pago", cons_mes:199.0, pct_pico:19.8, multa_reac:41.5, vencidas:1, puntualidad:0.0, grupo:"Equipos encendidos todo el día", ruta:"R2", ruta_nombre:"Rescate de Factura y Recargos", kwh_sin:228.9, kwh_con:201.4, ice_sin:38.9, cat_sin:"Crítico", ice_con:61.1, cat_con:"En Transición", delta_ice:22.2, fac_sin:222530, fac_con:187187, ahorro_mes_cop:35343, ahorro_6m_cop:212058, ahorro_pct_fac:15.9, productos:["Energía prepago","Diagnóstico de eficiencia"], dias_atraso_tot:625, accion:"Revisar equipos que disparan un 41,5 % de recargo en la factura, diagnosticar consumo alto y adoptar prepago para estabilizar pagos." },
+        { id:"H19", ice_actual:44.6, cat_actual:"Crítico", p_ef:17.5, p_hor:85.2, p_reac:59.6, p_pago:38.2, pilar_debil:"Eficiencia de consumo", cons_mes:229.8, pct_pico:20.2, multa_reac:11.2, vencidas:1, puntualidad:10.0, grupo:"Equipos encendidos todo el día", ruta:"R3", ruta_nombre:"Cuidado del Subsidio y Eficiencia", kwh_sin:225.6, kwh_con:189.5, ice_sin:42.4, cat_sin:"Crítico", ice_con:58.7, cat_con:"En Transición", delta_ice:16.3, fac_sin:239300, fac_con:190798, ahorro_mes_cop:48502, ahorro_6m_cop:291014, ahorro_pct_fac:20.3, productos:["Diagnóstico de eficiencia","Energía prepago"], dias_atraso_tot:232, accion:"Es el hogar con mayor consumo (229,8 kWh/mes): visita técnica para revisar neveras/motores, bajar consumo constante y controlar gasto." },
+        { id:"H02", ice_actual:52.7, cat_actual:"En Transición", p_ef:97.7, p_hor:77.9, p_reac:47.0, p_pago:2.3, pilar_debil:"Salud de pago", cons_mes:102.7, pct_pico:16.2, multa_reac:14.1, vencidas:4, puntualidad:0.0, grupo:"Consumo alto en la madrugada", ruta:"R2", ruta_nombre:"Rescate de Factura y Recargos", kwh_sin:99.1, kwh_con:87.2, ice_sin:44.2, cat_sin:"Crítico", ice_con:67.5, cat_con:"En Transición", delta_ice:23.3, fac_sin:111831, fac_con:85905, ahorro_mes_cop:25926, ahorro_6m_cop:155555, ahorro_pct_fac:23.2, productos:["Energía prepago","EPM a tu puerta"], dias_atraso_tot:786, accion:"Controlar cartera (4 facturas vencidas) con Energía Prepago y revisar equipos nocturnos que generan 36,7 % del gasto en la madrugada." },
+        { id:"H20", ice_actual:61.9, cat_actual:"En Transición", p_ef:45.1, p_hor:77.7, p_reac:74.0, p_pago:62.0, pilar_debil:"Eficiencia de consumo", cons_mes:207.1, pct_pico:17.7, multa_reac:9.1, vencidas:1, puntualidad:43.8, grupo:"Equipos encendidos todo el día", ruta:"R3", ruta_nombre:"Cuidado del Subsidio y Eficiencia", kwh_sin:182.0, kwh_con:152.8, ice_sin:61.4, cat_sin:"En Transición", ice_con:76.7, cat_con:"Resiliente", delta_ice:15.3, fac_sin:181445, fac_con:145849, ahorro_mes_cop:35597, ahorro_6m_cop:213580, ahorro_pct_fac:19.6, productos:["Diagnóstico de eficiencia","Energía prepago"], dias_atraso_tot:258, accion:"Reducir consumo elevado (207,1 kWh/mes) revisando electrodomésticos de operación continua y apoyar la disciplina de pago." },
+        { id:"H21", ice_actual:62.2, cat_actual:"En Transición", p_ef:39.1, p_hor:68.8, p_reac:93.2, p_pago:65.0, pilar_debil:"Eficiencia de consumo", cons_mes:219.2, pct_pico:20.6, multa_reac:4.7, vencidas:3, puntualidad:75.0, grupo:"Picos fuertes en la noche", ruta:"R3", ruta_nombre:"Cuidado del Subsidio y Eficiencia", kwh_sin:199.6, kwh_con:167.7, ice_sin:61.2, cat_sin:"En Transición", ice_con:76.4, cat_con:"Resiliente", delta_ice:15.2, fac_sin:191090, fac_con:155780, ahorro_mes_cop:35310, ahorro_6m_cop:211860, ahorro_pct_fac:18.5, productos:["Diagnóstico de eficiencia","Energía prepago"], dias_atraso_tot:342, accion:"Diagnóstico en casa para bajar el segundo consumo más alto del grupo (219,2 kWh/mes) y acompañar el cierre de 3 facturas vencidas." },
+        { id:"H09", ice_actual:64.4, cat_actual:"En Transición", p_ef:50.4, p_hor:78.0, p_reac:65.0, p_pago:68.2, pilar_debil:"Eficiencia de consumo", cons_mes:196.5, pct_pico:18.0, multa_reac:11.5, vencidas:1, puntualidad:60.0, grupo:"Equipos encendidos todo el día", ruta:"R3", ruta_nombre:"Cuidado del Subsidio y Eficiencia", kwh_sin:188.8, kwh_con:158.6, ice_sin:61.4, cat_sin:"En Transición", ice_con:77.0, cat_con:"Resiliente", delta_ice:15.6, fac_sin:196750, fac_con:156630, ahorro_mes_cop:40120, ahorro_6m_cop:240719, ahorro_pct_fac:20.4, productos:["Diagnóstico de eficiencia","Energía prepago"], dias_atraso_tot:245, accion:"Optimizar equipos de uso permanente para acercar el consumo al rango eficiente y proteger la factura ante alzas tarifarias." },
+        { id:"H16", ice_actual:66.0, cat_actual:"En Transición", p_ef:95.3, p_hor:73.2, p_reac:87.8, p_pago:27.6, pilar_debil:"Salud de pago", cons_mes:117.0, pct_pico:22.3, multa_reac:5.7, vencidas:0, puntualidad:0.0, grupo:"Uso doméstico equilibrado", ruta:"R5", ruta_nombre:"Prevención de Atrasos y Alivio", kwh_sin:129.3, kwh_con:121.5, ice_sin:61.7, cat_sin:"En Transición", ice_con:75.2, cat_con:"Resiliente", delta_ice:13.4, fac_sin:119793, fac_con:111449, ahorro_mes_cop:8343, ahorro_6m_cop:50061, ahorro_pct_fac:7.0, productos:["Energía prepago"], dias_atraso_tot:469, accion:"Caso típico de pagos tardíos recurrentes (0 % puntualidad histórica): pasar a presupuesto flexible con Energía Prepago evita intereses." },
+        { id:"H06", ice_actual:67.3, cat_actual:"En Transición", p_ef:89.9, p_hor:60.6, p_reac:92.8, p_pago:40.7, pilar_debil:"Salud de pago", cons_mes:136.2, pct_pico:24.9, multa_reac:4.7, vencidas:1, puntualidad:20.0, grupo:"Uso doméstico equilibrado", ruta:"R5", ruta_nombre:"Prevención de Atrasos y Alivio", kwh_sin:153.9, kwh_con:144.7, ice_sin:64.7, cat_sin:"En Transición", ice_con:79.2, cat_con:"Resiliente", delta_ice:14.5, fac_sin:143864, fac_con:132925, ahorro_mes_cop:10939, ahorro_6m_cop:65635, ahorro_pct_fac:7.6, productos:["Energía prepago"], dias_atraso_tot:278, accion:"Alivio de flujo de caja mediante Energía Prepago y recordatorios amigables para evitar que El Niño convierta atrasos en mora." },
+        { id:"H03", ice_actual:68.5, cat_actual:"En Transición", p_ef:100.0, p_hor:56.7, p_reac:87.2, p_pago:40.1, pilar_debil:"Salud de pago", cons_mes:114.6, pct_pico:24.3, multa_reac:5.8, vencidas:2, puntualidad:30.0, grupo:"Picos fuertes en la noche", ruta:"R5", ruta_nombre:"Prevención de Atrasos y Alivio", kwh_sin:125.3, kwh_con:117.8, ice_sin:63.1, cat_sin:"En Transición", ice_con:76.7, cat_con:"Resiliente", delta_ice:13.5, fac_sin:118204, fac_con:109637, ahorro_mes_cop:8567, ahorro_6m_cop:51404, ahorro_pct_fac:7.2, productos:["Energía prepago"], dias_atraso_tot:322, accion:"Su consumo es eficiente (114,6 kWh), pero acumula 2 facturas vencidas: la prioridad es facilitar el control del gasto con prepago." },
+        { id:"H13", ice_actual:68.7, cat_actual:"En Transición", p_ef:75.7, p_hor:40.4, p_reac:83.7, p_pago:72.3, pilar_debil:"Hábitos de horario", cons_mes:178.6, pct_pico:25.5, multa_reac:6.9, vencidas:0, puntualidad:73.3, grupo:"Picos fuertes en la noche", ruta:"R4", ruta_nombre:"Alivio en Hora Pico (6 a 9 p.m.)", kwh_sin:154.6, kwh_con:140.7, ice_sin:68.7, cat_sin:"En Transición", ice_con:81.3, cat_con:"Resiliente", delta_ice:12.5, fac_sin:148616, fac_con:130912, ahorro_mes_cop:17704, ahorro_6m_cop:106223, ahorro_pct_fac:11.9, productos:["Solar comunitaria (VPP)","Diagnóstico de eficiencia"], dias_atraso_tot:437, accion:"Registra el pico puntual más alto del estudio (2,81 kWh/h): trasladar tareas intensivas fuera de 6–9 p.m. y vincular a Solar Comunitaria." },
+        { id:"H14", ice_actual:72.8, cat_actual:"En Transición", p_ef:53.8, p_hor:83.2, p_reac:98.4, p_pago:72.3, pilar_debil:"Eficiencia de consumo", cons_mes:189.7, pct_pico:20.9, multa_reac:2.9, vencidas:1, puntualidad:62.5, grupo:"Uso doméstico equilibrado", ruta:"R3", ruta_nombre:"Cuidado del Subsidio y Eficiencia", kwh_sin:183.8, kwh_con:154.4, ice_sin:68.2, cat_sin:"En Transición", ice_con:82.0, cat_con:"Resiliente", delta_ice:13.9, fac_sin:171055, fac_con:140053, ahorro_mes_cop:31002, ahorro_6m_cop:186014, ahorro_pct_fac:18.1, productos:["Diagnóstico de eficiencia","Energía prepago"], dias_atraso_tot:203, accion:"Buena calidad eléctrica y horarios sanos; el foco es bajar el volumen mensual (189,7 kWh) con diagnóstico de eficiencia." },
+        { id:"H10", ice_actual:72.8, cat_actual:"En Transición", p_ef:77.4, p_hor:60.0, p_reac:80.9, p_pago:72.8, pilar_debil:"Hábitos de horario", cons_mes:156.5, pct_pico:24.6, multa_reac:6.7, vencidas:0, puntualidad:50.0, grupo:"Equipos encendidos todo el día", ruta:"R4", ruta_nombre:"Alivio en Hora Pico (6 a 9 p.m.)", kwh_sin:150.0, kwh_con:136.5, ice_sin:71.4, cat_sin:"En Transición", ice_con:83.9, cat_con:"Resiliente", delta_ice:12.5, fac_sin:145269, fac_con:127561, ahorro_mes_cop:17708, ahorro_6m_cop:106247, ahorro_pct_fac:12.2, productos:["Solar comunitaria (VPP)","Diagnóstico de eficiencia"], dias_atraso_tot:97, accion:"Mover rutinas de alto consumo fuera del bloque 6–9 p.m. y aprovechar Solar Comunitaria sin necesidad de instalar paneles en casa." },
+        { id:"H11", ice_actual:72.9, cat_actual:"En Transición", p_ef:83.6, p_hor:53.7, p_reac:88.0, p_pago:68.3, pilar_debil:"Hábitos de horario", cons_mes:139.5, pct_pico:25.6, multa_reac:5.4, vencidas:0, puntualidad:56.2, grupo:"Equipos encendidos todo el día", ruta:"R4", ruta_nombre:"Alivio en Hora Pico (6 a 9 p.m.)", kwh_sin:108.2, kwh_con:98.5, ice_sin:76.1, cat_sin:"Resiliente", ice_con:83.7, cat_con:"Resiliente", delta_ice:7.5, fac_sin:106670, fac_con:94400, ahorro_mes_cop:12270, ahorro_6m_cop:73622, ahorro_pct_fac:11.5, productos:["Solar comunitaria (VPP)","Diagnóstico de eficiencia"], dias_atraso_tot:289, accion:"Muy cerca de «Vas bien!»: basta aliviar su pico nocturno (25,6 %) con consejos de horario y participación en Solar Comunitaria." },
+        { id:"H04", ice_actual:73.0, cat_actual:"En Transición", p_ef:95.3, p_hor:71.9, p_reac:30.1, p_pago:72.9, pilar_debil:"Calidad de energía", cons_mes:121.6, pct_pico:23.2, multa_reac:18.5, vencidas:0, puntualidad:63.6, grupo:"Equipos encendidos todo el día", ruta:"R2", ruta_nombre:"Rescate de Factura y Recargos", kwh_sin:157.4, kwh_con:138.5, ice_sin:70.5, cat_sin:"En Transición", ice_con:92.1, cat_con:"Resiliente", delta_ice:21.6, fac_sin:168290, fac_con:131198, ahorro_mes_cop:37092, ahorro_6m_cop:222554, ahorro_pct_fac:22.0, productos:["EPM a tu puerta"], dias_atraso_tot:158, accion:"Paga bien y consume moderado, pero un recargo técnico (18,5 % de la factura) le resta puntaje: revisión técnica con EPM a tu puerta lo lleva a 92,1 pts." },
+        { id:"H17", ice_actual:73.8, cat_actual:"En Transición", p_ef:94.9, p_hor:61.3, p_reac:62.7, p_pago:67.6, pilar_debil:"Hábitos de horario", cons_mes:130.8, pct_pico:23.8, multa_reac:10.9, vencidas:0, puntualidad:53.3, grupo:"Picos fuertes en la noche", ruta:"R4", ruta_nombre:"Alivio en Hora Pico (6 a 9 p.m.)", kwh_sin:139.3, kwh_con:126.7, ice_sin:65.0, cat_sin:"En Transición", ice_con:78.5, cat_con:"Resiliente", delta_ice:13.5, fac_sin:144321, fac_con:124692, ahorro_mes_cop:19628, ahorro_6m_cop:117770, ahorro_pct_fac:13.6, productos:["Solar comunitaria (VPP)","Diagnóstico de eficiencia"], dias_atraso_tot:213, accion:"Está justo en el límite subsidiado de 130 kWh: pequeños ajustes en sus rutinas de la tarde-noche protegen su tarifa ante El Niño." },
+        { id:"H07", ice_actual:74.2, cat_actual:"En Transición", p_ef:97.7, p_hor:46.0, p_reac:53.7, p_pago:79.1, pilar_debil:"Hábitos de horario", cons_mes:110.9, pct_pico:26.9, multa_reac:24.4, vencidas:0, puntualidad:80.0, grupo:"Picos fuertes en la noche", ruta:"R4", ruta_nombre:"Alivio en Hora Pico (6 a 9 p.m.)", kwh_sin:99.7, kwh_con:90.7, ice_sin:74.6, cat_sin:"En Transición", ice_con:85.9, cat_con:"Resiliente", delta_ice:11.2, fac_sin:94806, fac_con:84846, ahorro_mes_cop:9959, ahorro_6m_cop:59757, ahorro_pct_fac:10.5, productos:["Solar comunitaria (VPP)","Diagnóstico de eficiencia"], dias_atraso_tot:310, accion:"Buen pagador y bajo consumo, pero concentra 26,9 % en hora pico: desplazar cargas nocturnas lo lleva holgadamente a «Vas bien!»." },
+        { id:"H08", ice_actual:74.8, cat_actual:"En Transición", p_ef:93.3, p_hor:72.6, p_reac:86.9, p_pago:55.0, pilar_debil:"Salud de pago", cons_mes:138.6, pct_pico:17.2, multa_reac:6.2, vencidas:0, puntualidad:23.1, grupo:"Picos fuertes en la noche", ruta:"R5", ruta_nombre:"Prevención de Atrasos y Alivio", kwh_sin:108.7, kwh_con:102.2, ice_sin:70.0, cat_sin:"En Transición", ice_con:83.1, cat_con:"Resiliente", delta_ice:13.1, fac_sin:103837, fac_con:96234, ahorro_mes_cop:7603, ahorro_6m_cop:45619, ahorro_pct_fac:7.3, productos:["Energía prepago"], dias_atraso_tot:157, accion:"A solo 0,2 puntos de «Vas bien!»: tiene excelente perfil técnico, y mejorar la puntualidad de pago con prepago consolida su estabilidad." },
+        { id:"H18", ice_actual:76.6, cat_actual:"Resiliente", p_ef:61.9, p_hor:74.4, p_reac:83.7, p_pago:87.3, pilar_debil:"Eficiencia de consumo", cons_mes:178.1, pct_pico:21.5, multa_reac:6.7, vencidas:0, puntualidad:82.3, grupo:"Equipos encendidos todo el día", ruta:"R3", ruta_nombre:"Cuidado del Subsidio y Eficiencia", kwh_sin:182.5, kwh_con:153.3, ice_sin:72.0, cat_sin:"En Transición", ice_con:87.2, cat_con:"Resiliente", delta_ice:15.2, fac_sin:179962, fac_con:145076, ahorro_mes_cop:34886, ahorro_6m_cop:209316, ahorro_pct_fac:19.4, productos:["Diagnóstico de eficiencia","Solar"], dias_atraso_tot:164, accion:"Excelente pagador (82,3 % puntualidad), pero su alto consumo lo haría caer en El Niño sin ruta: candidato ideal a eficiencia y evaluación Solar." },
+        { id:"H12", ice_actual:77.0, cat_actual:"Resiliente", p_ef:86.6, p_hor:65.9, p_reac:97.1, p_pago:66.7, pilar_debil:"Hábitos de horario", cons_mes:152.2, pct_pico:21.2, multa_reac:3.4, vencidas:0, puntualidad:40.0, grupo:"Picos fuertes en la noche", ruta:"R3", ruta_nombre:"Cuidado del Subsidio y Eficiencia", kwh_sin:148.8, kwh_con:125.0, ice_sin:73.1, cat_sin:"En Transición", ice_con:85.0, cat_con:"Resiliente", delta_ice:11.8, fac_sin:137213, fac_con:112269, ahorro_mes_cop:24944, ahorro_6m_cop:149663, ahorro_pct_fac:18.2, productos:["Solar comunitaria (VPP)","Diagnóstico de eficiencia"], dias_atraso_tot:79, accion:"Mantiene buen desempeño hoy; bajar su consumo de 152 a ~125 kWh/mes le permitiría blindar su tarifa durante El Niño." },
+        { id:"H05", ice_actual:80.1, cat_actual:"Resiliente", p_ef:88.3, p_hor:82.7, p_reac:59.6, p_pago:80.3, pilar_debil:"Calidad de energía", cons_mes:110.2, pct_pico:19.9, multa_reac:13.8, vencidas:1, puntualidad:81.2, grupo:"Equipos encendidos todo el día", ruta:"R6", ruta_nombre:"Reconocimiento y Hábitos Sostenibles", kwh_sin:143.9, kwh_con:136.7, ice_sin:74.3, cat_sin:"En Transición", ice_con:81.1, cat_con:"Resiliente", delta_ice:6.8, fac_sin:147077, fac_con:134870, ahorro_mes_cop:12207, ahorro_6m_cop:73241, ahorro_pct_fac:8.3, productos:["EPM a tu puerta","Energía prepago"], dias_atraso_tot:168, accion:"Hogar ejemplar: mantenimiento preventivo de electrodomésticos con EPM a tu puerta e invitación a retos de eficiencia." },
+        { id:"H01", ice_actual:81.5, cat_actual:"Resiliente", p_ef:97.7, p_hor:89.0, p_reac:93.6, p_pago:58.1, pilar_debil:"Salud de pago", cons_mes:67.7, pct_pico:18.7, multa_reac:4.4, vencidas:2, puntualidad:70.0, grupo:"Uso doméstico equilibrado", ruta:"R6", ruta_nombre:"Reconocimiento y Hábitos Sostenibles", kwh_sin:76.2, kwh_con:72.4, ice_sin:76.3, cat_sin:"Resiliente", ice_con:80.7, cat_con:"Resiliente", delta_ice:4.4, fac_sin:71704, fac_con:67639, ahorro_mes_cop:4065, ahorro_6m_cop:24392, ahorro_pct_fac:5.7, productos:["Energía prepago"], dias_atraso_tot:328, accion:"El puntaje más alto del grupo (81,5 pts) y menor consumo (67,7 kWh/mes). Se prioriza acompañamiento preventivo de pagos." }
+      ],
+      monthly: [
+        { mes:"2025-04", lbl:"Abr 25", n:6,  ice:89.2, ef:92.9, pago:100.0, good:6,  warn:0,  alert:0 },
+        { mes:"2025-05", lbl:"May 25", n:15, ice:81.0, ef:79.9, pago:90.8,  good:12, warn:3,  alert:0 },
+        { mes:"2025-06", lbl:"Jun 25", n:15, ice:71.7, ef:66.0, pago:77.1,  good:5,  warn:10, alert:0 },
+        { mes:"2025-07", lbl:"Jul 25", n:15, ice:71.8, ef:72.8, pago:73.1,  good:5,  warn:9,  alert:1 },
+        { mes:"2025-08", lbl:"Ago 25", n:15, ice:72.0, ef:77.4, pago:68.0,  good:4,  warn:10, alert:1 },
+        { mes:"2025-09", lbl:"Sep 25", n:17, ice:72.3, ef:77.8, pago:68.6,  good:6,  warn:10, alert:1 },
+        { mes:"2025-10", lbl:"Oct 25", n:21, ice:71.1, ef:77.9, pago:63.6,  good:7,  warn:13, alert:1 },
+        { mes:"2025-11", lbl:"Nov 25", n:22, ice:69.6, ef:78.8, pago:60.1,  good:4,  warn:17, alert:1 },
+        { mes:"2025-12", lbl:"Dic 25", n:22, ice:68.4, ef:74.4, pago:59.4,  good:5,  warn:15, alert:2 },
+        { mes:"2026-01", lbl:"Ene 26", n:22, ice:68.8, ef:76.7, pago:59.5,  good:7,  warn:13, alert:2 },
+        { mes:"2026-02", lbl:"Feb 26", n:22, ice:68.5, ef:73.7, pago:58.2,  good:4,  warn:17, alert:1 },
+        { mes:"2026-03", lbl:"Mar 26", n:22, ice:67.7, ef:75.5, pago:58.7,  good:4,  warn:17, alert:1 },
+        { mes:"2026-04", lbl:"Abr 26", n:22, ice:66.2, ef:75.1, pago:57.6,  good:4,  warn:16, alert:2 },
+        { mes:"2026-05", lbl:"May 26", n:22, ice:64.0, ef:73.1, pago:56.1,  good:4,  warn:15, alert:3 },
+        { mes:"2026-06", lbl:"Jun 26", n:22, ice:66.6, ef:75.1, pago:55.6,  good:5,  warn:15, alert:2 },
+        { mes:"2026-07", lbl:"Jul 26", n:22, ice:67.7, ef:74.9, pago:55.7,  good:7,  warn:13, alert:2 },
+        { mes:"2026-08", lbl:"Ago 26", n:22, ice:68.4, ef:74.2, pago:56.0,  good:7,  warn:13, alert:2 },
+        { mes:"2026-09", lbl:"Sep 26", n:22, ice:65.6, ef:74.1, pago:52.9,  good:6,  warn:14, alert:2 }
+      ],
+      routes: [
+        { code:"R3", short:"Cuidado del Subsidio y Eficiencia", n:7, kwh_6m:1258.8, cop_6m:1502166, red_pct:16.0, delta_ice:14.8, color:"#1B9C5E" },
+        { code:"R2", short:"Rescate de Factura y Recargos",     n:3, kwh_6m:349.8,  cop_6m:590167,  red_pct:12.0, delta_ice:22.4, color:"#0D7377" },
+        { code:"R4", short:"Alivio en Hora Pico (6–9 p.m.)",    n:5, kwh_6m:352.2,  cop_6m:463619,  red_pct:9.0,  delta_ice:11.4, color:"#2684C5" },
+        { code:"R1", short:"Atención Integral Hogar Solar",     n:1, kwh_6m:28.8,   cop_6m:334001,  red_pct:5.0,  delta_ice:28.4, color:"#006EB6" },
+        { code:"R5", short:"Prevención de Atrasos y Alivio",    n:4, kwh_6m:186.0,  cop_6m:212719,  red_pct:6.0,  delta_ice:13.6, color:"#82B926" },
+        { code:"R6", short:"Reconocimiento y Hábitos",          n:2, kwh_6m:66.0,   cop_6m:97633,   red_pct:5.0,  delta_ice:5.6,  color:"#F2B705" }
+      ],
+      profiles: [
+        { name:"Equipos encendidos todo el día", count:9, pct:40.9, color:"#0D7377", desc:"Neveras antiguas, ventilación o motores con consumo continuo elevado durante las 24 horas." },
+        { name:"Picos fuertes en la noche (6–9 p.m.)", count:7, pct:31.8, color:"#006EB6", desc:"Cargas intensas en horario pico como ducha eléctrica, plancha, estufa o microondas." },
+        { name:"Uso doméstico equilibrado", count:4, pct:18.2, color:"#1B9C5E", desc:"Combinación balanceada de refrigeración, iluminación y actividades diarias sin excesos técnicos." },
+        { name:"Consumo alto en la madrugada", count:1, pct:4.5, color:"#2684C5", desc:"Hogar H02: el 36,7 % de su consumo sucede entre medianoche y 5 a.m." },
+        { name:"Hogar con energía solar", count:1, pct:4.5, color:"#82B926", desc:"Hogar H15: genera energía de día, pero concentra compras nocturnas y recargos técnicos." }
+      ],
+      portfolio: [
+        { name:"Energía Prepago", count:14, color:"#006EB6", note:"Control del presupuesto diario y prevención de atrasos" },
+        { name:"Diagnóstico de Eficiencia", count:13, color:"#1B9C5E", note:"Visita técnica para ubicar pérdidas y reducir consumo" },
+        { name:"Solar Comunitaria (VPP)", count:6, color:"#2684C5", note:"Alivio en hora pico sin instalar equipos en casa" },
+        { name:"EPM a tu puerta", count:3, color:"#0D7377", note:"Revisión y mantenimiento de red interna o electrodomésticos" },
+        { name:"Solar y Solar + Baterías", count:2, color:"#82B926", note:"1 hogar candidato a Solar (H18) y 1 a Baterías (H15)" }
+      ]
+    };
+
+    // ==================== UTILIDADES DE FORMATO Y SEMÁFORO ====================
+    function friendlyStatus(cat) {
+      if (cat === "Resiliente") return { label: "Vas bien!", cls: "status-good", color: "#1B9C5E" };
+      if (cat === "En Transición") return { label: "No te confíes!", cls: "status-warn", color: "#F2B705" };
+      return { label: "Pilas!", cls: "status-alert", color: "#D9532F" };
+    }
+
+    function fmtNum(n, dec = 1) {
+      return Number(n).toLocaleString("es-CO", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    function fmtCOP(n) {
+      return "$" + Math.round(n).toLocaleString("es-CO");
+    }
+
+    const tooltip = document.getElementById("tooltip");
+    function showTooltip(e, html) {
+      tooltip.innerHTML = html;
+      tooltip.classList.add("visible");
+      moveTooltip(e);
+    }
+    function moveTooltip(e) {
+      const pad = 16;
+      let x = e.clientX + pad;
+      let y = e.clientY + pad;
+      const rect = tooltip.getBoundingClientRect();
+      if (x + rect.width > window.innerWidth - 12) x = e.clientX - rect.width - pad;
+      if (y + rect.height > window.innerHeight - 12) y = e.clientY - rect.height - pad;
+      tooltip.style.left = x + "px";
+      tooltip.style.top = y + "px";
+    }
+    function hideTooltip() {
+      tooltip.classList.remove("visible");
+    }
+
+    // ==================== 1. RENDER PERFILES ====================
+    function renderProfiles() {
+      const el = document.getElementById("profileList");
+      el.innerHTML = DATA.profiles.map(p => `
+        <div class="profile-item">
+          <div class="profile-head">
+            <div class="profile-name">
+              <span style="width:10px; height:10px; border-radius:50%; background:${p.color}; display:inline-block;"></span>
+              ${p.name}
+            </div>
+            <div class="profile-count">${p.count} <span>${p.count === 1 ? "hogar" : "hogares"} (${fmtNum(p.pct, 0)} %)</span></div>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${(p.count / 9) * 100}%; background:${p.color};"></div>
+          </div>
+          <div class="profile-desc">${p.desc}</div>
+        </div>
+      `).join("");
+    }
+
+    // ==================== 2. GRÁFICA EVOLUCIÓN MENSUAL (SVG) ====================
+    let trendRange = "full22";
+    function renderMonthlyChart() {
+      const wrap = document.getElementById("monthlyChartWrap");
+      const rows = trendRange === "full22" ? DATA.monthly.filter(d => d.n === 22) : DATA.monthly;
+      const W = 940, H = 290;
+      const pad = { top: 22, right: 24, bottom: 38, left: 46 };
+      const cw = W - pad.left - pad.right;
+      const ch = H - pad.top - pad.bottom;
+
+      const xScale = i => pad.left + (i / Math.max(1, rows.length - 1)) * cw;
+      const yScale = v => pad.top + ch - ((v - 30) / 70) * ch; // rango 30 a 100
+
+      const buildPath = key => rows.map((d, i) => `${i === 0 ? "M" : "L"} ${xScale(i).toFixed(1)} ${yScale(d[key]).toFixed(1)}`).join(" ");
+      const icePath = buildPath("ice");
+      const areaPath = `${icePath} L ${xScale(rows.length - 1).toFixed(1)} ${yScale(30).toFixed(1)} L ${xScale(0).toFixed(1)} ${yScale(30).toFixed(1)} Z`;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución mensual del ICE">
+        <defs>
+          <linearGradient id="iceAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0D7377" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#0D7377" stop-opacity="0.0"/>
+          </linearGradient>
+        </defs>
+        <!-- Bandas del semáforo -->
+        <rect x="${pad.left}" y="${yScale(100)}" width="${cw}" height="${yScale(75) - yScale(100)}" fill="rgba(27,156,94,0.06)"/>
+        <rect x="${pad.left}" y="${yScale(75)}" width="${cw}" height="${yScale(50) - yScale(75)}" fill="rgba(242,183,5,0.06)"/>
+        <rect x="${pad.left}" y="${yScale(50)}" width="${cw}" height="${yScale(30) - yScale(50)}" fill="rgba(217,83,47,0.06)"/>
+
+        <!-- Líneas guía Y -->
+        ${[40, 50, 60, 75, 90, 100].map(v => `
+          <line x1="${pad.left}" y1="${yScale(v)}" x2="${W - pad.right}" y2="${yScale(v)}"
+            stroke="${v === 75 ? '#1B9C5E' : v === 50 ? '#D9532F' : 'rgba(26,36,33,0.08)'}"
+            stroke-dasharray="${v === 75 || v === 50 ? '5 5' : 'none'}" stroke-width="${v === 75 || v === 50 ? 1.4 : 1}"/>
+          <text x="${pad.left - 10}" y="${yScale(v) + 4}" text-anchor="end" font-size="11" fill="#5A6562" font-weight="${v===75||v===50?700:500}">${v}</text>
+        `).join("")}
+
+        <!-- Etiquetas de zonas -->
+        <text x="${W - pad.right - 6}" y="${yScale(75) - 6}" text-anchor="end" font-size="10.5" font-weight="700" fill="#137043">Zona «Vas bien!» (≥75)</text>
+        <text x="${W - pad.right - 6}" y="${yScale(50) - 6}" text-anchor="end" font-size="10.5" font-weight="700" fill="#8A6400">Zona «No te confíes!» (50–74)</text>
+        <text x="${W - pad.right - 6}" y="${yScale(50) + 14}" text-anchor="end" font-size="10.5" font-weight="700" fill="#A63316">Zona «Pilas!» (&lt;50)</text>
+
+        <!-- Área y líneas -->
+        <path d="${areaPath}" fill="url(#iceAreaGrad)"/>
+        <path d="${buildPath('ef')}" fill="none" stroke="#82B926" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+        <path d="${buildPath('pago')}" fill="none" stroke="#F2B705" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="${icePath}" fill="none" stroke="#0D7377" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      `;
+
+      rows.forEach((d, i) => {
+        const cx = xScale(i);
+        const cy = yScale(d.ice);
+        const showLbl = rows.length <= 12 || i % 2 === 0 || i === rows.length - 1;
+        svg += `
+          ${showLbl ? `<text x="${cx}" y="${H - 12}" text-anchor="middle" font-size="11" fill="#5A6562" font-weight="600">${d.lbl}</text>` : ""}
+          <circle cx="${cx}" cy="${yScale(d.pago)}" r="4" fill="#F2B705" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="${cx}" cy="${cy}" r="5.5" fill="#0D7377" stroke="#fff" stroke-width="2"/>
+          <rect x="${cx - 18}" y="${pad.top}" width="36" height="${ch}" fill="transparent" style="cursor:pointer"
+            class="m-hit" data-idx="${i}"/>
+        `;
+      });
+
+      svg += `</svg>`;
+      wrap.innerHTML = svg;
+
+      wrap.querySelectorAll(".m-hit").forEach(rect => {
+        const d = rows[Number(rect.dataset.idx)];
+        rect.addEventListener("mouseenter", e => {
+          showTooltip(e, `
+            <div style="font-weight:800; font-size:0.86rem; margin-bottom:4px;">${d.lbl} (${d.n} hogares)</div>
+            <div>ICE promedio: <strong style="color:#A8E063;">${fmtNum(d.ice)} pts</strong></div>
+            <div>Salud de pago: <strong style="color:#F2B705;">${fmtNum(d.pago)} pts</strong></div>
+            <div>Eficiencia: <strong>${fmtNum(d.ef)} pts</strong></div>
+            <div style="margin-top:6px; padding-top:6px; border-top:1px solid rgba(255,255,255,0.16); font-size:0.75rem;">
+              Vas bien!: <strong>${d.good}</strong> &middot; No te confíes!: <strong>${d.warn}</strong> &middot; Pilas!: <strong>${d.alert}</strong>
+            </div>
+          `);
+        });
+        rect.addEventListener("mousemove", moveTooltip);
+        rect.addEventListener("mouseleave", hideTooltip);
+      });
+    }
+
+    // ==================== 3. SELECTOR DE ESCENARIOS EL NIÑO ====================
+    const SCENARIOS = {
+      actual: {
+        good: 4, warn: 15, alert: 3, ice: "66,6",
+        kwh: "Consumo estimado: 3.293,5 kWh/mes",
+        sub: "Situación actual observada antes de un evento de El Niño",
+        hl: "Hoy 18 de 22 hogares están en «No te confíes!» o «Pilas!» — alta vulnerabilidad ante alzas."
+      },
+      sin: {
+        good: 2, warn: 16, alert: 4, ice: "63,4",
+        kwh: "Consumo simulado: 3.281,8 kWh/mes (+8 % choque)",
+        sub: "Escenario El Niño sin acompañamiento (+8 % demanda y +25 % tarifa)",
+        hl: "Sin acompañamiento, los hogares en «Vas bien!» caen a la mitad (solo 2) y suben a 4 en «Pilas!»."
+      },
+      con: {
+        good: 18, warn: 4, alert: 0, ice: "78,1",
+        kwh: "Consumo simulado: 2.908,2 kWh/mes (-11,4 %)",
+        sub: "Escenario El Niño activando las Rutas EPM personalizadas por hogar",
+        hl: "Con acompañamiento personalizado, ningún hogar queda en «Pilas!» y 18 alcanzan «Vas bien!»."
+      }
+    };
+
+    function updateScenario(key) {
+      const s = SCENARIOS[key];
+      document.getElementById("scGood").textContent = s.good;
+      document.getElementById("scWarn").textContent = s.warn;
+      document.getElementById("scAlert").textContent = s.alert;
+      document.getElementById("scGoodPct").textContent = `${Math.round((s.good / 22) * 100)} % del total`;
+      document.getElementById("scWarnPct").textContent = `${Math.round((s.warn / 22) * 100)} % del total`;
+      document.getElementById("scAlertPct").textContent = `${Math.round((s.alert / 22) * 100)} % en alerta crítica`;
+      document.getElementById("scIceAvg").textContent = s.ice;
+      document.getElementById("scKwhInfo").textContent = s.kwh;
+      document.getElementById("scenarioSubtitle").textContent = s.sub;
+      document.getElementById("scenarioHighlight").textContent = s.hl;
+
+      document.getElementById("barGood").style.width = `${(s.good / 22) * 100}%`;
+      document.getElementById("barWarn").style.width = `${(s.warn / 22) * 100}%`;
+      document.getElementById("barAlert").style.width = `${(s.alert / 22) * 100}%`;
+    }
+
+    // ==================== 4. GRÁFICA DUMBBELL 22 HOGARES (EL NIÑO) ====================
+    let dumbbellSort = "delta";
+    function renderDumbbell() {
+      const wrap = document.getElementById("dumbbellWrap");
+      const list = [...DATA.homes].sort((a, b) =>
+        dumbbellSort === "delta" ? b.delta_ice - a.delta_ice : a.ice_sin - b.ice_sin
+      );
+
+      const W = 680, rowH = 24;
+      const pad = { top: 28, right: 56, bottom: 32, left: 48 };
+      const H = pad.top + list.length * rowH + pad.bottom;
+      const cw = W - pad.left - pad.right;
+      const xScale = v => pad.left + ((v - 20) / 80) * cw; // 20 a 100
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mejora del ICE por hogar ante El Niño">
+        <!-- Zonas de referencia -->
+        <rect x="${xScale(75)}" y="${pad.top - 8}" width="${xScale(100) - xScale(75)}" height="${list.length * rowH + 8}" fill="rgba(27,156,94,0.06)"/>
+        <rect x="${xScale(20)}" y="${pad.top - 8}" width="${xScale(50) - xScale(20)}" height="${list.length * rowH + 8}" fill="rgba(217,83,47,0.05)"/>
+
+        ${[30, 50, 75, 90].map(v => `
+          <line x1="${xScale(v)}" y1="${pad.top - 8}" x2="${xScale(v)}" y2="${H - pad.bottom}"
+            stroke="${v===75 ? '#1B9C5E' : v===50 ? '#D9532F' : 'rgba(26,36,33,0.09)'}"
+            stroke-dasharray="${v===75 || v===50 ? '4 4' : 'none'}" stroke-width="${v===75||v===50?1.5:1}"/>
+          <text x="${xScale(v)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="#5A6562" font-weight="${v===75||v===50?700:500}">${v}</text>
+        `).join("")}
+
+        <text x="${xScale(50) - 5}" y="14" text-anchor="end" font-size="10.5" font-weight="700" fill="#A63316">&larr; Pilas! (&lt;50)</text>
+        <text x="${xScale(75) + 5}" y="14" text-anchor="start" font-size="10.5" font-weight="700" fill="#137043">Vas bien! (≥75) &rarr;</text>
+      `;
+
+      list.forEach((h, i) => {
+        const y = pad.top + i * rowH + rowH / 2;
+        const x1 = xScale(h.ice_sin);
+        const x2 = xScale(h.ice_con);
+        const endCol = h.ice_con >= 75 ? "#1B9C5E" : "#F2B705";
+        const startCol = h.ice_sin < 50 ? "#D9532F" : "#8A9692";
+
+        svg += `
+          <g class="db-row" data-id="${h.id}" style="cursor:pointer;">
+            <rect x="0" y="${y - rowH/2}" width="${W}" height="${rowH}" fill="transparent"/>
+            <text x="${pad.left - 8}" y="${y + 4}" text-anchor="end" font-size="11.5" font-weight="700" fill="#1A2421">${h.id}</text>
+            <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="url(#dbGrad)" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="${x1}" cy="${y}" r="4.5" fill="${startCol}" stroke="#fff" stroke-width="1.5"/>
+            <circle cx="${x2}" cy="${y}" r="5.5" fill="${endCol}" stroke="#fff" stroke-width="1.8"/>
+            <text x="${W - 6}" y="${y + 4}" text-anchor="end" font-size="10.5" font-weight="700" fill="#0D7377">+${fmtNum(h.delta_ice)}</text>
+          </g>
+        `;
+      });
+
+      svg = svg.replace('<svg ', '<svg ').replace('<!-- Zonas de referencia -->', `
+        <defs>
+          <linearGradient id="dbGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#9BA7A3"/>
+            <stop offset="100%" stop-color="#1B9C5E"/>
+          </linearGradient>
+        </defs>
+        <!-- Zonas de referencia -->
+      `);
+      svg += `</svg>`;
+      wrap.innerHTML = svg;
+
+      wrap.querySelectorAll(".db-row").forEach(g => {
+        const h = DATA.homes.find(item => item.id === g.dataset.id);
+        const sSin = friendlyStatus(h.cat_sin);
+        const sCon = friendlyStatus(h.cat_con);
+        g.addEventListener("mouseenter", e => {
+          showTooltip(e, `
+            <div style="font-weight:800; font-size:0.88rem; margin-bottom:4px;">Hogar ${h.id} &middot; ${h.ruta} (${h.ruta_nombre})</div>
+            <div>Sin ruta: <strong>${fmtNum(h.ice_sin)} pts</strong> (${sSin.label})</div>
+            <div>Con ruta: <strong style="color:#A8E063;">${fmtNum(h.ice_con)} pts</strong> (${sCon.label})</div>
+            <div style="margin-top:5px;">Ahorro estimado: <strong>${fmtCOP(h.ahorro_mes_cop)}/mes</strong> (${fmtNum(h.ahorro_pct_fac)} % factura)</div>
+            <div style="font-size:0.74rem; opacity:0.8; margin-top:4px;">Haz clic para abrir el detalle del hogar &darr;</div>
+          `);
+        });
+        g.addEventListener("mousemove", moveTooltip);
+        g.addEventListener("mouseleave", hideTooltip);
+        g.addEventListener("click", () => {
+          selectHome(h.id);
+          document.getElementById("hogares").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    }
+
+    // ==================== 5. GRÁFICA DE RUTAS Y PORTAFOLIO ====================
+    let routeMetric = "cop";
+    function renderRoutesChart() {
+      const wrap = document.getElementById("routesChartWrap");
+      const sorted = [...DATA.routes].sort((a, b) =>
+        routeMetric === "cop" ? b.cop_6m - a.cop_6m : b.kwh_6m - a.kwh_6m
+      );
+      const maxVal = routeMetric === "cop" ? sorted[0].cop_6m : sorted[0].kwh_6m;
+
+      wrap.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:14px; margin-top:8px;">
+          ${sorted.map(r => {
+            const val = routeMetric === "cop" ? r.cop_6m : r.kwh_6m;
+            const pct = (val / maxVal) * 100;
+            const total = routeMetric === "cop" ? 3200305 : 2241.6;
+            const share = (val / total) * 100;
+            const valStr = routeMetric === "cop" ? fmtCOP(r.cop_6m) : `${fmtNum(r.kwh_6m)} kWh`;
+            return `
+              <div class="profile-item" style="cursor:pointer;" onclick="filterByRouteAndScroll('${r.code}')">
+                <div class="profile-head">
+                  <div class="profile-name">
+                    <span style="padding:3px 9px; border-radius:8px; background:${r.color}; color:#fff; font-size:0.76rem; font-weight:800;">${r.code}</span>
+                    ${r.short}
+                  </div>
+                  <div class="profile-count">${valStr} <span>(${fmtNum(share, 0)} % del total)</span></div>
+                </div>
+                <div class="bar-track" style="height:12px;">
+                  <div class="bar-fill" style="width:${Math.max(4, pct)}%; background:${r.color};"></div>
+                </div>
+                <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:0.8rem; color:var(--text-secondary);">
+                  <span><strong>${r.n}</strong> ${r.n === 1 ? "hogar" : "hogares"} &middot; Reducción consumo: <strong>-${fmtNum(r.red_pct, 0)} %</strong></span>
+                  <span>Mejora promedio ICE: <strong style="color:var(--emerald);">+${fmtNum(r.delta_ice)} pts</strong></span>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderPortfolioBars() {
+      const el = document.getElementById("portfolioBars");
+      el.innerHTML = DATA.portfolio.map(p => `
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:5px;">
+            <span style="font-weight:700; font-size:0.9rem; color:var(--text-primary);">${p.name}</span>
+            <span style="font-weight:800; font-size:0.95rem;">${p.count} <span style="font-weight:400; font-size:0.78rem; color:var(--text-secondary);">hogares</span></span>
+          </div>
+          <div class="bar-track" style="height:9px; margin-bottom:4px;">
+            <div class="bar-fill" style="width:${(p.count / 14) * 100}%; background:${p.color};"></div>
+          </div>
+          <div style="font-size:0.78rem; color:var(--text-secondary);">${p.note}</div>
+        </div>
+      `).join("");
+    }
+
+    // ==================== 6. EXPLORADOR DE 22 HOGARES ====================
+    let activeStatusFilter = "all";
+    let activeRouteFilter = "all";
+    let selectedHomeId = "H15";
+
+    function renderHomesTable() {
+      const tbody = document.getElementById("homesTableBody");
+      const filtered = DATA.homes.filter(h =>
+        (activeStatusFilter === "all" || h.cat_actual === activeStatusFilter) &&
+        (activeRouteFilter === "all" || h.ruta === activeRouteFilter)
+      );
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:28px; color:var(--text-secondary);">No hay hogares con esa combinación de filtros.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(h => {
+        const stHoy = friendlyStatus(h.cat_actual);
+        const stCon = friendlyStatus(h.cat_con);
+        const isSel = h.id === selectedHomeId;
+        return `
+          <tr class="${isSel ? "selected" : ""}" data-id="${h.id}">
+            <td><span class="home-id-badge">${h.id}</span></td>
+            <td><span class="status-pill ${stHoy.cls}"><span class="dot"></span>${stHoy.label}</span></td>
+            <td><strong>${fmtNum(h.ice_actual)}</strong> <span style="font-size:0.75rem; color:var(--text-secondary);">pts</span></td>
+            <td><strong style="color:${stCon.color};">${fmtNum(h.ice_con)}</strong> <span style="font-size:0.74rem; color:var(--emerald); font-weight:700;">(+${fmtNum(h.delta_ice)})</span></td>
+            <td><span style="font-weight:700; color:var(--teal);">${h.ruta}</span></td>
+            <td><strong>${fmtCOP(h.ahorro_6m_cop)}</strong></td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr[data-id]").forEach(tr => {
+        tr.addEventListener("click", () => selectHome(tr.dataset.id));
+      });
+    }
+
+    function selectHome(id) {
+      selectedHomeId = id;
+      renderHomesTable();
+      const h = DATA.homes.find(item => item.id === id) || DATA.homes[0];
+      const stHoy = friendlyStatus(h.cat_actual);
+      const stCon = friendlyStatus(h.cat_con);
+
+      const panel = document.getElementById("homeDetailPanel");
+      const pillars = [
+        { label: "Salud de pago (35 %)", val: h.p_pago },
+        { label: "Eficiencia de consumo (30 %)", val: h.p_ef },
+        { label: "Hábitos de horario (20 %)", val: h.p_hor },
+        { label: "Calidad de energía (15 %)", val: h.p_reac }
+      ];
+
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+          <div>
+            <span style="font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--teal);">Ficha individual del hogar</span>
+            <h3 style="font-size:1.5rem; font-weight:800; margin-top:2px;">Hogar ${h.id}</h3>
+            <div style="font-size:0.84rem; color:var(--text-secondary);">${h.grupo}</div>
+          </div>
+          <span class="status-pill ${stHoy.cls}"><span class="dot"></span>Hoy: ${stHoy.label}</span>
+        </div>
+
+        <!-- Evolución rápida del hogar -->
+        <div style="margin-top:16px; padding:14px 16px; border-radius:16px; background:var(--grad-main); color:#fff;">
+          <div style="font-size:0.76rem; opacity:0.86;">Transformación simulada ante El Niño</div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:6px; flex-wrap:wrap;">
+            <div>
+              <span style="font-size:0.78rem; opacity:0.84;">Sin ruta:</span>
+              <strong style="font-size:1.15rem; margin-left:4px;">${fmtNum(h.ice_sin)} pts</strong>
+            </div>
+            <span style="font-weight:800; font-size:1.1rem;">&rarr;</span>
+            <div>
+              <span style="font-size:0.78rem; opacity:0.84;">Con ${h.ruta}:</span>
+              <strong style="font-size:1.3rem; color:#E8FFBA; margin-left:4px;">${fmtNum(h.ice_con)} pts</strong>
+            </div>
+            <span class="pill-badge pill-badge-light" style="font-size:0.74rem;">${stCon.label}</span>
+          </div>
+        </div>
+
+        <!-- 4 Pilares -->
+        <div style="margin-top:18px;">
+          <div style="font-size:0.82rem; font-weight:700; color:var(--text-primary); margin-bottom:10px;">
+            Desglose de pilares <span style="font-weight:400; color:var(--text-secondary);">(foco principal: ${h.pilar_debil})</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:9px;">
+            ${pillars.map(p => {
+              const col = p.val >= 75 ? "#1B9C5E" : p.val >= 50 ? "#F2B705" : "#D9532F";
+              return `
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:3px;">
+                    <span style="color:var(--text-secondary);">${p.label}</span>
+                    <strong style="color:var(--text-primary);">${fmtNum(p.val)} pts</strong>
+                  </div>
+                  <div class="bar-track" style="height:7px; margin:0;">
+                    <div class="bar-fill" style="width:${p.val}%; background:${col};"></div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <!-- Métricas clave del hogar -->
+        <div class="mini-stat-grid">
+          <div class="mini-stat">
+            <div class="mini-stat-label">Consumo mensual hoy</div>
+            <div class="mini-stat-val">${fmtNum(h.cons_mes)} <span>kWh</span></div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Ahorro en factura</div>
+            <div class="mini-stat-val" style="color:var(--emerald);">${fmtCOP(h.ahorro_mes_cop)} <span>/mes (-${fmtNum(h.ahorro_pct_fac)}%)</span></div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Consumo hora pico</div>
+            <div class="mini-stat-val">${fmtNum(h.pct_pico)}<span>% (6–9 p.m.)</span></div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Recargo técnico / Vencidas</div>
+            <div class="mini-stat-val">${fmtNum(h.multa_reac)}<span>%</span> &middot; ${h.vencidas} <span>venc.</span></div>
+          </div>
+        </div>
+
+        <!-- Ruta y Productos recomendados -->
+        <div style="padding-top:12px; border-top:1px solid var(--border-soft);">
+          <div style="font-size:0.8rem; font-weight:700; color:var(--text-primary); margin-bottom:6px;">
+            ${h.ruta}: ${h.ruta_nombre}
+          </div>
+          <p style="font-size:0.83rem; color:var(--text-secondary); line-height:1.5; margin-bottom:12px;">
+            ${h.accion}
+          </p>
+          <div style="font-size:0.76rem; font-weight:700; color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:7px;">
+            Soluciones recomendadas para ${h.id}
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:7px;">
+            ${h.productos.map(pr => `<span class="prod-tag">${pr}</span>`).join("")}
+            <span class="prod-tag app-tag">App Mi ICE EPM (Propuesta)</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function filterByRouteAndScroll(code) {
+      activeRouteFilter = code;
+      activeStatusFilter = "all";
+      document.querySelectorAll("#statusFilterRow .filter-chip").forEach(b => b.classList.toggle("active", b.dataset.status === "all"));
+      document.querySelectorAll("#routeFilterRow .filter-chip").forEach(b => b.classList.toggle("active", b.dataset.route === code));
+      const firstMatch = DATA.homes.find(h => h.ruta === code);
+      if (firstMatch) selectedHomeId = firstMatch.id;
+      renderHomesTable();
+      selectHome(selectedHomeId);
+      document.getElementById("hogares").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // ==================== EVENTOS E INTERACTIVIDAD ====================
+    document.querySelectorAll("#trendRangeTabs .pill-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#trendRangeTabs .pill-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        trendRange = btn.dataset.range;
+        renderMonthlyChart();
+      });
+    });
+
+    document.querySelectorAll("#scenarioTabs .pill-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#scenarioTabs .pill-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        updateScenario(btn.dataset.scenario);
+      });
+    });
+
+    document.querySelectorAll("#dumbbellSortTabs .pill-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#dumbbellSortTabs .pill-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        dumbbellSort = btn.dataset.sort;
+        renderDumbbell();
+      });
+    });
+
+    document.querySelectorAll("#routeMetricTabs .pill-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#routeMetricTabs .pill-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        routeMetric = btn.dataset.metric;
+        renderRoutesChart();
+      });
+    });
+
+    document.querySelectorAll("#statusFilterRow .filter-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#statusFilterRow .filter-chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeStatusFilter = btn.dataset.status;
+        renderHomesTable();
+      });
+    });
+
+    document.querySelectorAll("#routeFilterRow .filter-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#routeFilterRow .filter-chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeRouteFilter = btn.dataset.route;
+        renderHomesTable();
+      });
+    });
+
+    // Barra de progreso y resaltado de sección activa al hacer scroll
+    const sectionIds = ["resumen", "perfiles", "semaforo", "nino", "portafolio", "hogares"];
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      document.getElementById("scrollProgress").style.width = `${Math.min(100, Math.max(0, pct))}%`;
+
+      let current = "resumen";
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 140) current = id;
+      }
+      document.querySelectorAll("#navLinks .nav-link").forEach(a => {
+        a.classList.toggle("active", a.getAttribute("href") === "#" + current);
+      });
+    });
+
+    // Inicialización
+    renderProfiles();
+    renderMonthlyChart();
+    updateScenario("con");
+    renderDumbbell();
+    renderRoutesChart();
+    renderPortfolioBars();
+    selectHome("H15");
+  </script>
+</body>
+</html>
