@@ -58,7 +58,7 @@ un orquestador ni una guía de ejecución end-to-end en el README actual.
 |---|---|---|
 | `consumos.csv` | 249.450 lecturas horarias de 22 hogares, del 4 de abril de 2025 al 28 de septiembre de 2026 18:00 | Perfil de carga, señales de reactiva/inyección, ICE, grupos y entrenamiento/evaluación GRU |
 | `facturas.csv` | 345 facturas, del 13 de mayo de 2025 al 11 de septiembre de 2026 | Estado, vencimiento, fecha de pago, conceptos facturados e historial de mora |
-| `dias_mora.csv` + `fecha_pago.csv` | 32 registros de mora con corte deducible al 14 de septiembre de 2026; 324 relaciones factura-hogar | Asociar la foto de mora a un hogar |
+| `dias_mora.csv` + `fecha_pago.csv` | 32 registros de mora; `due_date + days` sugiere el 14 de septiembre de 2026 como fecha común, pero los archivos no incluyen un campo que confirme el corte; 324 relaciones con `id_bill` y servicio | Asociar esos registros de mora a un hogar, no a una fila de `facturas.csv` |
 | `cuentas.csv` | 22 relaciones cuenta-hogar | Vincular lecturas y facturas |
 | Tablas derivadas | ICE, grupos G1–G5 y 22.704 predicciones horarias de prueba | Integrar el diagnóstico y construir la línea base mensual simulada |
 | `portafolio.csv` | 6 productos | Resolver códigos de producto en las rutas |
@@ -108,30 +108,104 @@ predictivas de mora.
 Los archivos disponibles tienen 345 facturas para 22 hogares: 268 con estado
 `Pagada`, 50 `Pendiente` y 27 `Cancelada`. Entre las 268 pagadas, 126 tienen
 fecha de pago posterior al vencimiento y 142 se pagaron en o antes de esa
-fecha. Esos conteos describen el historial de esta muestra; **no son
-probabilidades de incumplimiento futuro**. Las 32 filas de `dias_mora.csv`
-corresponden a una foto al 14 de septiembre de 2026 (la fecha de vencimiento
-más los días de mora coincide con ese corte).
+fecha. Para evaluar la hipótesis más específica de pago con **más de cinco
+días** de atraso, se consideran únicamente facturas pagadas con fechas válidas
+y cronología coherente:
 
-Hay una inconsistencia que debe resolverse antes de entrenar o presentar
-predicción de mora: **4 facturas `Pendiente` y 5 `Cancelada` tienen fecha de
-pago informada**. Además, `facturas.csv` no tiene la llave `id_bill` usada por
-el archivo de mora, por lo que no se puede reconciliar toda la foto de mora
-contra el estado de cada factura en esa tabla. El cálculo consolidado actual
-usa el estado `Pagada`; el panel mensual reconoce pago por fecha sin exigir ese
-estado. No se debe escoger silenciosamente cuál campo prevalece.
+| Resultado retrospectivo | Casos |
+|---|---:|
+| Etiquetables | 267 |
+| Pago con más de 5 días de atraso (positivos) | 91 |
+| Pago en o antes de 5 días después del vencimiento (negativos) | 176 |
 
-**Alternativa defendible hoy:** presentar el pilar de pago como indicador
-retrospectivo, acompañarlo de número de pendientes/vencidas y días de atraso, y
-usar reglas transparentes para priorizar contacto o revisión. No publicar una
-probabilidad de mora. Para una etapa supervisada, primero hay que acordar la
-definición y ventana de maduración del objetivo (pago después del vencimiento
-o impago a una fecha de observación), excluir cancelaciones y resultados aún
-censurados, reconciliar estados y fechas, y disponer de más hogares e
-historial. Después se puede evaluar un modelo base con separación temporal y
-por hogar, y métricas de clasificación y calibración. Con 22 hogares y
-facturas repetidas por hogar, la muestra actual no demuestra generalización ni
-calibración fiable.
+Una factura pagada se excluyó porque su fecha de pago antecede a `date` y queda
+13 días antes del vencimiento. Si `date` representa la emisión de la factura,
+la secuencia es anómala y debe verificarse con el responsable de los datos. La
+etiqueta de 267 casos describe **atraso observado entre facturas que finalmente
+figuran como pagadas**. Los 91 casos positivos no son una probabilidad de mora
+individual, no incluyen impagos persistentes y no permiten afirmar el riesgo
+futuro de un hogar. Los 50 pendientes y 27 cancelados se mantienen aparte; no
+se etiquetan sin una fecha de corte y una regla de maduración.
+
+Se encontraron **9 contradicciones entre estado y fecha de pago**: 4 filas
+`Pendiente` y 5 `Cancelada` tienen fecha de pago. No hay filas `Pagada` sin
+fecha de pago. En los estados sin fecha hay 46 pendientes y 22 canceladas.
+Estas contradicciones requieren conciliación; no se debe escoger
+silenciosamente cuál campo prevalece.
+
+#### Tratamiento de facturas `Cancelada`
+
+La regla metodológica del ICE es excluir las facturas cuyo estado es
+`Cancelada`, porque se consideran facturas reemplazadas y no facturas vigentes
+adicionales del hogar. Esta es la convención usada para evitar contar dos veces
+la factura original y su reemplazo; debe entenderse como una regla del análisis,
+no como una validación independiente del proceso de anulación en el sistema
+fuente.
+
+El código excluye `state = 'Cancelada'` de las agregaciones directas de
+`facturas.csv` tanto en el ICE consolidado como en el cálculo mensual. Con los
+datos actuales, 27 de las 345 facturas están canceladas; esos filtros conservan
+318 filas y ninguna de las 27 entra en esas agregaciones. Las cinco filas
+`Cancelada` con fecha de pago registrada también se excluyen por su estado: la
+fecha no prevalece automáticamente sobre `state`. Son las siguientes; se
+muestran solo el hogar seudónimo y las fechas necesarias para exponer la
+inconsistencia:
+
+| Hogar | Fecha de factura | Vencimiento | Fecha de pago registrada | Diferencia frente al vencimiento |
+|---|---|---|---|---:|
+| H01 | 2026-02-11 | 2026-02-19 | 2026-02-12 | 7 días antes |
+| H07 | 2026-02-11 | 2026-02-19 | 2026-02-12 | 7 días antes |
+| H08 | 2025-06-11 | 2025-06-19 | 2025-08-03 | 45 días después |
+| H08 | 2025-07-12 | 2025-07-20 | 2025-08-03 | 14 días después |
+| H12 | 2026-02-11 | 2026-02-19 | 2026-02-12 | 7 días antes |
+
+Por tanto, el hallazgo es una contradicción entre el estado `Cancelada` y una
+fecha de pago informada; no basta por sí solo para afirmar que el pago se
+liquidó correctamente ni para cambiar la clasificación de esas filas. Para
+resolverlo se requiere conciliar el estado y la relación entre factura
+reemplazada y factura sustituta en el sistema de origen.
+
+La llave también limita la conciliación: `facturas.csv` no contiene `id_bill`,
+mientras que `dias_mora.csv` sí lo contiene. Los 32 `id_bill` de mora aparecen
+en `fecha_pago.csv`, que permite asociarlos exactamente a un `id_service`, pero
+no a una fila de factura. Por eso no se enlaza `dias_mora.csv` con
+`facturas.csv` por orden de filas, fechas aproximadas u otras coincidencias
+heurísticas. `due_date + days` da el 14 de septiembre de 2026 para los 32
+registros, lo que sugiere un corte común, pero no lo confirma: falta un campo
+explícito de fecha de extracción.
+
+La exclusión anterior puede verificarse para las agregaciones directas de
+facturas, pero no para el conteo separado de cartera vencida: este se calcula
+desde `dias_mora.csv` y se enlaza con `fecha_pago.csv` sin consultar el estado
+de `facturas.csv`. Como falta `id_bill` en `facturas.csv`, no es posible
+determinar si alguno de esos registros de mora corresponde a una factura
+cancelada. No debe inferirse esa correspondencia por orden de filas o por
+fechas aproximadas; se necesita una llave de factura compartida y reconciliada.
+
+**Conclusión actual: diagnóstico retrospectivo, no modelo supervisado.** El
+pilar de pago del ICE puede describir el historial disponible y apoyar reglas
+transparentes de revisión o contacto; no debe interpretarse como una
+probabilidad de mora. Para un modelo defendible se necesitan:
+
+- `id_bill` estable en `facturas.csv` y en las tablas relacionadas, para
+  reconciliar cada factura sin aproximaciones.
+- Fecha de corte/extracción y un historial temporal de estados y pagos.
+- Una definición del objetivo y su horizonte: atraso mayor a cinco días entre
+  pagos completados o mora/impago a una fecha de observación. Deben definirse
+  maduración, cancelaciones y casos todavía pendientes.
+- Fechas y estados corregidos o explicados, incluida la anomalía de cronología.
+- Variables disponibles en el instante de predicción; excluir fecha de pago y
+  otros campos posteriores al resultado para evitar fuga de información.
+- Más hogares y periodos para evaluar generalización.
+
+Una partición temporal sería preferible a separar facturas aleatoriamente,
+manteniendo las observaciones del mismo hogar agrupadas al evaluar hogares
+nuevos. Como referencia de tamaño, una división ilustrativa de los 267 casos
+produciría entrenamiento hasta marzo de 2026 (175 casos, 67 positivos),
+validación abril-junio (51, 16 positivos) y prueba julio-septiembre (41, 8
+positivos). La prueba es pequeña y contiene hogares ya observados; este diseño
+no basta para sostener métricas robustas ni generalización a nuevos hogares.
+No se entrenó un modelo ni se reportan métricas predictivas.
 
 ### C. Índice de Comportamiento Energético (ICE) — **Cumplido como índice interno**
 
@@ -323,10 +397,12 @@ Con las cautelas anteriores, EPM podría usar el prototipo para:
 - **Muestra pequeña y correlacionada:** 22 hogares no representan por sí solos
   la diversidad de clientes de EPM. Facturas repetidas del mismo hogar no son
   observaciones independientes.
-- **Datos de pago:** nueve registros tienen fecha de pago a pesar de estar
-  marcados `Pendiente` o `Cancelada`. Debe reconciliarse estado, fecha y llave
-  de factura antes de construir etiquetas de mora. El conjunto actual no
-  permite defender probabilidades calibradas.
+- **Datos de pago:** hay nueve contradicciones de estado/fecha, una cronología
+  anómala y falta `id_bill` en `facturas.csv`. La etiqueta hipotética disponible
+  solo cubre 267 pagos completados con fechas coherentes (91 con más de cinco
+  días de atraso y 176 sin ese atraso). No mide riesgo individual ni permite
+  etiquetar pendientes sin corte y maduración; el conjunto no permite defender
+  probabilidades calibradas.
 - **Reproducción:** las etapas se ejecutan como scripts separados y dependen de
   archivos intermedios; falta una orquestación y una guía de ejecución
   reproducible desde datos hasta resultados.

@@ -134,3 +134,41 @@ Las métricas se evalúan en **unidades físicas reales** (desescaladas: kWh/h p
 ## 4. Evaluación Semanal con Horizonte `H = 24h`
 
 Aunque la red predice bloques de **24 horas** (`H = 24`), la evaluación disponible genera ventanas diarias no solapadas sobre 1.032 horas por hogar (43 días completos). La simulación de El Niño **no** realiza un *rollout* recursivo de siete o treinta días: estima el consumo mensual como la media de las predicciones disponibles multiplicada por 720 horas. La proyección económica/energética a seis meses mantiene constantes los supuestos del escenario; no es un pronóstico de seis meses de la GRU.
+
+## 5. Auditoría retrospectiva de salud de pago
+
+La auditoría de `facturas.csv`, `dias_mora.csv`, `fecha_pago.csv` y
+`cuentas.csv` no entrenó un modelo y no modifica la fórmula, pesos ni
+umbrales del ICE. El pilar de salud de pago sigue siendo un resumen
+retrospectivo, no una probabilidad supervisada de mora.
+
+Como hipótesis descriptiva se evaluó `date_payment - date_expiration > 5`
+días, exclusivamente para facturas `Pagada` con fechas disponibles y
+cronología coherente. De 268 facturas pagadas, una se excluyó porque el pago
+figura antes de `date` y 13 días antes del vencimiento; la secuencia requiere
+confirmación si `date` representa la emisión. Los 267 casos restantes se
+distribuyen en 91 pagos con más de cinco días de atraso y 176 pagos en o antes
+de cinco días después del vencimiento. Esto describe atraso **condicionado a
+que la factura terminó pagándose**; no estima riesgo individual futuro ni
+incluye impagos persistentes. No se etiquetaron las 50 facturas pendientes ni
+las 27 canceladas.
+
+Se identificaron 9 contradicciones de estado/fecha: 4 filas `Pendiente` y 5
+`Cancelada` tienen `date_payment`; no hay filas `Pagada` sin fecha. Además,
+`facturas.csv` carece de `id_bill`. Aunque los 32 `id_bill` de `dias_mora.csv`
+se encuentran en `fecha_pago.csv` y se pueden vincular exactamente con un
+servicio, esa llave no está en `facturas.csv`, por lo que no se puede
+identificar la factura correspondiente. No se deben unir esos datos por orden
+de filas ni por similitud aproximada de fechas. La suma `due_date + days`
+sugiere el 14 de septiembre de 2026 como corte común de las 32 filas, pero los
+archivos no contienen una fecha de corte explícita que lo confirme.
+
+**Conclusión:** por ahora, salud de pago se presenta como diagnóstico
+retrospectivo. Un modelo supervisado defendible requiere una llave `id_bill`
+compartida, fecha de extracción y estados históricos, reglas explícitas de
+objetivo y maduración (incluidas cancelaciones y pendientes), resolución de
+fechas/estados inconsistentes, variables disponibles en el momento de
+predicción y más hogares y periodos. La evaluación futura debe ser temporal,
+evitar mezclar facturas del mismo hogar entre particiones cuando se mida
+generalización a hogares nuevos y no usar variables posteriores al resultado.
+No se reportan métricas de un modelo.
