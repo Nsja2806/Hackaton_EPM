@@ -116,7 +116,7 @@ $$\mathcal{L}_{\text{total}} = \alpha_c \cdot \mathcal{L}_{\delta}(\hat{c} - c) 
 
 ## 3. Guía Detallada de Métricas de Evaluación e Interpretación
 
-Las métricas se evalúan en **unidades físicas reales** (desescaladas: kWh/h para `cons` y kVArh/h para `reactive_ex`) sobre el conjunto de **Test** (44 días, cubriendo 6 semanas completas).
+Las métricas se evalúan en **unidades físicas reales** (desescaladas: kWh/h para `cons` y kVArh/h para `reactive_ex`) sobre el conjunto de **Test**. El archivo disponible contiene 1.032 horas por hogar, del 16 de agosto de 2026 00:00 al 27 de septiembre de 2026 23:00 (43 días completos). Aunque el corte temporal previsto llega al 28 de septiembre, no hay una ventana completa de 24 horas para esa última fecha.
 
 | Métrica | Fórmula | Unidades | Qué mide | Cómo se interpreta en este proyecto |
 | :--- | :--- | :---: | :--- | :--- |
@@ -133,6 +133,4 @@ Las métricas se evalúan en **unidades físicas reales** (desescaladas: kWh/h p
 
 ## 4. Evaluación Semanal con Horizonte `H = 24h`
 
-Aunque la red predice bloques de **24 horas** (`H = 24`), la evaluación cubre **semanas completas** de dos formas complementarias:
-1. **Evaluación rodante diaria (*rolling 24h*) sobre los 44 días de Test (~6.3 semanas):** Cada día se genera el pronóstico de las siguientes 24h y se desagrega el error por **día de la semana (lunes a domingo)** y por **total semanal**, verificando que la GRU capture tanto días laborales como fines de semana.
-2. **Proyección recursiva (*rollout*) a 7 días y 30 días (para El Niño):** Al predecir escenarios futuros sin datos reales aún, la predicción del día $d$ se retroalimenta como entrada para predecir el día $d+1$, permitiendo construir la curva mensual completa de 720 horas necesaria para simular el **$\widehat{\text{ICE}}$ sin ruta vs. con ruta**.
+Aunque la red predice bloques de **24 horas** (`H = 24`), la evaluación disponible genera ventanas diarias no solapadas sobre 1.032 horas por hogar (43 días completos). La simulación de El Niño **no** realiza un *rollout* recursivo de siete o treinta días: estima el consumo mensual como la media de las predicciones disponibles multiplicada por 720 horas. La proyección económica/energética a seis meses mantiene constantes los supuestos del escenario; no es un pronóstico de seis meses de la GRU.

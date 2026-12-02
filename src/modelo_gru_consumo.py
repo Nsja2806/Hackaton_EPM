@@ -622,7 +622,7 @@ def generar_graficas_modelo(
     ax2.set_ylabel("WAPE horario (%)")
     ax2.legend(title="Modelo")
 
-    fig.suptitle("Validación en Test (44 días / >6 semanas): GRU vs. Baselines estacionales", fontsize=13.5, fontweight="bold", y=1.01)
+    fig.suptitle("Validación en Test (43 días / 1.032 horas por hogar): GRU vs. Baselines estacionales", fontsize=13.5, fontweight="bold", y=1.01)
     plt.tight_layout()
     plt.savefig(rutas.graficas / "10_gru_vs_baseline_metricas.png", bbox_inches="tight")
     plt.close(fig)
@@ -837,7 +837,7 @@ def main() -> None:
     # Generamos las 4 gráficas de diagnóstico del modelo
     generar_graficas_modelo(df_grid, mejor_hist, df_comp, df_pred_test, mejor_modelo, mapa_hogar_id, rutas)
 
-    print("\n=== MÉTRICAS FINALES EN TEST (44 DÍAS / >6 SEMANAS) ===")
+    print("\n=== MÉTRICAS FINALES EN TEST (43 DÍAS / 1.032 HORAS POR HOGAR) ===")
     print(df_comp.round(4).to_string(index=False))
     print("\n=== RESUMEN POR HOGAR (TOP 5 MEJOR Y PEOR WAPE EN cons) ===")
     print(pd.concat([df_hh.head(5), df_hh.tail(5)]).round(3).to_string(index=False))

@@ -7,9 +7,8 @@ Integra los 3 bloques previos del proyecto:
     3. Pronóstico Multi-Salida de la GRU        -> `gru_predicciones_test.csv`
 
 Simula para los 22 hogares dos escenarios del Fenómeno del Niño (duración 6 meses):
-    - Escenario Niño SIN ruta: alza tarifaria del +25% (conservadora frente al +45.5%
-      observado históricamente en `facturas.csv`), +8% demanda por calor y mayor estrés
-      de liquidez en hogares ya vulnerables.
+    - Escenario Niño SIN ruta: supuestos de +25% en tarifa y +8% en demanda,
+      además de mayor estrés de liquidez en hogares ya vulnerables.
     - Escenario Niño CON ruta personalizada: aplicación de acciones técnicas y financieras
       específicas según categoría ICE + pilar más débil + grupo de firma eléctrica.
 
@@ -33,21 +32,21 @@ import seaborn as sns
 # ---------------------------------------------------------------------------
 @dataclass(frozen=True)
 class ConfigSimulacionNino:
-    # Pesos oficiales del ICE
+    # Pesos existentes del ICE
     w_eficiencia: float = 0.30
     w_horario: float = 0.20
     w_reactiva: float = 0.15
     w_pago: float = 0.35
 
-    # Parámetros tarifarios observados en facturas.csv (Estrato 3, >1,000 msnm)
+    # Parámetros tarifarios de simulación; no son tarifas verificadas para cada hogar.
     tarifa_base_cop_kwh: float = 782.0
-    tarifa_reactiva_base_cop: float = 590.0  # Factor M promedio en facturas con exceso
+    tarifa_reactiva_base_cop: float = 590.0
     alumbrado_cop: float = 4800.0
     umbral_subsidio_kwh: float = 130.0
     pct_subsidio_estrato3: float = 0.15
 
-    # Choque Fenómeno del Niño (escenario de estrés conservador)
-    alza_tarifa_nino: float = 0.25           # +25% tarifa (vs +45.5% máximo histórico)
+    # Supuestos de estrés establecidos para el escenario (no son observaciones)
+    alza_tarifa_nino: float = 0.25           # +25% en tarifa
     alza_demanda_nino: float = 0.08          # +8% consumo por calor/uso intensivo
     meses_nino: int = 6                      # Horizonte de simulación (6 meses)
 
@@ -102,9 +101,8 @@ def calcular_factura_estrato3(
     cfg: ConfigSimulacionNino,
 ) -> tuple[float, float]:
     """
-    Calcula el valor mensual de la factura en COP aplicando la regla real
-    de Estrato 3 (>1,000 msnm): 15% de subsidio solo sobre los primeros 130 kWh.
-    Retorna (valor_factura_cop, pct_multa_reactiva).
+    Calcula una factura mensual estimada en COP usando los parámetros configurados
+    para el escenario tipo Estrato 3. Retorna (valor_factura_cop, pct_multa_reactiva).
     """
     costo_activo = kwh_mes * tarifa_kwh
     kwh_subsidiados = min(kwh_mes, cfg.umbral_subsidio_kwh)
@@ -197,9 +195,9 @@ class DefinicionRuta:
     nombre: str
     prioridad: str
     acciones_hogar: str
-    codigos_portafolio_csv: tuple[str, ...]  # Mínimo 2 códigos oficiales de portafolio_epm.csv
+    codigos_portafolio_csv: tuple[str, ...]  # Códigos del portafolio.csv
     nuevo_servicio_propuesto: str            # Servicio digital nuevo propuesto por el equipo
-    # Factores de impacto técnico/financiero esperados al aplicar la ruta
+    # Supuestos de impacto técnico/financiero al construir el escenario con ruta
     red_consumo: float          # Ej. 0.12 = reduce consumo mensual en 12%
     red_base_p10: float         # Ej. 0.20 = reduce consumo vampiro p10 en 20%
     red_pico_rel: float         # Ej. 0.18 = reduce participación en pico 18-21h
@@ -218,7 +216,7 @@ CATALOGO_RUTAS: dict[str, DefinicionRuta] = {
         codigo="R1",
         nombre="Choque Técnico-Comercial Prosumer",
         prioridad="1 - Urgente (Caso Especial)",
-        acciones_hogar="Almacenar excedentes solares diurnos para cubrir picos 18–21h, revisar red interna/inversor (bajar 85% reactiva) y controlar cartera.",
+        acciones_hogar="Almacenar excedentes solares diurnos para cubrir picos 18–21h, revisar red interna/inversor (reducción supuesta del 75% en reactiva) y controlar cartera.",
         codigos_portafolio_csv=("SOLAR_BATERIAS", "EPM_A_TU_PUERTA", "PREPAGO"),
         nuevo_servicio_propuesto=NUEVO_SERVICIO_APP,
         red_consumo=0.05,
@@ -274,7 +272,7 @@ CATALOGO_RUTAS: dict[str, DefinicionRuta] = {
         codigo="R5",
         nombre="Prevención de Mora Oculta y Alivio de Liquidez",
         prioridad="2 - Alta (Blindaje Financiero)",
-        acciones_hogar="Migrar a control de gasto prepago para eliminar intereses de mora recurrentes y vincular a solar comunitaria sin inversión inicial.",
+        acciones_hogar="Migrar a control de gasto prepago para ayudar a reducir el riesgo de intereses de mora y vincular a solar comunitaria sin inversión inicial.",
         codigos_portafolio_csv=("PREPAGO", "SOLAR_COMUNITARIA"),
         nuevo_servicio_propuesto=NUEVO_SERVICIO_APP,
         red_consumo=0.06,
@@ -303,10 +301,10 @@ CATALOGO_RUTAS: dict[str, DefinicionRuta] = {
 
 def cargar_portafolio_oficial(rutas: RutasProyecto) -> dict[str, str]:
     """
-    Lee `data/portafolio_epm.csv` vía SQLite y valida que cada ruta tenga
+    Lee `data/portafolio.csv` vía SQLite y valida que cada ruta tenga
     al menos 2 productos oficiales registrados en el archivo.
     """
-    df_port = pd.read_csv(rutas.datos / "portafolio_epm.csv")
+    df_port = pd.read_csv(rutas.datos / "portafolio.csv")
     conn = sqlite3.connect(":memory:")
     df_port.to_sql("portafolio_epm", conn, index=False, if_exists="replace")
     df_q = pd.read_sql_query("SELECT codigo, producto FROM portafolio_epm ORDER BY codigo;", conn)
@@ -360,9 +358,10 @@ def simular_escenarios(
     df: pd.DataFrame, mapa_portafolio: dict[str, str], cfg: ConfigSimulacionNino
 ) -> pd.DataFrame:
     """
-    Aplica las curvas proyectadas por la GRU como línea base de cada hogar,
-    simula el choque de El Niño SIN ruta y luego CON su ruta personalizada,
-    recalculando el ICE y la factura mensual en COP para ambos casos.
+    Usa las predicciones horarias de 24 horas disponibles en test para estimar una
+    línea base mensual (media horaria * 720), aplica el escenario Niño sin ruta y
+    luego con ruta personalizada, y recalcula ICE y factura para ambos casos.
+    Los cambios atribuibles a rutas son supuestos de escenario, no ahorros medidos.
     """
     tarifa_nino = cfg.tarifa_base_cop_kwh * (1.0 + cfg.alza_tarifa_nino)
     tarifa_react_nino = cfg.tarifa_reactiva_base_cop * (1.0 + cfg.alza_tarifa_nino)
@@ -457,6 +456,231 @@ def simular_escenarios(
 
     res = pd.DataFrame(registros).sort_values(["codigo_ruta", "delta_ice"], ascending=[True, False]).reset_index(drop=True)
     return res
+
+
+def generar_indicadores_energeticos(
+    df_sim: pd.DataFrame, rutas: RutasProyecto, cfg: ConfigSimulacionNino
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Valida y exporta indicadores energéticos globales, por hogar y por ruta."""
+    columnas_consumo = ["kwh_nino_sin_ruta", "kwh_nino_con_ruta"]
+    columnas_requeridas = ["id_service", "codigo_ruta", "nombre_ruta", *columnas_consumo]
+    faltantes = sorted(set(columnas_requeridas) - set(df_sim.columns))
+    if faltantes:
+        raise ValueError(f"Faltan columnas requeridas para indicadores energéticos: {faltantes}")
+    if len(df_sim) != 22 or df_sim["id_service"].nunique() != 22:
+        raise ValueError(
+            "La consolidación requiere exactamente 22 hogares únicos; "
+            f"se recibieron {len(df_sim)} filas y {df_sim['id_service'].nunique()} hogares."
+        )
+    if df_sim[columnas_requeridas].isnull().any().any():
+        raise ValueError("Hay valores nulos en los hogares, rutas o consumos de entrada.")
+    if cfg.meses_nino != 6:
+        raise ValueError("Los indicadores de esta salida están definidos para seis meses.")
+
+    hogares = df_sim[columnas_requeridas].copy()
+    for columna in columnas_consumo:
+        hogares[columna] = pd.to_numeric(hogares[columna], errors="coerce")
+        valores = hogares[columna].to_numpy(dtype=float)
+        if not np.isfinite(valores).all():
+            raise ValueError(f"El indicador de consumo '{columna}' tiene valores nulos o no numéricos.")
+        if (valores < 0).any():
+            raise ValueError(f"El indicador de consumo '{columna}' contiene valores negativos.")
+
+    if hogares["kwh_nino_sin_ruta"].eq(0).any():
+        ids = hogares.loc[hogares["kwh_nino_sin_ruta"].eq(0), "id_service"].tolist()
+        raise ValueError(f"No se puede calcular la reducción porcentual: consumo base cero en {ids}.")
+    rutas_desconocidas = sorted(set(hogares["codigo_ruta"]) - set(CATALOGO_RUTAS))
+    if rutas_desconocidas:
+        raise ValueError(f"Se encontraron códigos de ruta sin definición: {rutas_desconocidas}.")
+
+    hogares = hogares.rename(
+        columns={
+            "id_service": "id_hogar",
+            "kwh_nino_sin_ruta": "consumo_mensual_sin_intervencion_kwh",
+            "kwh_nino_con_ruta": "consumo_mensual_con_intervencion_kwh",
+        }
+    )
+    hogares["ahorro_energetico_mensual_kwh"] = (
+        hogares["consumo_mensual_sin_intervencion_kwh"]
+        - hogares["consumo_mensual_con_intervencion_kwh"]
+    )
+    hogares["reduccion_consumo_pct"] = (
+        hogares["ahorro_energetico_mensual_kwh"]
+        / hogares["consumo_mensual_sin_intervencion_kwh"]
+        * 100.0
+    )
+    hogares["ahorro_energetico_6_meses_kwh"] = (
+        hogares["ahorro_energetico_mensual_kwh"] * cfg.meses_nino
+    )
+    hogares["ahorro_energetico_6_meses_gwh"] = (
+        hogares["ahorro_energetico_6_meses_kwh"] / 1_000_000.0
+    )
+    hogares = hogares[
+        [
+            "id_hogar",
+            "codigo_ruta",
+            "nombre_ruta",
+            "consumo_mensual_sin_intervencion_kwh",
+            "consumo_mensual_con_intervencion_kwh",
+            "ahorro_energetico_mensual_kwh",
+            "reduccion_consumo_pct",
+            "ahorro_energetico_6_meses_kwh",
+            "ahorro_energetico_6_meses_gwh",
+        ]
+    ]
+
+    por_ruta = (
+        hogares.groupby("codigo_ruta")
+        .agg(
+            numero_hogares=("id_hogar", "count"),
+            consumo_mensual_sin_intervencion_kwh=(
+                "consumo_mensual_sin_intervencion_kwh",
+                "sum",
+            ),
+            consumo_mensual_con_intervencion_kwh=(
+                "consumo_mensual_con_intervencion_kwh",
+                "sum",
+            ),
+            ahorro_energetico_mensual_kwh=("ahorro_energetico_mensual_kwh", "sum"),
+        )
+        .reindex(CATALOGO_RUTAS.keys(), fill_value=0)
+        .rename_axis("codigo_ruta")
+        .reset_index()
+    )
+    por_ruta["nombre_ruta"] = por_ruta["codigo_ruta"].map(
+        {codigo: ruta.nombre for codigo, ruta in CATALOGO_RUTAS.items()}
+    )
+    por_ruta["reduccion_consumo_pct"] = (
+        por_ruta["ahorro_energetico_mensual_kwh"]
+        / por_ruta["consumo_mensual_sin_intervencion_kwh"].replace(0, np.nan)
+        * 100.0
+    ).fillna(0.0)
+    por_ruta["ahorro_energetico_6_meses_kwh"] = (
+        por_ruta["ahorro_energetico_mensual_kwh"] * cfg.meses_nino
+    )
+    por_ruta["ahorro_energetico_6_meses_gwh"] = (
+        por_ruta["ahorro_energetico_6_meses_kwh"] / 1_000_000.0
+    )
+    por_ruta = por_ruta[
+        [
+            "codigo_ruta",
+            "nombre_ruta",
+            "numero_hogares",
+            "consumo_mensual_sin_intervencion_kwh",
+            "consumo_mensual_con_intervencion_kwh",
+            "ahorro_energetico_mensual_kwh",
+            "reduccion_consumo_pct",
+            "ahorro_energetico_6_meses_kwh",
+            "ahorro_energetico_6_meses_gwh",
+        ]
+    ]
+
+    suma_sin = hogares["consumo_mensual_sin_intervencion_kwh"].sum()
+    suma_con = hogares["consumo_mensual_con_intervencion_kwh"].sum()
+    ahorro_mensual = suma_sin - suma_con
+    ahorro_6_meses = ahorro_mensual * cfg.meses_nino
+    global_ = pd.DataFrame(
+        [
+            {
+                "numero_hogares": len(hogares),
+                "consumo_mensual_sin_intervencion_kwh": suma_sin,
+                "consumo_mensual_con_intervencion_kwh": suma_con,
+                "ahorro_energetico_mensual_kwh": ahorro_mensual,
+                "reduccion_consumo_pct": ahorro_mensual / suma_sin * 100.0,
+                "ahorro_energetico_6_meses_kwh": ahorro_6_meses,
+                "ahorro_energetico_6_meses_mwh": ahorro_6_meses / 1_000.0,
+                "ahorro_energetico_6_meses_gwh": ahorro_6_meses / 1_000_000.0,
+            }
+        ]
+    )
+
+    for nombre, tabla in [("por hogar", hogares), ("por ruta", por_ruta), ("global", global_)]:
+        if tabla.isnull().any().any():
+            raise ValueError(f"Hay valores nulos en los indicadores finales {nombre}.")
+        columnas_numericas = tabla.select_dtypes(include=[np.number]).columns
+        if not np.isfinite(tabla[columnas_numericas].to_numpy(dtype=float)).all():
+            raise ValueError(f"Hay valores no finitos en los indicadores finales {nombre}.")
+
+    if not np.allclose(
+        hogares["ahorro_energetico_mensual_kwh"],
+        hogares["consumo_mensual_sin_intervencion_kwh"]
+        - hogares["consumo_mensual_con_intervencion_kwh"],
+    ):
+        raise ValueError("El ahorro energético por hogar no coincide con consumo sin menos con ruta.")
+    if not np.allclose(
+        hogares["reduccion_consumo_pct"],
+        hogares["ahorro_energetico_mensual_kwh"]
+        / hogares["consumo_mensual_sin_intervencion_kwh"]
+        * 100.0,
+    ):
+        raise ValueError("El porcentaje de reducción por hogar no coincide con su fórmula.")
+    if not np.allclose(
+        por_ruta["ahorro_energetico_mensual_kwh"],
+        por_ruta["consumo_mensual_sin_intervencion_kwh"]
+        - por_ruta["consumo_mensual_con_intervencion_kwh"],
+    ):
+        raise ValueError("El ahorro energético por ruta no coincide con consumo sin menos con ruta.")
+    if not np.allclose(
+        por_ruta["reduccion_consumo_pct"],
+        por_ruta["ahorro_energetico_mensual_kwh"]
+        / por_ruta["consumo_mensual_sin_intervencion_kwh"].replace(0, np.inf)
+        * 100.0,
+    ):
+        raise ValueError("El porcentaje de reducción por ruta no coincide con su fórmula.")
+    if not np.isclose(
+        global_.loc[0, "ahorro_energetico_mensual_kwh"],
+        global_.loc[0, "consumo_mensual_sin_intervencion_kwh"]
+        - global_.loc[0, "consumo_mensual_con_intervencion_kwh"],
+    ):
+        raise ValueError("El ahorro energético global no coincide con consumo sin menos con ruta.")
+    if not np.isclose(
+        global_.loc[0, "reduccion_consumo_pct"],
+        global_.loc[0, "ahorro_energetico_mensual_kwh"]
+        / global_.loc[0, "consumo_mensual_sin_intervencion_kwh"]
+        * 100.0,
+    ):
+        raise ValueError("El porcentaje de reducción global no coincide con su fórmula.")
+    columnas_sumables = [
+        "consumo_mensual_sin_intervencion_kwh",
+        "consumo_mensual_con_intervencion_kwh",
+        "ahorro_energetico_mensual_kwh",
+        "ahorro_energetico_6_meses_kwh",
+        "ahorro_energetico_6_meses_gwh",
+    ]
+    for nombre, tabla in [("hogar", hogares), ("ruta", por_ruta)]:
+        for columna in columnas_sumables:
+            if not np.isclose(tabla[columna].sum(), global_.loc[0, columna]):
+                raise ValueError(f"La suma por {nombre} de '{columna}' no coincide con el total global.")
+        hogares_consolidados = (
+            tabla["numero_hogares"].sum() if nombre == "ruta" else tabla["id_hogar"].count()
+        )
+        if int(hogares_consolidados) != 22:
+            raise ValueError(f"La cantidad de hogares consolidada por {nombre} no suma 22.")
+    for tabla, unidad in [
+        (hogares, "hogar"),
+        (por_ruta, "ruta"),
+        (global_, "global"),
+    ]:
+        if not np.allclose(
+            tabla["ahorro_energetico_6_meses_kwh"],
+            tabla["ahorro_energetico_mensual_kwh"] * cfg.meses_nino,
+        ):
+            raise ValueError(f"El ahorro acumulado a seis meses por {unidad} no coincide con su fórmula.")
+        mwh = tabla["ahorro_energetico_6_meses_kwh"] / 1_000.0
+        gwh = tabla["ahorro_energetico_6_meses_kwh"] / 1_000_000.0
+        if unidad == "global":
+            if not np.isclose(mwh.iloc[0], tabla["ahorro_energetico_6_meses_mwh"].iloc[0]):
+                raise ValueError("La conversión global de kWh a MWh no es coherente.")
+        elif "ahorro_energetico_6_meses_mwh" in tabla:
+            if not np.allclose(mwh, tabla["ahorro_energetico_6_meses_mwh"]):
+                raise ValueError(f"La conversión de kWh a MWh por {unidad} no es coherente.")
+        if not np.allclose(gwh, tabla["ahorro_energetico_6_meses_gwh"]):
+            raise ValueError(f"La conversión de kWh a GWh por {unidad} no es coherente.")
+
+    hogares.to_csv(rutas.tablas / "impacto_energetico_por_hogar.csv", index=False)
+    por_ruta.to_csv(rutas.tablas / "impacto_energetico_por_ruta.csv", index=False)
+    global_.to_csv(rutas.tablas / "impacto_energetico_global.csv", index=False)
+    return global_, hogares, por_ruta
 
 
 # ---------------------------------------------------------------------------
@@ -651,6 +875,7 @@ def main() -> None:
     df_base = cargar_base_integrada(rutas)
     df_sim = simular_escenarios(df_base, mapa_portafolio, cfg)
     df_sim.to_csv(rutas.tablas / "rutas_nino_y_portafolio_hogares.csv", index=False)
+    impacto_global, _, _ = generar_indicadores_energeticos(df_sim, rutas, cfg)
 
     # Resumen ejecutivo por ruta + portafolio oficial EPM (CSV) + App ICE
     resumen_rutas = (
@@ -688,6 +913,8 @@ def main() -> None:
     print(f"  - Mejora promedio ICE: +{delta_prom:.1f} puntos")
     print(f"  - Ahorro mensual combinado: ${ahorro_total_mes:,.0f} COP/mes")
     print(f"  - Ahorro acumulado en 6 meses de El Niño: ${ahorro_total_6m:,.0f} COP")
+    print("\n=== IMPACTO ENERGÉTICO ESTIMADO (22 HOGARES) ===")
+    print(impacto_global.to_string(index=False))
 
 
 if __name__ == "__main__":

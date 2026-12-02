@@ -43,7 +43,7 @@ import seaborn as sns
 # ---------------------------------------------------------------------------
 @dataclass(frozen=True)
 class ConfigICE:
-    """Parámetros oficiales del ICE (pesos y cortes de categoría)."""
+    """Parámetros definidos para el ICE (pesos y cortes de categoría)."""
 
     peso_eficiencia: float = 0.30
     peso_horario: float = 0.20
@@ -369,9 +369,9 @@ def calcular_ice_mensual(
         .rename(columns={"pct_multa_reactiva": "pct_multa_reactiva_mes"})
     )
     panel = df_en_m.merge(multa_mes, on=["id_service", "anio_mes"], how="left")
-    # Si un mes no tiene factura emitida todavía, arrastramos la última multa conocida del hogar
+    # Arrastramos solo valores conocidos del pasado; antes de la primera factura no hay dato previo
     panel["pct_multa_reactiva_mes"] = (
-        panel.groupby("id_service")["pct_multa_reactiva_mes"].ffill().bfill().fillna(0.0)
+        panel.groupby("id_service")["pct_multa_reactiva_mes"].ffill().fillna(0.0)
     )
 
     # Calculamos el pilar de pago acumulado al cierre de cada mes (sin mirar al futuro)
