@@ -33,7 +33,8 @@ ICE por hogar: 4 pilares, puntaje y categoría
         ↓
 Regla determinística: grupo + ICE + pilar débil + señales de mora/reactiva
         ↓
-Ruta y 2–3 productos del portafolio asociados a esa ruta
+Ruta actual + selección individual de hasta 2 productos oficiales
+        + App ICE propuesta cuando una señal del hogar la justifica
         ↓
 Escenario El Niño sin ruta / con ruta
         ↓
@@ -41,14 +42,15 @@ Ahorro energético y económico por hogar, por ruta y global
 ```
 
 La conexión se implementa en `rutas_nino_y_portafolio.py`: integra las tablas
-de ICE, grupos de firma y predicciones GRU; selecciona una ruta por hogar; y
-usa el catálogo de esa ruta para asignar sus productos. Los indicadores
-energéticos nuevos se calculan a partir de las dos columnas de consumo de la
-simulación, no sumando de nuevo lecturas horarias. Por tanto, las salidas sí
-alimentan las decisiones de la etapa siguiente; no son cinco análisis
-totalmente independientes. La ejecución completa sigue siendo manual: análisis
-exploratorio → ICE → GRU → rutas. No hay un orquestador ni una guía de ejecución
-end-to-end en el README actual.
+de ICE, grupos de firma y predicciones GRU; conserva la ruta determinística y
+ahora selecciona hasta dos productos oficiales según señales individuales. La
+App ICE es una propuesta nueva del equipo y cuenta como una recomendación más,
+no como un producto del catálogo. Los indicadores energéticos se calculan a
+partir de las columnas de consumo de la simulación, no sumando de nuevo
+lecturas horarias. Por tanto, las salidas sí alimentan las decisiones de la
+etapa siguiente; no son cinco análisis totalmente independientes. La ejecución
+completa sigue siendo manual: análisis exploratorio → ICE → GRU → rutas. No hay
+un orquestador ni una guía de ejecución end-to-end en el README actual.
 
 ### Información analizada y tipo de evidencia
 
@@ -164,8 +166,10 @@ medición de ausencia de multa, y debe interpretarse con cautela.
 
 ### D. Portafolio sugerido — **Parcialmente cumplido**
 
-La ruta asignada selecciona entre dos y tres productos del archivo
-`portafolio.csv`, con acciones asociadas:
+Las seis reglas de asignación de ruta y sus umbrales permanecen sin cambios.
+Los productos de la tabla siguiente son los paquetes-base definidos en el
+código; ya no se presentan automáticamente todos como recomendaciones finales
+para cada hogar:
 
 | Ruta | Señal que la activa principalmente | Productos asociados |
 |---|---|---|
@@ -181,19 +185,65 @@ inyección mayor que cero; no aplica un segundo umbral de reactiva. En esta
 muestra el único hogar G5 también presenta alta reactiva, pero la regla no debe
 interpretarse como una prueba general de ese atributo.
 
-La recomendación está vinculada a señales del hogar mediante la regla de
-asignación, pero los productos se heredan del paquete de ruta: **no hay un
-puntaje o una justificación independiente por producto**, ni evidencia de que
-cada producto individual genere el ahorro atribuido al paquete. La columna de
-App ICE propone además el mismo servicio digital para todos; debe tratarse como
-una capa transversal de seguimiento, no como una recomendación personalizada
-adicional del portafolio. Si se cuenta como producto, algunas filas superarían
-el límite de tres.
+#### Personalización incorporada
+
+El nuevo archivo
+[`recomendaciones_personalizadas_por_hogar.csv`](../outputs/tablas/recomendaciones_personalizadas_por_hogar.csv)
+contiene **60 filas para los 22 hogares**: 22 propuestas App ICE y 38 productos
+oficiales. Dieciséis hogares tienen tres recomendaciones y seis tienen dos.
+Cada hogar recibe como máximo dos productos comerciales oficiales y una
+funcionalidad App transversal, por lo que ninguno supera tres registros de
+recomendación. Los códigos oficiales se validan contra `data/portafolio.csv`;
+`APP_ICE` se identifica expresamente como propuesta nueva y no como producto
+oficial.
+
+El campo `nuevo_servicio_propuesto` del CSV de simulación conserva la idea
+general del equipo; no es una lista final adicional que deba sumarse a los
+productos. Para contar y consultar las recomendaciones individuales, la fuente
+definitiva es el nuevo archivo personalizado.
+
+Las recomendaciones comerciales mantienen un orden fijo por prioridad y
+seleccionan hasta dos candidatos oficiales. Las prioridades son **rangos
+ordinales definidos por el equipo**: no son probabilidades de éxito, beneficios
+económicos ni el resultado de una optimización matemática. Si hay empate, se
+ordena por código de producto. App ICE se presenta en una sección transversal
+del mismo CSV, fuera de la lista de candidatos y sin prioridad comercial.
+
+| Producto/código | Condición que activa el candidato | Prioridad y motivo | Clasificación | Verificación adicional antes de ofrecer |
+|---|---|---|---|---|
+| Energía prepago / `PREPAGO` | Pilar más débil de pago, `pilar_pago < 20` o al menos una factura vencida | 90 si coincide con pilar de pago débil o `pilar_pago < 20`; 70 si solo hay vencidas. La segunda señal es complementaria. | Necesidad observada | Confirmar condiciones comerciales, recargas, elegibilidad y aceptación del hogar. El atraso histórico no demuestra que prepago evite mora. |
+| Solar + baterías / `SOLAR_BATERIAS` | Firma G5 | 100 por coincidencia con la señal que activa R1 | Evaluación técnica previa | Confirmar que existe instalación solar, permisos, capacidad, excedentes y factibilidad/costo de almacenamiento. G5 no prueba la existencia ni la capacidad de paneles. |
+| EPM a tu puerta / `EPM_A_TU_PUERTA` | Pilar más débil reactivo, o firma G1/G2 | 80 por señal del pilar reactivo; 50 por firma inductiva inferida, de menor especificidad | Evaluación técnica previa | Confirmar que el servicio cubre el hallazgo. Ni reactiva elevada ni señal inductiva demuestran que pueda corregirse el factor de potencia. |
+| Diagnóstico de eficiencia / `EFICIENCIA` | Pilar más débil de eficiencia, pilar horario, o consumo estimado `>150 kWh/mes` | 85 para pilar de eficiencia; 70 para perfil horario; 65 para consumo alto, usando el umbral ya presente en la regla R3 | Necesidad observada de diagnóstico | Acordar visita, revisar hallazgos con el hogar y medir antes/después de las medidas que se implementen. No identifica un aparato por sí sola. |
+| Solar comunitaria / `SOLAR_COMUNITARIA` | Pilar más débil de perfil horario | 90 por coincidencia con la necesidad de perfil horario | Evaluación técnica previa | Confirmar disponibilidad, elegibilidad, cargas flexibles, consentimiento y condiciones de compensación. Consumo en hora pico no prueba flexibilidad. |
+| Solar / `SOLAR` | Consumo estimado `>150 kWh/mes` | 60; prioridad complementaria porque solo se observa consumo, no viabilidad solar | Evaluación técnica previa | Revisar techo, permisos, orientación, sombra, estructura, conexión, dimensionamiento y tarifa. Consumo elevado no prueba que paneles sean viables. |
+| App ICE / `APP_ICE` | Pilar más débil del hogar, usado para personalizar la funcionalidad transversal | No aplica: queda fuera del ranking comercial | Alternativa exploratoria por falta de información | Definir alcance, integración con datos, consentimiento y validar mediante piloto. Es una propuesta del equipo, no un producto oficial. |
+
+Cada fila del CSV contiene la condición de candidatura, la evidencia y
+justificación individual, la prioridad y su motivo, la clasificación de
+elegibilidad y las verificaciones pendientes. También incluye los códigos
+oficiales no seleccionados y explica si no cumplieron su condición o quedaron
+fuera por el límite de dos productos comerciales. Una prioridad alta solo
+define el orden de revisión, no convierte una opción condicionada en oferta
+confirmada.
+
+En algunos hogares puede elegirse un producto oficial de otra ruta si la
+evidencia individual lo respalda; por ejemplo, H01 conserva R6, pero prepago se
+prioriza por su pilar de pago y facturas vencidas. La ruta no cambia.
+
+Como ejemplo adicional, H04 conserva R2 porque su pilar reactivo es menor que
+el umbral existente; prepago no se prioriza porque sus señales de pago no
+respaldan esa necesidad. En cambio, EPM a tu puerta se deja como recomendación
+complementaria ante la señal reactiva, sin prometer que el servicio la corrija.
+Los identificadores H01/H04 son seudónimos de las tablas, no identificadores
+reales de cliente.
 
 La salida energética y el ahorro COP sí están calculados por hogar y agregados
-por ruta. Sin embargo, esos importes son estimaciones del paquete de ruta bajo
-supuestos; no hay ahorro separado por producto u oportunidad ni ahorro
-comprobado.
+por ruta. Son **estimaciones del paquete completo de ruta** bajo supuestos; no
+se copian ni atribuyen a cada producto. La tabla distingue que no hay beneficio
+observado de una intervención por producto y que el ahorro individual por
+producto no es cuantificable con estos datos. El ahorro simulado por hogar
+permanece en `outputs/tablas/impacto_energetico_por_hogar.csv`.
 
 ### E. Estrategia ante El Niño — **Cumplido como simulación condicional**
 
@@ -312,12 +362,13 @@ calculados**, no como ahorros comprobados.
 
 - **Cumplido:** perfiles exploratorios y agrupación no supervisada; ICE por
   hogar con cuatro pilares y categorías; reglas transparentes de selección de
-  rutas; asociación de 2–3 productos del catálogo por ruta; escenarios por
-  hogar y consolidación energética y económica.
+  rutas; selección personalizada de hasta tres productos/recomendaciones por
+  hogar con evidencia y acciones; escenarios por hogar y consolidación
+  energética y económica.
 - **Parcialmente cumplido:** inferencia de usos (no identifica equipos);
-  justificación producto a producto; validación del ICE y de los clústeres;
-  proyección mensual basada en una media del test; modelo de salud de pago;
-  interpretación económica por falta de datos tarifarios y de estrato
+  viabilidad y ahorro atribuible a cada producto; validación del ICE y de los
+  clústeres; proyección mensual basada en una media del test; modelo de salud
+  de pago; interpretación económica por falta de datos tarifarios y de estrato
   completos.
 - **Pendiente:** estimar una probabilidad supervisada de mora con etiquetas y
   validación fiables; medir causalmente los ahorros por producto/ruta;
