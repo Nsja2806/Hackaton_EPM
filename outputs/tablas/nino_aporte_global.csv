@@ -1,0 +1,2 @@
+hogares,hora_punta_coincidente,demanda_punta_sin_ruta_kW,demanda_punta_con_ruta_kW,kW_evitados_en_punta,pct_reduccion_en_punta,hora_de_mayor_kW_evitado,factor_coincidencia_punta,kW_evitado_en_punta_por_hogar,ahorro_kwh_mes,ahorro_gwh_6_meses,ahorro_kwh_mes_por_hogar,clientes_en_riesgo_alza_tarifaria,pct_clientes_en_riesgo,pct_en_riesgo_IC95_inf,pct_en_riesgo_IC95_sup,alza_tarifaria_prom_pct,alza_tarifaria_cop_mes_prom_en_riesgo,pct_alza_compensada_ruta_en_riesgo
+22,20,7.054,5.372,1.682,23.8,20,0.845,0.0765,373.6,0.0022416,16.98,8,36.4,19.7,57.0,23.9,30383,92.2

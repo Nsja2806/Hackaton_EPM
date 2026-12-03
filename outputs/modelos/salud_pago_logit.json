@@ -1,0 +1,30 @@
+{
+  "features": [
+    "tasa_tarde_previa",
+    "n_abiertas_vencidas",
+    "tiene_intereses_mora"
+  ],
+  "mediana": {
+    "tasa_tarde_previa": 0.2857142857142857,
+    "n_abiertas_vencidas": 0.0,
+    "tiene_intereses_mora": 0.0
+  },
+  "scaler_mean": [
+    0.38726227318377493,
+    0.78839590443686,
+    0.3720136518771331
+  ],
+  "scaler_scale": [
+    0.32052435948237734,
+    1.6051118703371487,
+    0.48334200592765814
+  ],
+  "coef": [
+    0.5754784042141313,
+    0.5370324328061751,
+    0.339594331350516
+  ],
+  "intercept": -0.3703346214450331,
+  "umbral_dias_mora": 5,
+  "fecha_corte": "2026-09-14"
+}

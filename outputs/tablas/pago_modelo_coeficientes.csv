@@ -1,0 +1,4 @@
+variable,coef_estandarizado,odds_ratio_por_1sd
+tasa_tarde_previa,0.5754784042141313,1.7779809170460676
+n_abiertas_vencidas,0.5370324328061751,1.710922045016169
+tiene_intereses_mora,0.339594331350516,1.4043777629603458

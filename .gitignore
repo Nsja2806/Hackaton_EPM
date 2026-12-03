@@ -225,3 +225,7 @@ __marimo__/
 # Project Data
 data/
 *.zip
+
+#tablas
+outputs/tablas/gru_predicciones_test.csv
+outputs/tablas/ice_evolucion_mensual.csv

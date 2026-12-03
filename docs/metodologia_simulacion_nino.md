@@ -2,9 +2,8 @@
 
 ## 1. Objetivo
 
-Describir de forma reproducible cómo se construyen los escenarios de El Niño para
-22 hogares y consolidar el consumo y el ahorro energético simulado con y sin las
-rutas personalizadas existentes. Los porcentajes de intervención son supuestos de
+Explicar cómo se construyen los escenarios de El Niño para 22 hogares y cómo se
+suma el ahorro de energía simulado con y sin las rutas. Los porcentajes de intervención son supuestos de
 escenario; no son ahorros comprobados experimentalmente ni compromisos de EPM.
 
 ## 2. Datos utilizados
@@ -48,6 +47,11 @@ prueba y la multiplica por **720 horas** (un mes de 30 días):
 La reactiva en exceso se estima de la misma manera con `react_gru`. Esta
 operación resume las predicciones disponibles para producir una línea base
 mensual estimada; **no** es un pronóstico directo de seis meses.
+
+Por eso el consumo "sin ruta" (3.281,8 kWh/mes) no coincide con el promedio
+histórico de los hogares (3.293,5 kWh/mes): la base de la GRU, que sale del
+periodo de prueba (16 de agosto a 27 de septiembre), es de unos 3.039 kWh/mes, y
+sobre ella se aplica el +8 %.
 
 - **El Niño sin ruta:** aplica el aumento de demanda del 8 % a la estimación
   mensual de consumo y a la reactiva. Después aplica las modificaciones del ICE
@@ -230,6 +234,6 @@ originales de clientes.
 - Los valores económicos dependen de tarifas, subsidio, cargo de alumbrado y
   perfil de reactiva simplificados; faltan datos completos de estrato y
   ubicación para facturación individual.
-- Los resultados se deben leer como un ejercicio de escenarios para comparar
-  supuestos bajo una misma línea base. No prueban causalidad ni aseguran que el
-  efecto estimado se materialice.
+- Los resultados son un ejercicio de escenarios para comparar supuestos sobre la
+  misma línea base. No prueban que las rutas causen el ahorro ni aseguran que se
+  cumpla.

@@ -1197,10 +1197,17 @@
       body { background: #fff; }
       .card, .hero-card, .gradient-card { break-inside: avoid; box-shadow: none; }
     }
-  </style>
+  
+.team-bar{background:var(--forest-deep);color:rgba(255,255,255,.92);text-align:center;font-size:.8rem;padding:8px 14px;line-height:1.4}
+.team-bar b{font-weight:700}.team-bar span{opacity:.75;margin:0 6px}
+.quote-box{max-width:820px;margin:28px auto 40px;padding:22px 26px;border:1px solid var(--border-mid);border-radius:16px;background:var(--bg-card);font-size:.95rem;line-height:1.6;color:var(--text-secondary,#4a5651)}
+.quote-box p{margin:0}.quote-box .qt{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.ia-box{margin-top:-8px}.ia-box ul{margin:8px 0 12px 18px;padding:0}.ia-box li{margin:4px 0}.ia-box p+ul{margin-top:10px}.ia-box code{background:var(--bg-subtle);padding:0 4px;border-radius:4px;font-size:.85em}
+</style>
 </head>
 <body>
 
+  <div class="team-bar"><b>Nicolás David Zambrano Murcia</b><span>·</span><b>Salomé Murillo Gaviria</b><span>·</span>Universidad Nacional de Colombia - Sede Medellín</div>
   <div class="scroll-progress" id="scrollProgress"></div>
   <div class="chart-tooltip" id="tooltip"></div>
 
@@ -1222,7 +1229,7 @@
       <a href="#resumen" class="nav-link active">Resumen</a>
       <a href="#perfiles" class="nav-link">Perfiles</a>
       <a href="#semaforo" class="nav-link">Semáforo ICE</a>
-      <a href="#nino" class="nav-link">El Niño</a>
+      <a href="#pago" class="nav-link">Salud de pago</a> <a href="#nino" class="nav-link">El Niño</a>
       <a href="#portafolio" class="nav-link">Rutas EPM</a>
       <a href="#hogares" class="nav-link">22 Hogares</a>
     </div>
@@ -1264,18 +1271,18 @@
         <div class="hero-top">
           <span class="pill-badge pill-badge-light">
             <span class="pulse-dot"></span>
-            Innóvate Grupo EPM 2026 &middot; Resumen Ejecutivo para Pitch
+            Innóvate Grupo EPM 2026 &middot; Resumen del proyecto
           </span>
           <span class="pill-badge pill-badge-light">
-            249.450 lecturas horarias &middot; 345 facturas &middot; 22 hogares piloto
+            249.450 lecturas horarias &middot; 345 facturas &middot; 22 hogares
           </span>
         </div>
 
         <h1 class="hero-title">
-          Convertimos los datos del medidor en rutas simples que cuidan el bolsillo y la energía del hogar
+          Usamos los datos del medidor y de las facturas para recomendar a cada hogar cómo gastar menos energía y pagar a tiempo
         </h1>
         <p class="hero-subtitle">
-          Traducimos el comportamiento eléctrico y de pagos en un semáforo fácil de entender (<strong>Vas bien!</strong>, <strong>No te confíes!</strong>, <strong>Pilas!</strong>), anticipamos el consumo del día siguiente y conectamos cada hogar con la solución exacta del portafolio EPM frente al Fenómeno de El Niño.
+          Resumimos cómo consume y cómo paga cada hogar en un semáforo (<strong>Vas bien!</strong>, <strong>No te confíes!</strong>, <strong>Pilas!</strong>), estimamos el consumo de las próximas 24 horas y le asignamos a cada hogar los productos de EPM que más le sirven ante El Niño.
         </p>
 
         <div class="hero-actions">
@@ -1341,7 +1348,7 @@
       </div>
       <div class="flow-step">
         <div class="flow-num">03</div>
-        <h4>Anticipación inteligente</h4>
+        <h4>Pronóstico de consumo</h4>
         <p>Un modelo estima el consumo de las próximas 24 h para proyectar qué pasa si llega El Niño (+8 % consumo, +25 % tarifa).</p>
       </div>
       <div class="flow-step">
@@ -1358,7 +1365,7 @@
         <div class="section-eyebrow">1. Radiografía del consumo y pagos</div>
         <h2 class="section-title">No todos los hogares gastan energía de la misma manera</h2>
         <p class="section-desc">
-          Al analizar 18 meses de mediciones horarias (abril 2025 a septiembre 2026), identificamos 5 perfiles cotidianos de uso y 4 hallazgos críticos que normalmente pasan desapercibidos en una factura tradicional.
+          Al analizar 18 meses de mediciones horarias (abril 2025 a septiembre 2026), identificamos 5 perfiles cotidianos de uso y 4 hallazgos que no se ven en una factura normal.
         </p>
       </div>
 
@@ -1409,8 +1416,8 @@
             <div class="finding-item">
               <div class="finding-icon" style="background: rgba(0, 110, 182, 0.12); color:#006EB6;">✓</div>
               <div class="finding-body">
-                <h4>Hallazgo clave de calidad de datos para EPM</h4>
-                <p>Detectamos <strong>9 contradicciones</strong> entre estado y fecha de pago, y registros atípicos en pagos PSE ($22,3 M). Limpiar y unificar la llave de factura es el paso #1 para escalar.</p>
+                <h4>Un problema en los datos</h4>
+                <p>Detectamos <strong>9 contradicciones</strong> entre estado y fecha de pago, y registros atípicos en pagos PSE ($22,3 M). Lo primero para escalar es unificar el código de factura.</p>
               </div>
             </div>
           </div>
@@ -1423,9 +1430,9 @@
       <div class="section-header">
         <div class="section-bar"></div>
         <div class="section-eyebrow">2. Índice de Comportamiento Energético (ICE)</div>
-        <h2 class="section-title">Un semáforo de 0 a 100 que cualquier familia entiende al instante</h2>
+        <h2 class="section-title">Un puntaje de 0 a 100 en forma de semáforo</h2>
         <p class="section-desc">
-          En lugar de reportes técnicos difíciles de leer, el ICE combina cuatro aspectos cotidianos del hogar en una sola calificación clara y accionable. Hoy, el puntaje promedio es de <strong>66,6 puntos</strong> y la mayoría de los hogares está en zona de advertencia.
+          El ICE junta cuatro aspectos del hogar en una sola nota y dice qué mejorar primero. Hoy, el puntaje promedio es de <strong>66,6 puntos</strong> y la mayoría de los hogares está en zona de advertencia.
         </p>
       </div>
 
@@ -1709,11 +1716,11 @@
           <!-- Tarjeta sobria del pronóstico inteligente -->
           <div class="card" style="padding:22px 24px;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-              <h4 style="font-size:1rem; font-weight:700;">Motor de pronóstico diario (24 horas)</h4>
+              <h4 style="font-size:1rem; font-weight:700;">Pronóstico de consumo (24 horas)</h4>
               <span class="pill-badge pill-badge-soft">Validado en 43 días</span>
             </div>
             <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:8px;">
-              Para no depender solo de promedios pasados, entrenamos un modelo inteligente que anticipa el consumo y la energía desaprovechada del día siguiente para cada hogar:
+              Entrenamos un modelo (red neuronal GRU) que estima el consumo y la energía reactiva de las próximas 24 horas de cada hogar:
             </p>
             <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:14px;">
               <div class="mini-stat" style="text-align:center;">
@@ -1735,16 +1742,38 @@
           </div>
         </div>
       </div>
-    </section>
+    <!--GEN:aporte--><div class="card" style="margin-bottom:22px"><h3 class="card-title">Aporte de los clientes ante El Niño</h3><p class="card-subtitle">MW evitados en punta, GWh ahorrados y clientes en riesgo por alza tarifaria (22 hogares y escalamiento a EPM)</p>
+<div class="grid-4" id="apKpis" style="margin:18px 0"></div>
+<div class="grid-2"><div><h4 style="font-size:.9rem;font-weight:800;margin-bottom:6px">Demanda de los 22 hogares por hora (kW)</h4><div id="apHoras"></div></div>
+<div><h4 style="font-size:.9rem;font-weight:800;margin-bottom:6px">Escalamiento a EPM (sensibilidad, no proyección)</h4><div id="apEsc"></div></div></div></div><!--/GEN:aporte--></section>
 
     <!-- ==================== SECCIÓN 4: RUTAS Y PORTAFOLIO EPM ==================== -->
-    <section id="portafolio">
+    
+
+
+
+
+
+
+
+
+
+
+
+<!--GEN:pago--><section id="pago"><div class="section-header"><div class="section-bar"></div><div class="section-eyebrow">Salud de pago</div>
+<h2 class="section-title">¿Qué hogares tienen más probabilidad de caer en mora?</h2>
+<p class="section-desc">Modelo supervisado (regresión logística) sobre <strong id="pgN"></strong> facturas. Mora = pago con más de 5 días de atraso o factura vencida sin pagar al corte (14-sep-2026). Cada variable usa solo lo que se sabía el día que se emitió la factura. El ICE usa el historial de pago directamente (35 % del puntaje); este modelo estima la probabilidad de mora hacia adelante y alimenta la estrategia ante El Niño.</p></div>
+<div class="grid-2"><div class="card"><h3 class="card-title">Qué tan bien discrimina (AUC)</h3><p class="card-subtitle">Intervalos de confianza 95 % por hogar</p><div id="pgMetrics"></div>
+<p style="font-size:.8rem;color:var(--text-secondary);margin-top:12px;line-height:1.5"><strong>Lectura honesta:</strong> el modelo no supera una regla simple de historial y los intervalos son amplios (22 hogares). Las señales de consumo AMI no mejoraron la predicción. Es un indicador de priorización, no una probabilidad calibrada para toda EPM.</p>
+<h3 class="card-title" style="margin-top:18px">Variables del modelo</h3><div id="pgCoef"></div></div>
+<div class="card"><h3 class="card-title">Probabilidad de mora por hogar</h3><p class="card-subtitle">Clic en un hogar para abrir su ficha</p><div id="pgHomes" style="max-height:470px;overflow:auto"></div></div></div></section><!--/GEN:pago-->
+<section id="portafolio">
       <div class="section-header">
         <div class="section-bar"></div>
         <div class="section-eyebrow">4. Rutas de acompañamiento y portafolio EPM</div>
-        <h2 class="section-title">Soluciones concretas del portafolio oficial para cada necesidad</h2>
+        <h2 class="section-title">Qué productos de EPM le sirven a cada hogar</h2>
         <p class="section-desc">
-          En lugar de ofrecer lo mismo a todos, cada hogar recibe una ruta según su punto más débil y como máximo <strong>2 productos oficiales de EPM</strong> respaldados por evidencia, complementados por nuestra propuesta digital transversal.
+          En lugar de ofrecer lo mismo a todos, cada hogar recibe una ruta según su punto más débil y como máximo <strong>2 productos oficiales de EPM</strong> según sus datos, más nuestra propuesta de app.
         </p>
       </div>
 
@@ -1798,7 +1827,7 @@
     <section id="hogares">
       <div class="section-header">
         <div class="section-bar"></div>
-        <div class="section-eyebrow">5. Explorador interactivo para preguntas del jurado</div>
+        <div class="section-eyebrow">5. Explorador de los 22 hogares</div>
         <h2 class="section-title">Consulta en vivo el diagnóstico y la ruta de cualquiera de los 22 hogares</h2>
         <p class="section-desc">
           Filtra por estado actual del semáforo o por ruta asignada, y haz clic en cualquier hogar (por ejemplo <strong>H15</strong>, <strong>H19</strong> o <strong>H01</strong>) para ver sus 4 pilares, ahorro proyectado y recomendaciones personalizadas.
@@ -1856,9 +1885,9 @@
       <div class="section-header">
         <div class="section-bar"></div>
         <div class="section-eyebrow">6. Transparencia y escalabilidad</div>
-        <h2 class="section-title">Rigor metodológico: qué tenemos listo y cómo escalarlo a un piloto EPM</h2>
+        <h2 class="section-title">Qué tenemos listo y qué falta para llevarlo a un piloto</h2>
         <p class="section-desc">
-          Diferenciamos claramente entre lo observado en los datos y lo simulado bajo supuestos, dando a EPM una hoja de ruta realista y confiable para llevar esta solución a campo.
+          Separamos lo que sale de los datos de lo que simulamos con supuestos.
         </p>
       </div>
 
@@ -1871,19 +1900,19 @@
           <ul class="check-list">
             <li>
               <span class="check-dot" style="background:rgba(27,156,94,0.14); color:var(--emerald);">✓</span>
-              <span><strong>Perfilamiento integral:</strong> 22 hogares segmentados con 249.450 lecturas horarias y 345 facturas consolidadas.</span>
+              <span><strong>Perfiles:</strong> 22 hogares segmentados con 249.450 lecturas horarias y 345 facturas consolidadas.</span>
             </li>
             <li>
               <span class="check-dot" style="background:rgba(27,156,94,0.14); color:var(--emerald);">✓</span>
-              <span><strong>Índice ICE explicable y mensual sin fuga:</strong> 4 pilares auditables que priorizan qué atender primero en cada familia.</span>
+              <span><strong>Índice ICE:</strong> 4 pilares que dicen qué atender primero en cada hogar.</span>
             </li>
             <li>
               <span class="check-dot" style="background:rgba(27,156,94,0.14); color:var(--emerald);">✓</span>
-              <span><strong>Personalización comercial real:</strong> hasta 2 productos oficiales de EPM por hogar con justificación individual y verificaciones previas.</span>
+              <span><strong>Productos por hogar:</strong> hasta 2 productos oficiales de EPM por hogar con justificación individual y verificaciones previas.</span>
             </li>
             <li>
               <span class="check-dot" style="background:rgba(27,156,94,0.14); color:var(--emerald);">✓</span>
-              <span><strong>Escenarios transparentes de El Niño:</strong> cifras trazables por hogar, por ruta y a nivel global para dimensionar decisiones.</span>
+              <span><strong>Modelo de salud de pago y aporte El Niño:</strong> AUC 0,83 (temporal), MW en punta, GWh y clientes en riesgo. <strong>Escenarios de El Niño:</strong> cifras por hogar, por ruta y totales.</span>
             </li>
           </ul>
         </div>
@@ -1900,7 +1929,7 @@
             </li>
             <li>
               <span class="check-dot" style="background:rgba(242,183,5,0.22); color:#8A6400;">2</span>
-              <span><strong>Unificar llaves de facturación:</strong> incluir el identificador único de factura y conciliar los 9 casos con contradicción estado/fecha antes de predecir mora futura.</span>
+              <span><strong>Unificar llaves de facturación:</strong> incluir el identificador único de factura y conciliar los 9 casos con contradicción estado/fecha para reentrenar el modelo de mora con etiquetas verificadas.</span>
             </li>
             <li>
               <span class="check-dot" style="background:rgba(242,183,5,0.22); color:#8A6400;">3</span>
@@ -1915,6 +1944,12 @@
       </div>
     </section>
 
+<div class="quote-box"><div class="qt">Nuestra inspiración</div><p>Tomamos como referente el pensamiento ambiental de <strong>Ana Patricia Noguera</strong>, profesora de la Universidad Nacional de Colombia. Especialmente su invitación a dejar de entender la naturaleza como un recurso externo y reconocernos como parte de la trama de la vida. Desde allí, buscamos que el proyecto no se limite a responder a un desafío energético, sino que también reflexione sobre nuestra forma de habitar y relacionarnos con el territorio.</p></div>
+
+<div class="quote-box ia-box" id="uso-ia"><div class="qt">Uso de inteligencia artificial</div>
+<p>Para ser transparentes: usamos IA como apoyo en este trabajo. Las principales herramientas fueron <strong>Claude (Anthropic)</strong> y <strong>Gemini (Google)</strong>, que nos ayudaron a:</p>
+<ul><li>Revisar si el trabajo cumple los 5 retos y los 6 entregables, y buscar contradicciones entre el código, los reportes y el dashboard.</li><li>Actualizar este dashboard (salud de pago, aporte ante El Niño, ficha por hogar) y escribir el script que lo genera junto con las fichas por hogar.</li><li>Reescribir los reportes en un lenguaje más simple y armar el PDF.</li><li>Revisar el código y las librerías necesarias para correrlo.</li><li>Apoyo en etapas anteriores del código y de los documentos, con un asistente de IA para programación (se ve en el historial de commits).</li></ul>
+<p>Lo que la IA no decidió por nosotros: las definiciones y supuestos del proyecto (qué es mora, los pesos del ICE, el +8 % de demanda y +25 % de tarifa de El Niño, cuánto reduce cada ruta) los revisó y los asumió el equipo, y cada cifra sale de las tablas del repositorio. Las librerías de código abierto que se usan están en <code>requirements.txt</code>. Los archivos de datos del reto no se publican en el repositorio.</p></div>
   </main>
 
   <!-- ==================== FOOTER CORPORATIVO VERDE BOSQUE PROFUNDO ==================== -->
@@ -1945,7 +1980,7 @@
           <span style="font-weight:800; font-size:1.05rem; color:#FFFFFF;">Mi Energía Resiliente · EPM</span>
         </div>
         <p style="font-size:0.86rem; color:rgba(255,255,255,0.78); max-width:420px; line-height:1.6;">
-          Dashboard de apoyo ejecutivo para el pitch del reto <strong>Innóvate Grupo EPM 2026</strong>. Transformamos datos de consumo y facturación en bienestar para los hogares y resiliencia para la red.
+          Dashboard del proyecto <strong>Innóvate Grupo EPM 2026</strong>. Usamos datos de consumo y facturación para ayudar a los hogares y a la red.
         </p>
       </div>
 
@@ -1959,47 +1994,23 @@
       </div>
 
       <div>
-        <div style="font-weight:700; color:#FFFFFF; font-size:0.9rem; margin-bottom:10px;">Nota de transparencia</div>
+        <div style="font-weight:700; color:#FFFFFF; font-size:0.9rem; margin-bottom:10px;">Nota</div>
         <p style="font-size:0.82rem; color:rgba(255,255,255,0.74); line-height:1.55;">
-          *Las reducciones de consumo y ahorros en COP corresponden a escenarios simulados bajo supuestos metodológicos (+8 % demanda, +25 % tarifa a 6 meses) sobre 22 hogares piloto; no representan ahorros garantizados por EPM sin validación previa en campo.
+          *Las reducciones de consumo y ahorros en COP corresponden a escenarios simulados bajo supuestos metodológicos (+8 % demanda, +25 % tarifa a 6 meses) sobre 22 hogares; no representan ahorros garantizados por EPM sin validación previa en campo.
         </p>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <span>Fuente de datos verificada: salidas consolidadas del proyecto (22 hogares · H01–H22 seudónimos)</span>
-      <span>Diseño Ecotech Sostenible &middot; Apoyo visual para presentación</span>
+      <span>Fuente: resultados del proyecto (22 hogares, códigos H01–H22)</span>
     </div>
   </footer>
 
   <script>
     // ==================== DATOS VERIFICADOS DEL PROYECTO ====================
     const DATA = {
-      homes: [
-        { id:"H15", ice_actual:36.3, cat_actual:"Crítico", p_ef:100.0, p_hor:22.8, p_reac:0.0, p_pago:5.0, pilar_debil:"Calidad de energía", cons_mes:97.0, pct_pico:31.3, multa_reac:39.7, vencidas:14, puntualidad:0.0, grupo:"Hogar con energía solar", ruta:"R1", ruta_nombre:"Atención Integral Hogar Solar", kwh_sin:96.2, kwh_con:91.4, ice_sin:36.6, cat_sin:"Crítico", ice_con:64.9, cat_con:"En Transición", delta_ice:28.4, fac_sin:153612, fac_con:97946, ahorro_mes_cop:55667, ahorro_6m_cop:334001, ahorro_pct_fac:36.2, productos:["Energía prepago","Solar + Baterías"], dias_atraso_tot:3249, accion:"Almacenar su excedente solar diurno para cubrir la hora pico (6–9 p.m.), revisar instalación/inversor para eliminar recargos y ordenar pagos con prepago." },
-        { id:"H22", ice_actual:42.8, cat_actual:"Crítico", p_ef:46.8, p_hor:87.0, p_reac:44.6, p_pago:13.3, pilar_debil:"Salud de pago", cons_mes:199.0, pct_pico:19.8, multa_reac:41.5, vencidas:1, puntualidad:0.0, grupo:"Equipos encendidos todo el día", ruta:"R2", ruta_nombre:"Rescate de Factura y Recargos", kwh_sin:228.9, kwh_con:201.4, ice_sin:38.9, cat_sin:"Crítico", ice_con:61.1, cat_con:"En Transición", delta_ice:22.2, fac_sin:222530, fac_con:187187, ahorro_mes_cop:35343, ahorro_6m_cop:212058, ahorro_pct_fac:15.9, productos:["Energía prepago","Diagnóstico de eficiencia"], dias_atraso_tot:625, accion:"Revisar equipos que disparan un 41,5 % de recargo en la factura, diagnosticar consumo alto y adoptar prepago para estabilizar pagos." },
-        { id:"H19", ice_actual:44.6, cat_actual:"Crítico", p_ef:17.5, p_hor:85.2, p_reac:59.6, p_pago:38.2, pilar_debil:"Eficiencia de consumo", cons_mes:229.8, pct_pico:20.2, multa_reac:11.2, vencidas:1, puntualidad:10.0, grupo:"Equipos encendidos todo el día", ruta:"R3", ruta_nombre:"Cuidado del Subsidio y Eficiencia", kwh_sin:225.6, kwh_con:189.5, ice_sin:42.4, cat_sin:"Crítico", ice_con:58.7, cat_con:"En Transición", delta_ice:16.3, fac_sin:239300, fac_con:190798, ahorro_mes_cop:48502, ahorro_6m_cop:291014, ahorro_pct_fac:20.3, productos:["Diagnóstico de eficiencia","Energía prepago"], dias_atraso_tot:232, accion:"Es el hogar con mayor consumo (229,8 kWh/mes): visita técnica para revisar neveras/motores, bajar consumo constante y controlar gasto." },
-        { id:"H02", ice_actual:52.7, cat_actual:"En Transición", p_ef:97.7, p_hor:77.9, p_reac:47.0, p_pago:2.3, pilar_debil:"Salud de pago", cons_mes:102.7, pct_pico:16.2, multa_reac:14.1, vencidas:4, puntualidad:0.0, grupo:"Consumo alto en la madrugada", ruta:"R2", ruta_nombre:"Rescate de Factura y Recargos", kwh_sin:99.1, kwh_con:87.2, ice_sin:44.2, cat_sin:"Crítico", ice_con:67.5, cat_con:"En Transición", delta_ice:23.3, fac_sin:111831, fac_con:85905, ahorro_mes_cop:25926, ahorro_6m_cop:155555, ahorro_pct_fac:23.2, productos:["Energía prepago","EPM a tu puerta"], dias_atraso_tot:786, accion:"Controlar cartera (4 facturas vencidas) con Energía Prepago y revisar equipos nocturnos que generan 36,7 % del gasto en la madrugada." },
-        { id:"H20", ice_actual:61.9, cat_actual:"En Transición", p_ef:45.1, p_hor:77.7, p_reac:74.0, p_pago:62.0, pilar_debil:"Eficiencia de consumo", cons_mes:207.1, pct_pico:17.7, multa_reac:9.1, vencidas:1, puntualidad:43.8, grupo:"Equipos encendidos todo el día", ruta:"R3", ruta_nombre:"Cuidado del Subsidio y Eficiencia", kwh_sin:182.0, kwh_con:152.8, ice_sin:61.4, cat_sin:"En Transición", ice_con:76.7, cat_con:"Resiliente", delta_ice:15.3, fac_sin:181445, fac_con:145849, ahorro_mes_cop:35597, ahorro_6m_cop:213580, ahorro_pct_fac:19.6, productos:["Diagnóstico de eficiencia","Energía prepago"], dias_atraso_tot:258, accion:"Reducir consumo elevado (207,1 kWh/mes) revisando electrodomésticos de operación continua y apoyar la disciplina de pago." },
-        { id:"H21", ice_actual:62.2, cat_actual:"En Transición", p_ef:39.1, p_hor:68.8, p_reac:93.2, p_pago:65.0, pilar_debil:"Eficiencia de consumo", cons_mes:219.2, pct_pico:20.6, multa_reac:4.7, vencidas:3, puntualidad:75.0, grupo:"Picos fuertes en la noche", ruta:"R3", ruta_nombre:"Cuidado del Subsidio y Eficiencia", kwh_sin:199.6, kwh_con:167.7, ice_sin:61.2, cat_sin:"En Transición", ice_con:76.4, cat_con:"Resiliente", delta_ice:15.2, fac_sin:191090, fac_con:155780, ahorro_mes_cop:35310, ahorro_6m_cop:211860, ahorro_pct_fac:18.5, productos:["Diagnóstico de eficiencia","Energía prepago"], dias_atraso_tot:342, accion:"Diagnóstico en casa para bajar el segundo consumo más alto del grupo (219,2 kWh/mes) y acompañar el cierre de 3 facturas vencidas." },
-        { id:"H09", ice_actual:64.4, cat_actual:"En Transición", p_ef:50.4, p_hor:78.0, p_reac:65.0, p_pago:68.2, pilar_debil:"Eficiencia de consumo", cons_mes:196.5, pct_pico:18.0, multa_reac:11.5, vencidas:1, puntualidad:60.0, grupo:"Equipos encendidos todo el día", ruta:"R3", ruta_nombre:"Cuidado del Subsidio y Eficiencia", kwh_sin:188.8, kwh_con:158.6, ice_sin:61.4, cat_sin:"En Transición", ice_con:77.0, cat_con:"Resiliente", delta_ice:15.6, fac_sin:196750, fac_con:156630, ahorro_mes_cop:40120, ahorro_6m_cop:240719, ahorro_pct_fac:20.4, productos:["Diagnóstico de eficiencia","Energía prepago"], dias_atraso_tot:245, accion:"Optimizar equipos de uso permanente para acercar el consumo al rango eficiente y proteger la factura ante alzas tarifarias." },
-        { id:"H16", ice_actual:66.0, cat_actual:"En Transición", p_ef:95.3, p_hor:73.2, p_reac:87.8, p_pago:27.6, pilar_debil:"Salud de pago", cons_mes:117.0, pct_pico:22.3, multa_reac:5.7, vencidas:0, puntualidad:0.0, grupo:"Uso doméstico equilibrado", ruta:"R5", ruta_nombre:"Prevención de Atrasos y Alivio", kwh_sin:129.3, kwh_con:121.5, ice_sin:61.7, cat_sin:"En Transición", ice_con:75.2, cat_con:"Resiliente", delta_ice:13.4, fac_sin:119793, fac_con:111449, ahorro_mes_cop:8343, ahorro_6m_cop:50061, ahorro_pct_fac:7.0, productos:["Energía prepago"], dias_atraso_tot:469, accion:"Caso típico de pagos tardíos recurrentes (0 % puntualidad histórica): pasar a presupuesto flexible con Energía Prepago evita intereses." },
-        { id:"H06", ice_actual:67.3, cat_actual:"En Transición", p_ef:89.9, p_hor:60.6, p_reac:92.8, p_pago:40.7, pilar_debil:"Salud de pago", cons_mes:136.2, pct_pico:24.9, multa_reac:4.7, vencidas:1, puntualidad:20.0, grupo:"Uso doméstico equilibrado", ruta:"R5", ruta_nombre:"Prevención de Atrasos y Alivio", kwh_sin:153.9, kwh_con:144.7, ice_sin:64.7, cat_sin:"En Transición", ice_con:79.2, cat_con:"Resiliente", delta_ice:14.5, fac_sin:143864, fac_con:132925, ahorro_mes_cop:10939, ahorro_6m_cop:65635, ahorro_pct_fac:7.6, productos:["Energía prepago"], dias_atraso_tot:278, accion:"Alivio de flujo de caja mediante Energía Prepago y recordatorios amigables para evitar que El Niño convierta atrasos en mora." },
-        { id:"H03", ice_actual:68.5, cat_actual:"En Transición", p_ef:100.0, p_hor:56.7, p_reac:87.2, p_pago:40.1, pilar_debil:"Salud de pago", cons_mes:114.6, pct_pico:24.3, multa_reac:5.8, vencidas:2, puntualidad:30.0, grupo:"Picos fuertes en la noche", ruta:"R5", ruta_nombre:"Prevención de Atrasos y Alivio", kwh_sin:125.3, kwh_con:117.8, ice_sin:63.1, cat_sin:"En Transición", ice_con:76.7, cat_con:"Resiliente", delta_ice:13.5, fac_sin:118204, fac_con:109637, ahorro_mes_cop:8567, ahorro_6m_cop:51404, ahorro_pct_fac:7.2, productos:["Energía prepago"], dias_atraso_tot:322, accion:"Su consumo es eficiente (114,6 kWh), pero acumula 2 facturas vencidas: la prioridad es facilitar el control del gasto con prepago." },
-        { id:"H13", ice_actual:68.7, cat_actual:"En Transición", p_ef:75.7, p_hor:40.4, p_reac:83.7, p_pago:72.3, pilar_debil:"Hábitos de horario", cons_mes:178.6, pct_pico:25.5, multa_reac:6.9, vencidas:0, puntualidad:73.3, grupo:"Picos fuertes en la noche", ruta:"R4", ruta_nombre:"Alivio en Hora Pico (6 a 9 p.m.)", kwh_sin:154.6, kwh_con:140.7, ice_sin:68.7, cat_sin:"En Transición", ice_con:81.3, cat_con:"Resiliente", delta_ice:12.5, fac_sin:148616, fac_con:130912, ahorro_mes_cop:17704, ahorro_6m_cop:106223, ahorro_pct_fac:11.9, productos:["Solar comunitaria (VPP)","Diagnóstico de eficiencia"], dias_atraso_tot:437, accion:"Registra el pico puntual más alto del estudio (2,81 kWh/h): trasladar tareas intensivas fuera de 6–9 p.m. y vincular a Solar Comunitaria." },
-        { id:"H14", ice_actual:72.8, cat_actual:"En Transición", p_ef:53.8, p_hor:83.2, p_reac:98.4, p_pago:72.3, pilar_debil:"Eficiencia de consumo", cons_mes:189.7, pct_pico:20.9, multa_reac:2.9, vencidas:1, puntualidad:62.5, grupo:"Uso doméstico equilibrado", ruta:"R3", ruta_nombre:"Cuidado del Subsidio y Eficiencia", kwh_sin:183.8, kwh_con:154.4, ice_sin:68.2, cat_sin:"En Transición", ice_con:82.0, cat_con:"Resiliente", delta_ice:13.9, fac_sin:171055, fac_con:140053, ahorro_mes_cop:31002, ahorro_6m_cop:186014, ahorro_pct_fac:18.1, productos:["Diagnóstico de eficiencia","Energía prepago"], dias_atraso_tot:203, accion:"Buena calidad eléctrica y horarios sanos; el foco es bajar el volumen mensual (189,7 kWh) con diagnóstico de eficiencia." },
-        { id:"H10", ice_actual:72.8, cat_actual:"En Transición", p_ef:77.4, p_hor:60.0, p_reac:80.9, p_pago:72.8, pilar_debil:"Hábitos de horario", cons_mes:156.5, pct_pico:24.6, multa_reac:6.7, vencidas:0, puntualidad:50.0, grupo:"Equipos encendidos todo el día", ruta:"R4", ruta_nombre:"Alivio en Hora Pico (6 a 9 p.m.)", kwh_sin:150.0, kwh_con:136.5, ice_sin:71.4, cat_sin:"En Transición", ice_con:83.9, cat_con:"Resiliente", delta_ice:12.5, fac_sin:145269, fac_con:127561, ahorro_mes_cop:17708, ahorro_6m_cop:106247, ahorro_pct_fac:12.2, productos:["Solar comunitaria (VPP)","Diagnóstico de eficiencia"], dias_atraso_tot:97, accion:"Mover rutinas de alto consumo fuera del bloque 6–9 p.m. y aprovechar Solar Comunitaria sin necesidad de instalar paneles en casa." },
-        { id:"H11", ice_actual:72.9, cat_actual:"En Transición", p_ef:83.6, p_hor:53.7, p_reac:88.0, p_pago:68.3, pilar_debil:"Hábitos de horario", cons_mes:139.5, pct_pico:25.6, multa_reac:5.4, vencidas:0, puntualidad:56.2, grupo:"Equipos encendidos todo el día", ruta:"R4", ruta_nombre:"Alivio en Hora Pico (6 a 9 p.m.)", kwh_sin:108.2, kwh_con:98.5, ice_sin:76.1, cat_sin:"Resiliente", ice_con:83.7, cat_con:"Resiliente", delta_ice:7.5, fac_sin:106670, fac_con:94400, ahorro_mes_cop:12270, ahorro_6m_cop:73622, ahorro_pct_fac:11.5, productos:["Solar comunitaria (VPP)","Diagnóstico de eficiencia"], dias_atraso_tot:289, accion:"Muy cerca de «Vas bien!»: basta aliviar su pico nocturno (25,6 %) con consejos de horario y participación en Solar Comunitaria." },
-        { id:"H04", ice_actual:73.0, cat_actual:"En Transición", p_ef:95.3, p_hor:71.9, p_reac:30.1, p_pago:72.9, pilar_debil:"Calidad de energía", cons_mes:121.6, pct_pico:23.2, multa_reac:18.5, vencidas:0, puntualidad:63.6, grupo:"Equipos encendidos todo el día", ruta:"R2", ruta_nombre:"Rescate de Factura y Recargos", kwh_sin:157.4, kwh_con:138.5, ice_sin:70.5, cat_sin:"En Transición", ice_con:92.1, cat_con:"Resiliente", delta_ice:21.6, fac_sin:168290, fac_con:131198, ahorro_mes_cop:37092, ahorro_6m_cop:222554, ahorro_pct_fac:22.0, productos:["EPM a tu puerta"], dias_atraso_tot:158, accion:"Paga bien y consume moderado, pero un recargo técnico (18,5 % de la factura) le resta puntaje: revisión técnica con EPM a tu puerta lo lleva a 92,1 pts." },
-        { id:"H17", ice_actual:73.8, cat_actual:"En Transición", p_ef:94.9, p_hor:61.3, p_reac:62.7, p_pago:67.6, pilar_debil:"Hábitos de horario", cons_mes:130.8, pct_pico:23.8, multa_reac:10.9, vencidas:0, puntualidad:53.3, grupo:"Picos fuertes en la noche", ruta:"R4", ruta_nombre:"Alivio en Hora Pico (6 a 9 p.m.)", kwh_sin:139.3, kwh_con:126.7, ice_sin:65.0, cat_sin:"En Transición", ice_con:78.5, cat_con:"Resiliente", delta_ice:13.5, fac_sin:144321, fac_con:124692, ahorro_mes_cop:19628, ahorro_6m_cop:117770, ahorro_pct_fac:13.6, productos:["Solar comunitaria (VPP)","Diagnóstico de eficiencia"], dias_atraso_tot:213, accion:"Está justo en el límite subsidiado de 130 kWh: pequeños ajustes en sus rutinas de la tarde-noche protegen su tarifa ante El Niño." },
-        { id:"H07", ice_actual:74.2, cat_actual:"En Transición", p_ef:97.7, p_hor:46.0, p_reac:53.7, p_pago:79.1, pilar_debil:"Hábitos de horario", cons_mes:110.9, pct_pico:26.9, multa_reac:24.4, vencidas:0, puntualidad:80.0, grupo:"Picos fuertes en la noche", ruta:"R4", ruta_nombre:"Alivio en Hora Pico (6 a 9 p.m.)", kwh_sin:99.7, kwh_con:90.7, ice_sin:74.6, cat_sin:"En Transición", ice_con:85.9, cat_con:"Resiliente", delta_ice:11.2, fac_sin:94806, fac_con:84846, ahorro_mes_cop:9959, ahorro_6m_cop:59757, ahorro_pct_fac:10.5, productos:["Solar comunitaria (VPP)","Diagnóstico de eficiencia"], dias_atraso_tot:310, accion:"Buen pagador y bajo consumo, pero concentra 26,9 % en hora pico: desplazar cargas nocturnas lo lleva holgadamente a «Vas bien!»." },
-        { id:"H08", ice_actual:74.8, cat_actual:"En Transición", p_ef:93.3, p_hor:72.6, p_reac:86.9, p_pago:55.0, pilar_debil:"Salud de pago", cons_mes:138.6, pct_pico:17.2, multa_reac:6.2, vencidas:0, puntualidad:23.1, grupo:"Picos fuertes en la noche", ruta:"R5", ruta_nombre:"Prevención de Atrasos y Alivio", kwh_sin:108.7, kwh_con:102.2, ice_sin:70.0, cat_sin:"En Transición", ice_con:83.1, cat_con:"Resiliente", delta_ice:13.1, fac_sin:103837, fac_con:96234, ahorro_mes_cop:7603, ahorro_6m_cop:45619, ahorro_pct_fac:7.3, productos:["Energía prepago"], dias_atraso_tot:157, accion:"A solo 0,2 puntos de «Vas bien!»: tiene excelente perfil técnico, y mejorar la puntualidad de pago con prepago consolida su estabilidad." },
-        { id:"H18", ice_actual:76.6, cat_actual:"Resiliente", p_ef:61.9, p_hor:74.4, p_reac:83.7, p_pago:87.3, pilar_debil:"Eficiencia de consumo", cons_mes:178.1, pct_pico:21.5, multa_reac:6.7, vencidas:0, puntualidad:82.3, grupo:"Equipos encendidos todo el día", ruta:"R3", ruta_nombre:"Cuidado del Subsidio y Eficiencia", kwh_sin:182.5, kwh_con:153.3, ice_sin:72.0, cat_sin:"En Transición", ice_con:87.2, cat_con:"Resiliente", delta_ice:15.2, fac_sin:179962, fac_con:145076, ahorro_mes_cop:34886, ahorro_6m_cop:209316, ahorro_pct_fac:19.4, productos:["Diagnóstico de eficiencia","Solar"], dias_atraso_tot:164, accion:"Excelente pagador (82,3 % puntualidad), pero su alto consumo lo haría caer en El Niño sin ruta: candidato ideal a eficiencia y evaluación Solar." },
-        { id:"H12", ice_actual:77.0, cat_actual:"Resiliente", p_ef:86.6, p_hor:65.9, p_reac:97.1, p_pago:66.7, pilar_debil:"Hábitos de horario", cons_mes:152.2, pct_pico:21.2, multa_reac:3.4, vencidas:0, puntualidad:40.0, grupo:"Picos fuertes en la noche", ruta:"R3", ruta_nombre:"Cuidado del Subsidio y Eficiencia", kwh_sin:148.8, kwh_con:125.0, ice_sin:73.1, cat_sin:"En Transición", ice_con:85.0, cat_con:"Resiliente", delta_ice:11.8, fac_sin:137213, fac_con:112269, ahorro_mes_cop:24944, ahorro_6m_cop:149663, ahorro_pct_fac:18.2, productos:["Solar comunitaria (VPP)","Diagnóstico de eficiencia"], dias_atraso_tot:79, accion:"Mantiene buen desempeño hoy; bajar su consumo de 152 a ~125 kWh/mes le permitiría blindar su tarifa durante El Niño." },
-        { id:"H05", ice_actual:80.1, cat_actual:"Resiliente", p_ef:88.3, p_hor:82.7, p_reac:59.6, p_pago:80.3, pilar_debil:"Calidad de energía", cons_mes:110.2, pct_pico:19.9, multa_reac:13.8, vencidas:1, puntualidad:81.2, grupo:"Equipos encendidos todo el día", ruta:"R6", ruta_nombre:"Reconocimiento y Hábitos Sostenibles", kwh_sin:143.9, kwh_con:136.7, ice_sin:74.3, cat_sin:"En Transición", ice_con:81.1, cat_con:"Resiliente", delta_ice:6.8, fac_sin:147077, fac_con:134870, ahorro_mes_cop:12207, ahorro_6m_cop:73241, ahorro_pct_fac:8.3, productos:["EPM a tu puerta","Energía prepago"], dias_atraso_tot:168, accion:"Hogar ejemplar: mantenimiento preventivo de electrodomésticos con EPM a tu puerta e invitación a retos de eficiencia." },
-        { id:"H01", ice_actual:81.5, cat_actual:"Resiliente", p_ef:97.7, p_hor:89.0, p_reac:93.6, p_pago:58.1, pilar_debil:"Salud de pago", cons_mes:67.7, pct_pico:18.7, multa_reac:4.4, vencidas:2, puntualidad:70.0, grupo:"Uso doméstico equilibrado", ruta:"R6", ruta_nombre:"Reconocimiento y Hábitos Sostenibles", kwh_sin:76.2, kwh_con:72.4, ice_sin:76.3, cat_sin:"Resiliente", ice_con:80.7, cat_con:"Resiliente", delta_ice:4.4, fac_sin:71704, fac_con:67639, ahorro_mes_cop:4065, ahorro_6m_cop:24392, ahorro_pct_fac:5.7, productos:["Energía prepago"], dias_atraso_tot:328, accion:"El puntaje más alto del grupo (81,5 pts) y menor consumo (67,7 kWh/mes). Se prioriza acompañamiento preventivo de pagos." }
-      ],
-      monthly: [
+      homes: [{"id": "H15", "ice_actual": 36.3, "cat_actual": "Crítico", "p_ef": 100.0, "p_hor": 22.8, "p_reac": 0.0, "p_pago": 5.0, "pilar_debil": "Calidad de energía", "cons_mes": 97.0, "pct_pico": 31.3, "multa_reac": 39.7, "vencidas": 14, "puntualidad": 0.0, "grupo": "G5: Prosumer Solar + Alta Reactiva", "grupo_tec": "G5: Prosumer Solar + Alta Reactiva", "uso": "Autogeneración diurna con inyección a red, consumo neto concentrado en noche/pico y alta reactiva de inversor", "ruta": "R1", "ruta_nombre": "Choque Técnico-Comercial Prosumer", "ruta_tec": "Choque Técnico-Comercial Prosumer", "kwh_sin": 96.2, "kwh_con": 91.4, "ice_sin": 36.6, "cat_sin": "Crítico", "ice_con": 64.9, "cat_con": "En Transición", "delta_ice": 28.4, "fac_sin": 153612, "fac_con": 97946, "ahorro_mes_cop": 55667, "ahorro_6m_cop": 334001, "ahorro_pct_fac": 36.2, "ahorro_kwh_mes": 4.8, "productos": ["Solar + Baterías", "Energía prepago"], "accion": "", "prob_mora": 0.99, "riesgo_mora": "Alto", "alza_cop": 29762, "alza_pct": 24.0, "comp_pct": 187.0, "hora_pico": 21, "kw_pico": 0.32, "kw_pico_ruta": 0.296, "en_riesgo": true}, {"id": "H22", "ice_actual": 42.8, "cat_actual": "Crítico", "p_ef": 46.8, "p_hor": 87.0, "p_reac": 44.6, "p_pago": 13.3, "pilar_debil": "Salud de pago", "cons_mes": 199.0, "pct_pico": 19.8, "multa_reac": 41.5, "vencidas": 1, "puntualidad": 0.0, "grupo": "G2: Carga Inductiva y Base Alta", "grupo_tec": "G2: Carga Inductiva y Base Alta", "uso": "Motores/compresores frecuentes (neveras antiguas, lavadoras, ventilación) y consumo base elevado", "ruta": "R2", "ruta_nombre": "Rescate Financiero y Desactivación de Multa Reactiva", "ruta_tec": "Rescate Financiero y Desactivación de Multa Reactiva", "kwh_sin": 228.9, "kwh_con": 201.4, "ice_sin": 38.9, "cat_sin": "Crítico", "ice_con": 61.1, "cat_con": "En Transición", "delta_ice": 22.2, "fac_sin": 222530, "fac_con": 187187, "ahorro_mes_cop": 35343, "ahorro_6m_cop": 212058, "ahorro_pct_fac": 15.9, "ahorro_kwh_mes": 27.5, "productos": ["Energía prepago", "Eficiencia energética (diagnóstico energético profundo)"], "accion": "", "prob_mora": 0.776, "riesgo_mora": "Alto", "alza_cop": 43546, "alza_pct": 24.3, "comp_pct": 81.2, "hora_pico": 14, "kw_pico": 0.457, "kw_pico_ruta": 0.402, "en_riesgo": true}, {"id": "H19", "ice_actual": 44.6, "cat_actual": "Crítico", "p_ef": 17.5, "p_hor": 85.2, "p_reac": 59.6, "p_pago": 38.2, "pilar_debil": "Eficiencia de consumo", "cons_mes": 229.8, "pct_pico": 20.2, "multa_reac": 11.2, "vencidas": 1, "puntualidad": 10.0, "grupo": "G2: Carga Inductiva y Base Alta", "grupo_tec": "G2: Carga Inductiva y Base Alta", "uso": "Motores/compresores frecuentes (neveras antiguas, lavadoras, ventilación) y consumo base elevado", "ruta": "R3", "ruta_nombre": "Blindaje de Subsidio (130 kWh) y Eficiencia de Motores", "ruta_tec": "Blindaje de Subsidio (130 kWh) y Eficiencia de Motores", "kwh_sin": 225.6, "kwh_con": 189.5, "ice_sin": 42.4, "cat_sin": "Crítico", "ice_con": 58.7, "cat_con": "En Transición", "delta_ice": 16.3, "fac_sin": 239300, "fac_con": 190798, "ahorro_mes_cop": 48502, "ahorro_6m_cop": 291014, "ahorro_pct_fac": 20.3, "ahorro_kwh_mes": 36.1, "productos": ["Eficiencia energética (diagnóstico energético profundo)", "Energía prepago"], "accion": "", "prob_mora": 0.699, "riesgo_mora": "Alto", "alza_cop": 46900, "alza_pct": 24.4, "comp_pct": 103.4, "hora_pico": 21, "kw_pico": 0.469, "kw_pico_ruta": 0.387, "en_riesgo": true}, {"id": "H02", "ice_actual": 52.7, "cat_actual": "En Transición", "p_ef": 97.7, "p_hor": 77.9, "p_reac": 47.0, "p_pago": 2.3, "pilar_debil": "Salud de pago", "cons_mes": 102.7, "pct_pico": 16.2, "multa_reac": 14.1, "vencidas": 4, "puntualidad": 0.0, "grupo": "G1: Carga Nocturna e Inductiva", "grupo_tec": "G1: Carga Nocturna e Inductiva", "uso": "Equipos con motor/compresor en madrugada (refrigeración intensiva, ventilación o actividad nocturna)", "ruta": "R2", "ruta_nombre": "Rescate Financiero y Desactivación de Multa Reactiva", "ruta_tec": "Rescate Financiero y Desactivación de Multa Reactiva", "kwh_sin": 99.1, "kwh_con": 87.2, "ice_sin": 44.2, "cat_sin": "Crítico", "ice_con": 67.5, "cat_con": "En Transición", "delta_ice": 23.3, "fac_sin": 111831, "fac_con": 85905, "ahorro_mes_cop": 25926, "ahorro_6m_cop": 155555, "ahorro_pct_fac": 23.2, "ahorro_kwh_mes": 11.9, "productos": ["Energía prepago", "EPM a tu puerta"], "accion": "", "prob_mora": 0.904, "riesgo_mora": "Alto", "alza_cop": 21406, "alza_pct": 23.7, "comp_pct": 121.1, "hora_pico": 0, "kw_pico": 0.347, "kw_pico_ruta": 0.305, "en_riesgo": true}, {"id": "H20", "ice_actual": 61.9, "cat_actual": "En Transición", "p_ef": 45.1, "p_hor": 77.7, "p_reac": 74.0, "p_pago": 62.0, "pilar_debil": "Eficiencia de consumo", "cons_mes": 207.1, "pct_pico": 17.7, "multa_reac": 9.1, "vencidas": 1, "puntualidad": 43.8, "grupo": "G2: Carga Inductiva y Base Alta", "grupo_tec": "G2: Carga Inductiva y Base Alta", "uso": "Motores/compresores frecuentes (neveras antiguas, lavadoras, ventilación) y consumo base elevado", "ruta": "R3", "ruta_nombre": "Blindaje de Subsidio (130 kWh) y Eficiencia de Motores", "ruta_tec": "Blindaje de Subsidio (130 kWh) y Eficiencia de Motores", "kwh_sin": 182.0, "kwh_con": 152.8, "ice_sin": 61.4, "cat_sin": "En Transición", "ice_con": 76.7, "cat_con": "Resiliente", "delta_ice": 15.3, "fac_sin": 181445, "fac_con": 145849, "ahorro_mes_cop": 35597, "ahorro_6m_cop": 213580, "ahorro_pct_fac": 19.6, "ahorro_kwh_mes": 29.2, "productos": ["Eficiencia energética (diagnóstico energético profundo)", "Energía prepago"], "accion": "", "prob_mora": 0.366, "riesgo_mora": "Medio", "alza_cop": 35329, "alza_pct": 24.2, "comp_pct": 100.8, "hora_pico": 12, "kw_pico": 0.432, "kw_pico_ruta": 0.363, "en_riesgo": false}, {"id": "H21", "ice_actual": 62.2, "cat_actual": "En Transición", "p_ef": 39.1, "p_hor": 68.8, "p_reac": 93.2, "p_pago": 65.0, "pilar_debil": "Eficiencia de consumo", "cons_mes": 219.2, "pct_pico": 20.6, "multa_reac": 4.7, "vencidas": 3, "puntualidad": 75.0, "grupo": "G3: Picos Resistivos en Hora Pico", "grupo_tec": "G3: Picos Resistivos en Hora Pico", "uso": "Cargas térmicas intermitentes en 18–21h (ducha eléctrica, estufa, plancha, microondas)", "ruta": "R3", "ruta_nombre": "Blindaje de Subsidio (130 kWh) y Eficiencia de Motores", "ruta_tec": "Blindaje de Subsidio (130 kWh) y Eficiencia de Motores", "kwh_sin": 199.6, "kwh_con": 167.7, "ice_sin": 61.2, "cat_sin": "En Transición", "ice_con": 76.4, "cat_con": "Resiliente", "delta_ice": 15.2, "fac_sin": 191090, "fac_con": 155780, "ahorro_mes_cop": 35310, "ahorro_6m_cop": 211860, "ahorro_pct_fac": 18.5, "ahorro_kwh_mes": 31.9, "productos": ["Eficiencia energética (diagnóstico energético profundo)", "Energía prepago"], "accion": "", "prob_mora": 0.563, "riesgo_mora": "Medio", "alza_cop": 37258, "alza_pct": 24.2, "comp_pct": 94.8, "hora_pico": 10, "kw_pico": 0.597, "kw_pico_ruta": 0.502, "en_riesgo": true}, {"id": "H09", "ice_actual": 64.4, "cat_actual": "En Transición", "p_ef": 50.4, "p_hor": 78.0, "p_reac": 65.0, "p_pago": 68.2, "pilar_debil": "Eficiencia de consumo", "cons_mes": 196.5, "pct_pico": 18.0, "multa_reac": 11.5, "vencidas": 1, "puntualidad": 60.0, "grupo": "G2: Carga Inductiva y Base Alta", "grupo_tec": "G2: Carga Inductiva y Base Alta", "uso": "Motores/compresores frecuentes (neveras antiguas, lavadoras, ventilación) y consumo base elevado", "ruta": "R3", "ruta_nombre": "Blindaje de Subsidio (130 kWh) y Eficiencia de Motores", "ruta_tec": "Blindaje de Subsidio (130 kWh) y Eficiencia de Motores", "kwh_sin": 188.8, "kwh_con": 158.6, "ice_sin": 61.4, "cat_sin": "En Transición", "ice_con": 77.0, "cat_con": "Resiliente", "delta_ice": 15.6, "fac_sin": 196750, "fac_con": 156630, "ahorro_mes_cop": 40120, "ahorro_6m_cop": 240719, "ahorro_pct_fac": 20.4, "ahorro_kwh_mes": 30.2, "productos": ["Eficiencia energética (diagnóstico energético profundo)", "Energía prepago"], "accion": "", "prob_mora": 0.49, "riesgo_mora": "Medio", "alza_cop": 38390, "alza_pct": 24.2, "comp_pct": 104.5, "hora_pico": 11, "kw_pico": 0.49, "kw_pico_ruta": 0.411, "en_riesgo": false}, {"id": "H16", "ice_actual": 66.0, "cat_actual": "En Transición", "p_ef": 95.3, "p_hor": 73.2, "p_reac": 87.8, "p_pago": 27.6, "pilar_debil": "Salud de pago", "cons_mes": 117.0, "pct_pico": 22.3, "multa_reac": 5.7, "vencidas": 0, "puntualidad": 0.0, "grupo": "G4: Uso Doméstico Mixto / Base Moderada", "grupo_tec": "G4: Uso Doméstico Mixto / Base Moderada", "uso": "Combinación equilibrada de refrigeración, iluminación y electrodomésticos cotidianos", "ruta": "R5", "ruta_nombre": "Prevención de Mora Oculta y Alivio de Liquidez", "ruta_tec": "Prevención de Mora Oculta y Alivio de Liquidez", "kwh_sin": 129.3, "kwh_con": 121.5, "ice_sin": 61.7, "cat_sin": "En Transición", "ice_con": 75.2, "cat_con": "Resiliente", "delta_ice": 13.4, "fac_sin": 119793, "fac_con": 111449, "ahorro_mes_cop": 8343, "ahorro_6m_cop": 50061, "ahorro_pct_fac": 7.0, "ahorro_kwh_mes": 7.8, "productos": ["Energía prepago"], "accion": "", "prob_mora": 0.647, "riesgo_mora": "Medio", "alza_cop": 22999, "alza_pct": 23.8, "comp_pct": 36.3, "hora_pico": 21, "kw_pico": 0.284, "kw_pico_ruta": 0.265, "en_riesgo": true}, {"id": "H06", "ice_actual": 67.3, "cat_actual": "En Transición", "p_ef": 89.9, "p_hor": 60.6, "p_reac": 92.8, "p_pago": 40.7, "pilar_debil": "Salud de pago", "cons_mes": 136.2, "pct_pico": 24.8, "multa_reac": 4.7, "vencidas": 1, "puntualidad": 20.0, "grupo": "G4: Uso Doméstico Mixto / Base Moderada", "grupo_tec": "G4: Uso Doméstico Mixto / Base Moderada", "uso": "Combinación equilibrada de refrigeración, iluminación y electrodomésticos cotidianos", "ruta": "R5", "ruta_nombre": "Prevención de Mora Oculta y Alivio de Liquidez", "ruta_tec": "Prevención de Mora Oculta y Alivio de Liquidez", "kwh_sin": 153.9, "kwh_con": 144.7, "ice_sin": 64.7, "cat_sin": "En Transición", "ice_con": 79.2, "cat_con": "Resiliente", "delta_ice": 14.5, "fac_sin": 143864, "fac_con": 132925, "ahorro_mes_cop": 10939, "ahorro_6m_cop": 65635, "ahorro_pct_fac": 7.6, "ahorro_kwh_mes": 9.2, "productos": ["Energía prepago"], "accion": "", "prob_mora": 0.699, "riesgo_mora": "Alto", "alza_cop": 27813, "alza_pct": 24.0, "comp_pct": 39.3, "hora_pico": 21, "kw_pico": 0.358, "kw_pico_ruta": 0.332, "en_riesgo": true}, {"id": "H03", "ice_actual": 68.5, "cat_actual": "En Transición", "p_ef": 100.0, "p_hor": 56.7, "p_reac": 87.2, "p_pago": 40.2, "pilar_debil": "Salud de pago", "cons_mes": 114.6, "pct_pico": 24.3, "multa_reac": 5.8, "vencidas": 2, "puntualidad": 30.0, "grupo": "G3: Picos Resistivos en Hora Pico", "grupo_tec": "G3: Picos Resistivos en Hora Pico", "uso": "Cargas térmicas intermitentes en 18–21h (ducha eléctrica, estufa, plancha, microondas)", "ruta": "R5", "ruta_nombre": "Prevención de Mora Oculta y Alivio de Liquidez", "ruta_tec": "Prevención de Mora Oculta y Alivio de Liquidez", "kwh_sin": 125.3, "kwh_con": 117.8, "ice_sin": 63.1, "cat_sin": "En Transición", "ice_con": 76.7, "cat_con": "Resiliente", "delta_ice": 13.5, "fac_sin": 118204, "fac_con": 109637, "ahorro_mes_cop": 8567, "ahorro_6m_cop": 51404, "ahorro_pct_fac": 7.2, "ahorro_kwh_mes": 7.5, "productos": ["Energía prepago"], "accion": "", "prob_mora": 0.438, "riesgo_mora": "Medio", "alza_cop": 22681, "alza_pct": 23.7, "comp_pct": 37.8, "hora_pico": 14, "kw_pico": 0.34, "kw_pico_ruta": 0.32, "en_riesgo": false}, {"id": "H13", "ice_actual": 68.7, "cat_actual": "En Transición", "p_ef": 75.7, "p_hor": 40.4, "p_reac": 83.7, "p_pago": 72.3, "pilar_debil": "Hábitos de horario", "cons_mes": 178.6, "pct_pico": 25.5, "multa_reac": 6.9, "vencidas": 0, "puntualidad": 73.3, "grupo": "G3: Picos Resistivos en Hora Pico", "grupo_tec": "G3: Picos Resistivos en Hora Pico", "uso": "Cargas térmicas intermitentes en 18–21h (ducha eléctrica, estufa, plancha, microondas)", "ruta": "R4", "ruta_nombre": "Desplazamiento de Hora Pico (18–21h)", "ruta_tec": "Desplazamiento de Hora Pico (18–21h)", "kwh_sin": 154.6, "kwh_con": 140.7, "ice_sin": 68.7, "cat_sin": "En Transición", "ice_con": 81.3, "cat_con": "Resiliente", "delta_ice": 12.5, "fac_sin": 148616, "fac_con": 130912, "ahorro_mes_cop": 17704, "ahorro_6m_cop": 106223, "ahorro_pct_fac": 11.9, "ahorro_kwh_mes": 13.9, "productos": ["Solar comunitaria (VPP)", "Eficiencia energética (diagnóstico energético profundo)"], "accion": "", "prob_mora": 0.247, "riesgo_mora": "Bajo", "alza_cop": 28763, "alza_pct": 24.0, "comp_pct": 61.6, "hora_pico": 21, "kw_pico": 0.468, "kw_pico_ruta": 0.415, "en_riesgo": false}, {"id": "H10", "ice_actual": 72.8, "cat_actual": "En Transición", "p_ef": 77.4, "p_hor": 60.0, "p_reac": 80.9, "p_pago": 72.8, "pilar_debil": "Hábitos de horario", "cons_mes": 156.5, "pct_pico": 24.6, "multa_reac": 6.7, "vencidas": 0, "puntualidad": 50.0, "grupo": "G2: Carga Inductiva y Base Alta", "grupo_tec": "G2: Carga Inductiva y Base Alta", "uso": "Motores/compresores frecuentes (neveras antiguas, lavadoras, ventilación) y consumo base elevado", "ruta": "R4", "ruta_nombre": "Desplazamiento de Hora Pico (18–21h)", "ruta_tec": "Desplazamiento de Hora Pico (18–21h)", "kwh_sin": 150.0, "kwh_con": 136.5, "ice_sin": 71.4, "cat_sin": "En Transición", "ice_con": 83.9, "cat_con": "Resiliente", "delta_ice": 12.5, "fac_sin": 145269, "fac_con": 127561, "ahorro_mes_cop": 17708, "ahorro_6m_cop": 106247, "ahorro_pct_fac": 12.2, "ahorro_kwh_mes": 13.5, "productos": ["Solar comunitaria (VPP)", "Eficiencia energética (diagnóstico energético profundo)"], "accion": "", "prob_mora": 0.242, "riesgo_mora": "Bajo", "alza_cop": 28094, "alza_pct": 24.0, "comp_pct": 63.0, "hora_pico": 19, "kw_pico": 0.436, "kw_pico_ruta": 0.309, "en_riesgo": false}, {"id": "H14", "ice_actual": 72.8, "cat_actual": "En Transición", "p_ef": 53.8, "p_hor": 83.2, "p_reac": 98.4, "p_pago": 72.3, "pilar_debil": "Eficiencia de consumo", "cons_mes": 189.7, "pct_pico": 21.0, "multa_reac": 2.9, "vencidas": 1, "puntualidad": 62.5, "grupo": "G4: Uso Doméstico Mixto / Base Moderada", "grupo_tec": "G4: Uso Doméstico Mixto / Base Moderada", "uso": "Combinación equilibrada de refrigeración, iluminación y electrodomésticos cotidianos", "ruta": "R3", "ruta_nombre": "Blindaje de Subsidio (130 kWh) y Eficiencia de Motores", "ruta_tec": "Blindaje de Subsidio (130 kWh) y Eficiencia de Motores", "kwh_sin": 183.8, "kwh_con": 154.4, "ice_sin": 68.2, "cat_sin": "En Transición", "ice_con": 82.0, "cat_con": "Resiliente", "delta_ice": 13.9, "fac_sin": 171055, "fac_con": 140053, "ahorro_mes_cop": 31002, "ahorro_6m_cop": 186014, "ahorro_pct_fac": 18.1, "ahorro_kwh_mes": 29.4, "productos": ["Eficiencia energética (diagnóstico energético profundo)", "Energía prepago"], "accion": "", "prob_mora": 0.222, "riesgo_mora": "Bajo", "alza_cop": 33251, "alza_pct": 24.1, "comp_pct": 93.2, "hora_pico": 21, "kw_pico": 0.399, "kw_pico_ruta": 0.325, "en_riesgo": false}, {"id": "H11", "ice_actual": 72.9, "cat_actual": "En Transición", "p_ef": 83.6, "p_hor": 53.7, "p_reac": 88.0, "p_pago": 68.3, "pilar_debil": "Hábitos de horario", "cons_mes": 139.5, "pct_pico": 25.6, "multa_reac": 5.4, "vencidas": 0, "puntualidad": 56.2, "grupo": "G2: Carga Inductiva y Base Alta", "grupo_tec": "G2: Carga Inductiva y Base Alta", "uso": "Motores/compresores frecuentes (neveras antiguas, lavadoras, ventilación) y consumo base elevado", "ruta": "R4", "ruta_nombre": "Desplazamiento de Hora Pico (18–21h)", "ruta_tec": "Desplazamiento de Hora Pico (18–21h)", "kwh_sin": 108.2, "kwh_con": 98.5, "ice_sin": 76.1, "cat_sin": "Resiliente", "ice_con": 83.7, "cat_con": "Resiliente", "delta_ice": 7.5, "fac_sin": 106670, "fac_con": 94400, "ahorro_mes_cop": 12270, "ahorro_6m_cop": 73622, "ahorro_pct_fac": 11.5, "ahorro_kwh_mes": 9.7, "productos": ["Solar comunitaria (VPP)", "Eficiencia energética (diagnóstico energético profundo)"], "accion": "", "prob_mora": 0.222, "riesgo_mora": "Bajo", "alza_cop": 20374, "alza_pct": 23.6, "comp_pct": 60.2, "hora_pico": 10, "kw_pico": 0.404, "kw_pico_ruta": 0.367, "en_riesgo": false}, {"id": "H04", "ice_actual": 73.0, "cat_actual": "En Transición", "p_ef": 95.3, "p_hor": 71.9, "p_reac": 30.1, "p_pago": 72.9, "pilar_debil": "Calidad de energía", "cons_mes": 121.6, "pct_pico": 23.2, "multa_reac": 18.5, "vencidas": 0, "puntualidad": 63.6, "grupo": "G2: Carga Inductiva y Base Alta", "grupo_tec": "G2: Carga Inductiva y Base Alta", "uso": "Motores/compresores frecuentes (neveras antiguas, lavadoras, ventilación) y consumo base elevado", "ruta": "R2", "ruta_nombre": "Rescate Financiero y Desactivación de Multa Reactiva", "ruta_tec": "Rescate Financiero y Desactivación de Multa Reactiva", "kwh_sin": 157.4, "kwh_con": 138.5, "ice_sin": 70.5, "cat_sin": "En Transición", "ice_con": 92.1, "cat_con": "Resiliente", "delta_ice": 21.6, "fac_sin": 168290, "fac_con": 131198, "ahorro_mes_cop": 37092, "ahorro_6m_cop": 222554, "ahorro_pct_fac": 22.0, "ahorro_kwh_mes": 18.9, "productos": ["EPM a tu puerta"], "accion": "", "prob_mora": 0.441, "riesgo_mora": "Medio", "alza_cop": 32698, "alza_pct": 24.1, "comp_pct": 113.4, "hora_pico": 21, "kw_pico": 0.331, "kw_pico_ruta": 0.262, "en_riesgo": false}, {"id": "H17", "ice_actual": 73.8, "cat_actual": "En Transición", "p_ef": 94.9, "p_hor": 61.3, "p_reac": 62.7, "p_pago": 67.6, "pilar_debil": "Hábitos de horario", "cons_mes": 130.8, "pct_pico": 23.8, "multa_reac": 10.9, "vencidas": 0, "puntualidad": 53.3, "grupo": "G3: Picos Resistivos en Hora Pico", "grupo_tec": "G3: Picos Resistivos en Hora Pico", "uso": "Cargas térmicas intermitentes en 18–21h (ducha eléctrica, estufa, plancha, microondas)", "ruta": "R4", "ruta_nombre": "Desplazamiento de Hora Pico (18–21h)", "ruta_tec": "Desplazamiento de Hora Pico (18–21h)", "kwh_sin": 139.3, "kwh_con": 126.7, "ice_sin": 65.0, "cat_sin": "En Transición", "ice_con": 78.5, "cat_con": "Resiliente", "delta_ice": 13.5, "fac_sin": 144321, "fac_con": 124692, "ahorro_mes_cop": 19628, "ahorro_6m_cop": 117770, "ahorro_pct_fac": 13.6, "ahorro_kwh_mes": 12.6, "productos": ["Solar comunitaria (VPP)", "Eficiencia energética (diagnóstico energético profundo)"], "accion": "", "prob_mora": 0.206, "riesgo_mora": "Bajo", "alza_cop": 27904, "alza_pct": 24.0, "comp_pct": 70.3, "hora_pico": 21, "kw_pico": 0.357, "kw_pico_ruta": 0.311, "en_riesgo": false}, {"id": "H07", "ice_actual": 74.2, "cat_actual": "En Transición", "p_ef": 97.7, "p_hor": 46.0, "p_reac": 53.7, "p_pago": 79.1, "pilar_debil": "Hábitos de horario", "cons_mes": 110.9, "pct_pico": 26.9, "multa_reac": 24.4, "vencidas": 0, "puntualidad": 80.0, "grupo": "G3: Picos Resistivos en Hora Pico", "grupo_tec": "G3: Picos Resistivos en Hora Pico", "uso": "Cargas térmicas intermitentes en 18–21h (ducha eléctrica, estufa, plancha, microondas)", "ruta": "R4", "ruta_nombre": "Desplazamiento de Hora Pico (18–21h)", "ruta_tec": "Desplazamiento de Hora Pico (18–21h)", "kwh_sin": 99.7, "kwh_con": 90.7, "ice_sin": 74.6, "cat_sin": "En Transición", "ice_con": 85.9, "cat_con": "Resiliente", "delta_ice": 11.2, "fac_sin": 94806, "fac_con": 84846, "ahorro_mes_cop": 9959, "ahorro_6m_cop": 59757, "ahorro_pct_fac": 10.5, "ahorro_kwh_mes": 9.0, "productos": ["Solar comunitaria (VPP)", "Eficiencia energética (diagnóstico energético profundo)"], "accion": "", "prob_mora": 0.226, "riesgo_mora": "Bajo", "alza_cop": 18001, "alza_pct": 23.4, "comp_pct": 55.3, "hora_pico": 20, "kw_pico": 0.322, "kw_pico_ruta": 0.26, "en_riesgo": false}, {"id": "H08", "ice_actual": 74.8, "cat_actual": "En Transición", "p_ef": 93.4, "p_hor": 72.6, "p_reac": 86.9, "p_pago": 55.0, "pilar_debil": "Salud de pago", "cons_mes": 138.6, "pct_pico": 17.2, "multa_reac": 6.2, "vencidas": 0, "puntualidad": 23.1, "grupo": "G3: Picos Resistivos en Hora Pico", "grupo_tec": "G3: Picos Resistivos en Hora Pico", "uso": "Cargas térmicas intermitentes en 18–21h (ducha eléctrica, estufa, plancha, microondas)", "ruta": "R5", "ruta_nombre": "Prevención de Mora Oculta y Alivio de Liquidez", "ruta_tec": "Prevención de Mora Oculta y Alivio de Liquidez", "kwh_sin": 108.7, "kwh_con": 102.2, "ice_sin": 70.0, "cat_sin": "En Transición", "ice_con": 83.1, "cat_con": "Resiliente", "delta_ice": 13.1, "fac_sin": 103837, "fac_con": 96234, "ahorro_mes_cop": 7603, "ahorro_6m_cop": 45619, "ahorro_pct_fac": 7.3, "ahorro_kwh_mes": 6.5, "productos": ["Energía prepago"], "accion": "", "prob_mora": 0.485, "riesgo_mora": "Medio", "alza_cop": 19807, "alza_pct": 23.6, "comp_pct": 38.4, "hora_pico": 6, "kw_pico": 0.439, "kw_pico_ruta": 0.413, "en_riesgo": false}, {"id": "H18", "ice_actual": 76.6, "cat_actual": "Resiliente", "p_ef": 61.9, "p_hor": 74.4, "p_reac": 83.7, "p_pago": 87.3, "pilar_debil": "Eficiencia de consumo", "cons_mes": 178.1, "pct_pico": 21.5, "multa_reac": 6.7, "vencidas": 0, "puntualidad": 82.4, "grupo": "G2: Carga Inductiva y Base Alta", "grupo_tec": "G2: Carga Inductiva y Base Alta", "uso": "Motores/compresores frecuentes (neveras antiguas, lavadoras, ventilación) y consumo base elevado", "ruta": "R3", "ruta_nombre": "Blindaje de Subsidio (130 kWh) y Eficiencia de Motores", "ruta_tec": "Blindaje de Subsidio (130 kWh) y Eficiencia de Motores", "kwh_sin": 182.5, "kwh_con": 153.3, "ice_sin": 72.0, "cat_sin": "En Transición", "ice_con": 87.2, "cat_con": "Resiliente", "delta_ice": 15.2, "fac_sin": 179962, "fac_con": 145076, "ahorro_mes_cop": 34886, "ahorro_6m_cop": 209316, "ahorro_pct_fac": 19.4, "ahorro_kwh_mes": 29.2, "productos": ["Eficiencia energética (diagnóstico energético profundo)", "Solar"], "accion": "", "prob_mora": 0.219, "riesgo_mora": "Bajo", "alza_cop": 35032, "alza_pct": 24.2, "comp_pct": 99.6, "hora_pico": 20, "kw_pico": 0.406, "kw_pico_ruta": 0.323, "en_riesgo": false}, {"id": "H12", "ice_actual": 77.0, "cat_actual": "Resiliente", "p_ef": 86.6, "p_hor": 65.9, "p_reac": 97.1, "p_pago": 66.7, "pilar_debil": "Hábitos de horario", "cons_mes": 152.2, "pct_pico": 21.2, "multa_reac": 3.4, "vencidas": 0, "puntualidad": 40.0, "grupo": "G3: Picos Resistivos en Hora Pico", "grupo_tec": "G3: Picos Resistivos en Hora Pico", "uso": "Cargas térmicas intermitentes en 18–21h (ducha eléctrica, estufa, plancha, microondas)", "ruta": "R3", "ruta_nombre": "Blindaje de Subsidio (130 kWh) y Eficiencia de Motores", "ruta_tec": "Blindaje de Subsidio (130 kWh) y Eficiencia de Motores", "kwh_sin": 148.8, "kwh_con": 125.0, "ice_sin": 73.1, "cat_sin": "En Transición", "ice_con": 85.0, "cat_con": "Resiliente", "delta_ice": 11.8, "fac_sin": 137213, "fac_con": 112269, "ahorro_mes_cop": 24944, "ahorro_6m_cop": 149663, "ahorro_pct_fac": 18.2, "ahorro_kwh_mes": 23.8, "productos": ["Solar comunitaria (VPP)", "Eficiencia energética (diagnóstico energético profundo)"], "accion": "", "prob_mora": 0.458, "riesgo_mora": "Medio", "alza_cop": 26483, "alza_pct": 23.9, "comp_pct": 94.2, "hora_pico": 11, "kw_pico": 0.332, "kw_pico_ruta": 0.279, "en_riesgo": false}, {"id": "H05", "ice_actual": 80.1, "cat_actual": "Resiliente", "p_ef": 88.3, "p_hor": 82.7, "p_reac": 59.6, "p_pago": 80.3, "pilar_debil": "Calidad de energía", "cons_mes": 110.2, "pct_pico": 19.9, "multa_reac": 13.8, "vencidas": 1, "puntualidad": 81.2, "grupo": "G2: Carga Inductiva y Base Alta", "grupo_tec": "G2: Carga Inductiva y Base Alta", "uso": "Motores/compresores frecuentes (neveras antiguas, lavadoras, ventilación) y consumo base elevado", "ruta": "R6", "ruta_nombre": "Fidelización y Reto Resiliente", "ruta_tec": "Fidelización y Reto Resiliente", "kwh_sin": 143.9, "kwh_con": 136.7, "ice_sin": 74.3, "cat_sin": "En Transición", "ice_con": 81.1, "cat_con": "Resiliente", "delta_ice": 6.8, "fac_sin": 147077, "fac_con": 134870, "ahorro_mes_cop": 12207, "ahorro_6m_cop": 73241, "ahorro_pct_fac": 8.3, "ahorro_kwh_mes": 7.2, "productos": ["EPM a tu puerta", "Energía prepago"], "accion": "", "prob_mora": 0.203, "riesgo_mora": "Bajo", "alza_cop": 28455, "alza_pct": 24.0, "comp_pct": 42.9, "hora_pico": 20, "kw_pico": 0.215, "kw_pico_ruta": 0.202, "en_riesgo": false}, {"id": "H01", "ice_actual": 81.5, "cat_actual": "Resiliente", "p_ef": 97.7, "p_hor": 89.0, "p_reac": 93.6, "p_pago": 58.1, "pilar_debil": "Salud de pago", "cons_mes": 67.7, "pct_pico": 18.7, "multa_reac": 4.4, "vencidas": 2, "puntualidad": 70.0, "grupo": "G4: Uso Doméstico Mixto / Base Moderada", "grupo_tec": "G4: Uso Doméstico Mixto / Base Moderada", "uso": "Combinación equilibrada de refrigeración, iluminación y electrodomésticos cotidianos", "ruta": "R6", "ruta_nombre": "Fidelización y Reto Resiliente", "ruta_tec": "Fidelización y Reto Resiliente", "kwh_sin": 76.2, "kwh_con": 72.4, "ice_sin": 76.3, "cat_sin": "Resiliente", "ice_con": 80.7, "cat_con": "Resiliente", "delta_ice": 4.4, "fac_sin": 71704, "fac_con": 67639, "ahorro_mes_cop": 4065, "ahorro_6m_cop": 24392, "ahorro_pct_fac": 5.7, "ahorro_kwh_mes": 3.8, "productos": ["Energía prepago"], "accion": "", "prob_mora": 0.501, "riesgo_mora": "Medio", "alza_cop": 13381, "alza_pct": 22.9, "comp_pct": 30.4, "hora_pico": 8, "kw_pico": 0.143, "kw_pico_ruta": 0.136, "en_riesgo": true}],
+    monthly: [
         { mes:"2025-04", lbl:"Abr 25", n:6,  ice:89.2, ef:92.9, pago:100.0, good:6,  warn:0,  alert:0 },
         { mes:"2025-05", lbl:"May 25", n:15, ice:81.0, ef:79.9, pago:90.8,  good:12, warn:3,  alert:0 },
         { mes:"2025-06", lbl:"Jun 25", n:15, ice:71.7, ef:66.0, pago:77.1,  good:5,  warn:10, alert:0 },
@@ -2034,14 +2045,8 @@
         { name:"Consumo alto en la madrugada", count:1, pct:4.5, color:"#2684C5", desc:"Hogar H02: el 36,7 % de su consumo sucede entre medianoche y 5 a.m." },
         { name:"Hogar con energía solar", count:1, pct:4.5, color:"#82B926", desc:"Hogar H15: genera energía de día, pero concentra compras nocturnas y recargos técnicos." }
       ],
-      portfolio: [
-        { name:"Energía Prepago", count:14, color:"#006EB6", note:"Control del presupuesto diario y prevención de atrasos" },
-        { name:"Diagnóstico de Eficiencia", count:13, color:"#1B9C5E", note:"Visita técnica para ubicar pérdidas y reducir consumo" },
-        { name:"Solar Comunitaria (VPP)", count:6, color:"#2684C5", note:"Alivio en hora pico sin instalar equipos en casa" },
-        { name:"EPM a tu puerta", count:3, color:"#0D7377", note:"Revisión y mantenimiento de red interna o electrodomésticos" },
-        { name:"Solar y Solar + Baterías", count:2, color:"#82B926", note:"1 hogar candidato a Solar (H18) y 1 a Baterías (H15)" }
-      ]
-    };
+      portfolio: [{"name": "Energía Prepago", "count": 14, "color": "#006EB6", "note": "Control del presupuesto diario y prevención de atrasos"}, {"name": "Diagnóstico de Eficiencia", "count": 13, "color": "#1B9C5E", "note": "Visita técnica para ubicar pérdidas y reducir consumo"}, {"name": "Solar Comunitaria (VPP)", "count": 6, "color": "#2684C5", "note": "Alivio en hora pico sin instalar equipos en casa"}, {"name": "EPM a tu puerta", "count": 3, "color": "#0D7377", "note": "Revisión de red interna o electrodomésticos"}, {"name": "Solar + Baterías", "count": 1, "color": "#82B926", "note": "Almacenar excedentes para la hora pico"}, {"name": "Solar", "count": 1, "color": "#F2B705", "note": "Evaluación de viabilidad solar"}]
+};
 
     // ==================== UTILIDADES DE FORMATO Y SEMÁFORO ====================
     function friendlyStatus(cat) {
@@ -2182,26 +2187,7 @@
     }
 
     // ==================== 3. SELECTOR DE ESCENARIOS EL NIÑO ====================
-    const SCENARIOS = {
-      actual: {
-        good: 4, warn: 15, alert: 3, ice: "66,6",
-        kwh: "Consumo estimado: 3.293,5 kWh/mes",
-        sub: "Situación actual observada antes de un evento de El Niño",
-        hl: "Hoy 18 de 22 hogares están en «No te confíes!» o «Pilas!» — alta vulnerabilidad ante alzas."
-      },
-      sin: {
-        good: 2, warn: 16, alert: 4, ice: "63,4",
-        kwh: "Consumo simulado: 3.281,8 kWh/mes (+8 % choque)",
-        sub: "Escenario El Niño sin acompañamiento (+8 % demanda y +25 % tarifa)",
-        hl: "Sin acompañamiento, los hogares en «Vas bien!» caen a la mitad (solo 2) y suben a 4 en «Pilas!»."
-      },
-      con: {
-        good: 18, warn: 4, alert: 0, ice: "78,1",
-        kwh: "Consumo simulado: 2.908,2 kWh/mes (-11,4 %)",
-        sub: "Escenario El Niño activando las Rutas EPM personalizadas por hogar",
-        hl: "Con acompañamiento personalizado, ningún hogar queda en «Pilas!» y 18 alcanzan «Vas bien!»."
-      }
-    };
+    const SCENARIOS = {"actual": {"good": 4, "warn": 15, "alert": 3, "ice": "66,6", "kwh": "Promedio histórico: 3.293,5 kWh/mes (22 hogares)", "sub": "Situación actual observada antes de un evento de El Niño", "hl": "Hoy 18 de 22 hogares están en «No te confíes!» o «Pilas!»: alta vulnerabilidad ante alzas."}, "sin": {"good": 2, "warn": 16, "alert": 4, "ice": "63,4", "kwh": "Simulado (base GRU 24 h, choque +8 %): 3.281,8 kWh/mes", "sub": "Escenario El Niño sin acompañamiento (+8 % demanda y +25 % tarifa)", "hl": "Sin acompañamiento, «Vas bien!» cae de 4 a 2 y «Pilas!» sube a 4."}, "con": {"good": 18, "warn": 4, "alert": 0, "ice": "78,1", "kwh": "Simulado con ruta: 2,908,2 kWh/mes (-11.4 %)", "sub": "Escenario El Niño activando las Rutas EPM personalizadas por hogar", "hl": "Con ruta, 18 hogares quedan en «Vas bien!» y 0 en «Pilas!»."}};
 
     function updateScenario(key) {
       const s = SCENARIOS[key];
@@ -2483,7 +2469,7 @@
           </div>
         </div>
 
-        <!-- Ruta y Productos recomendados -->
+        ${fichaExtra(h)}<!-- Ruta y Productos recomendados -->
         <div style="padding-top:12px; border-top:1px solid var(--border-soft);">
           <div style="font-size:0.8rem; font-weight:700; color:var(--text-primary); margin-bottom:6px;">
             ${h.ruta}: ${h.ruta_nombre}
@@ -2514,7 +2500,51 @@
       document.getElementById("hogares").scrollIntoView({ behavior: "smooth" });
     }
 
-    // ==================== EVENTOS E INTERACTIVIDAD ====================
+    
+
+
+
+
+
+
+
+
+
+
+
+/*GEN*/
+const EXTRA = {"glob": {"hogares": 22, "hora_punta_coincidente": 20.0, "demanda_punta_sin_ruta_kW": 7.054, "demanda_punta_con_ruta_kW": 5.372, "kW_evitados_en_punta": 1.682, "pct_reduccion_en_punta": 23.8, "hora_de_mayor_kW_evitado": 20.0, "factor_coincidencia_punta": 0.845, "kW_evitado_en_punta_por_hogar": 0.0765, "ahorro_kwh_mes": 373.6, "ahorro_gwh_6_meses": 0.0022416, "ahorro_kwh_mes_por_hogar": 16.98, "clientes_en_riesgo_alza_tarifaria": 8.0, "pct_clientes_en_riesgo": 36.4, "pct_en_riesgo_IC95_inf": 19.7, "pct_en_riesgo_IC95_sup": 57.0, "alza_tarifaria_prom_pct": 23.9, "alza_tarifaria_cop_mes_prom_en_riesgo": 30383.0, "pct_alza_compensada_ruta_en_riesgo": 92.2}, "horas": [{"hora": 0, "kW_sin_ruta": 4.614, "kW_con_ruta": 4.099, "kW_evitado": 0.514}, {"hora": 1, "kW_sin_ruta": 3.812, "kW_con_ruta": 3.385, "kW_evitado": 0.427}, {"hora": 2, "kW_sin_ruta": 3.337, "kW_con_ruta": 2.961, "kW_evitado": 0.376}, {"hora": 3, "kW_sin_ruta": 3.062, "kW_con_ruta": 2.715, "kW_evitado": 0.347}, {"hora": 4, "kW_sin_ruta": 2.849, "kW_con_ruta": 2.527, "kW_evitado": 0.322}, {"hora": 5, "kW_sin_ruta": 2.96, "kW_con_ruta": 2.621, "kW_evitado": 0.339}, {"hora": 6, "kW_sin_ruta": 3.741, "kW_con_ruta": 3.34, "kW_evitado": 0.401}, {"hora": 7, "kW_sin_ruta": 3.974, "kW_con_ruta": 3.519, "kW_evitado": 0.455}, {"hora": 8, "kW_sin_ruta": 4.081, "kW_con_ruta": 3.599, "kW_evitado": 0.482}, {"hora": 9, "kW_sin_ruta": 4.677, "kW_con_ruta": 4.112, "kW_evitado": 0.565}, {"hora": 10, "kW_sin_ruta": 5.533, "kW_con_ruta": 4.862, "kW_evitado": 0.671}, {"hora": 11, "kW_sin_ruta": 5.623, "kW_con_ruta": 4.936, "kW_evitado": 0.687}, {"hora": 12, "kW_sin_ruta": 5.563, "kW_con_ruta": 4.895, "kW_evitado": 0.668}, {"hora": 13, "kW_sin_ruta": 5.899, "kW_con_ruta": 5.193, "kW_evitado": 0.706}, {"hora": 14, "kW_sin_ruta": 5.779, "kW_con_ruta": 5.098, "kW_evitado": 0.681}, {"hora": 15, "kW_sin_ruta": 5.345, "kW_con_ruta": 4.722, "kW_evitado": 0.624}, {"hora": 16, "kW_sin_ruta": 5.068, "kW_con_ruta": 4.478, "kW_evitado": 0.591}, {"hora": 17, "kW_sin_ruta": 5.103, "kW_con_ruta": 4.513, "kW_evitado": 0.589}, {"hora": 18, "kW_sin_ruta": 5.413, "kW_con_ruta": 4.118, "kW_evitado": 1.296}, {"hora": 19, "kW_sin_ruta": 6.503, "kW_con_ruta": 4.943, "kW_evitado": 1.559}, {"hora": 20, "kW_sin_ruta": 7.054, "kW_con_ruta": 5.372, "kW_evitado": 1.682}, {"hora": 21, "kW_sin_ruta": 7.046, "kW_con_ruta": 5.367, "kW_evitado": 1.678}, {"hora": 22, "kW_sin_ruta": 6.725, "kW_con_ruta": 5.973, "kW_evitado": 0.752}, {"hora": 23, "kW_sin_ruta": 5.975, "kW_con_ruta": 5.303, "kW_evitado": 0.672}], "esc": [{"adopcion": 0.01, "factor_representatividad": 0.5, "clientes_con_ruta": 28352, "MW_evitados_en_punta": 1.08, "GWh_ahorrados_6_meses": 1.44, "clientes_en_riesgo_central": 1031014, "clientes_en_riesgo_IC95_inf": 559487, "clientes_en_riesgo_IC95_sup": 1617494}, {"adopcion": 0.01, "factor_representatividad": 1.0, "clientes_con_ruta": 28352, "MW_evitados_en_punta": 2.17, "GWh_ahorrados_6_meses": 2.89, "clientes_en_riesgo_central": 1031014, "clientes_en_riesgo_IC95_inf": 559487, "clientes_en_riesgo_IC95_sup": 1617494}, {"adopcion": 0.05, "factor_representatividad": 0.5, "clientes_con_ruta": 141764, "MW_evitados_en_punta": 5.42, "GWh_ahorrados_6_meses": 7.22, "clientes_en_riesgo_central": 1031014, "clientes_en_riesgo_IC95_inf": 559487, "clientes_en_riesgo_IC95_sup": 1617494}, {"adopcion": 0.05, "factor_representatividad": 1.0, "clientes_con_ruta": 141764, "MW_evitados_en_punta": 10.84, "GWh_ahorrados_6_meses": 14.44, "clientes_en_riesgo_central": 1031014, "clientes_en_riesgo_IC95_inf": 559487, "clientes_en_riesgo_IC95_sup": 1617494}, {"adopcion": 0.1, "factor_representatividad": 0.5, "clientes_con_ruta": 283529, "MW_evitados_en_punta": 10.84, "GWh_ahorrados_6_meses": 14.44, "clientes_en_riesgo_central": 1031014, "clientes_en_riesgo_IC95_inf": 559487, "clientes_en_riesgo_IC95_sup": 1617494}, {"adopcion": 0.1, "factor_representatividad": 1.0, "clientes_con_ruta": 283529, "MW_evitados_en_punta": 21.68, "GWh_ahorrados_6_meses": 28.89, "clientes_en_riesgo_central": 1031014, "clientes_en_riesgo_IC95_inf": 559487, "clientes_en_riesgo_IC95_sup": 1617494}, {"adopcion": 0.25, "factor_representatividad": 0.5, "clientes_con_ruta": 708822, "MW_evitados_en_punta": 27.1, "GWh_ahorrados_6_meses": 36.11, "clientes_en_riesgo_central": 1031014, "clientes_en_riesgo_IC95_inf": 559487, "clientes_en_riesgo_IC95_sup": 1617494}, {"adopcion": 0.25, "factor_representatividad": 1.0, "clientes_con_ruta": 708822, "MW_evitados_en_punta": 54.2, "GWh_ahorrados_6_meses": 72.22, "clientes_en_riesgo_central": 1031014, "clientes_en_riesgo_IC95_inf": 559487, "clientes_en_riesgo_IC95_sup": 1617494}], "metr": [{"validacion": "Temporal (entrena < 2026-03, prueba >= 2026-03)", "modelo": "Regresión logística", "AUC": 0.83, "AUC_IC95_inf": 0.68, "AUC_IC95_sup": 0.93}, {"validacion": "Temporal (entrena < 2026-03, prueba >= 2026-03)", "modelo": "Gradient boosting", "AUC": 0.68, "AUC_IC95_inf": 0.52, "AUC_IC95_sup": 0.81}, {"validacion": "Temporal (entrena < 2026-03, prueba >= 2026-03)", "modelo": "Baseline regla (abiertas + tasa previa)", "AUC": 0.84, "AUC_IC95_inf": 0.69, "AUC_IC95_sup": 0.94}, {"validacion": "CV agrupada por hogar (5 folds)", "modelo": "Regresión logística", "AUC": 0.71, "AUC_IC95_inf": 0.59, "AUC_IC95_sup": 0.79}, {"validacion": "CV agrupada por hogar (5 folds)", "modelo": "Gradient boosting", "AUC": 0.75, "AUC_IC95_inf": 0.63, "AUC_IC95_sup": 0.84}, {"validacion": "CV agrupada por hogar (5 folds)", "modelo": "Baseline regla (abiertas + tasa previa)", "AUC": 0.71, "AUC_IC95_inf": 0.57, "AUC_IC95_sup": 0.79}, {"validacion": "Temporal (entrena < 2026-03, prueba >= 2026-03)", "modelo": "Regresión logística + monto, AMI y reactiva", "AUC": 0.83, "AUC_IC95_inf": 0.68, "AUC_IC95_sup": 0.92}, {"validacion": "CV agrupada por hogar (5 folds)", "modelo": "Regresión logística + monto, AMI y reactiva", "AUC": 0.71, "AUC_IC95_inf": 0.6, "AUC_IC95_sup": 0.79}], "coef": [{"variable": "tasa_tarde_previa", "coef_estandarizado": 0.58, "odds_ratio_por_1sd": 1.78}, {"variable": "n_abiertas_vencidas", "coef_estandarizado": 0.54, "odds_ratio_por_1sd": 1.71}, {"variable": "tiene_intereses_mora", "coef_estandarizado": 0.34, "odds_ratio_por_1sd": 1.4}], "filtro": {"facturas_totales": 345, "excluidas_canceladas": 27, "excluidas_pendiente_con_fecha_pago": 4, "excluidas_no_maduras_a_fecha_corte": 21, "facturas_modelables": 293}, "mora": [{"id": "H15", "p": 0.99, "n": "Alto", "v": 14}, {"id": "H02", "p": 0.904, "n": "Alto", "v": 4}, {"id": "H22", "p": 0.776, "n": "Alto", "v": 1}, {"id": "H19", "p": 0.699, "n": "Alto", "v": 1}, {"id": "H06", "p": 0.699, "n": "Alto", "v": 1}, {"id": "H16", "p": 0.647, "n": "Medio", "v": 0}, {"id": "H21", "p": 0.563, "n": "Medio", "v": 3}, {"id": "H01", "p": 0.501, "n": "Medio", "v": 2}, {"id": "H09", "p": 0.49, "n": "Medio", "v": 1}, {"id": "H08", "p": 0.485, "n": "Medio", "v": 0}, {"id": "H12", "p": 0.458, "n": "Medio", "v": 0}, {"id": "H04", "p": 0.441, "n": "Medio", "v": 0}, {"id": "H03", "p": 0.438, "n": "Medio", "v": 2}, {"id": "H20", "p": 0.366, "n": "Medio", "v": 1}, {"id": "H13", "p": 0.247, "n": "Bajo", "v": 0}, {"id": "H10", "p": 0.242, "n": "Bajo", "v": 0}, {"id": "H07", "p": 0.226, "n": "Bajo", "v": 0}, {"id": "H14", "p": 0.222, "n": "Bajo", "v": 1}, {"id": "H11", "p": 0.222, "n": "Bajo", "v": 0}, {"id": "H18", "p": 0.219, "n": "Bajo", "v": 0}, {"id": "H17", "p": 0.206, "n": "Bajo", "v": 0}, {"id": "H05", "p": 0.203, "n": "Bajo", "v": 1}]};
+const pc1 = v => (v*100).toFixed(0)+" %", n0 = v => Math.round(v).toLocaleString("es-CO"), n1 = v => v.toLocaleString("es-CO",{maximumFractionDigits:1}), n2 = v => v.toLocaleString("es-CO",{maximumFractionDigits:2}), a2 = v => v.toFixed(2).replace(".",",");
+function renderPago(){
+  document.getElementById("pgN").textContent = EXTRA.filtro.facturas_modeladas || 293;
+  document.getElementById("pgMetrics").innerHTML = EXTRA.metr.map(m=>`<div style="margin:9px 0"><div style="display:flex;justify-content:space-between;font-size:.8rem"><span>${m.modelo} <span style="color:var(--text-secondary)">· ${m.validacion.startsWith("Temporal")?"temporal":"hogares no vistos"}</span></span><strong>${a2(m.AUC)} (${a2(m.AUC_IC95_inf)}–${a2(m.AUC_IC95_sup)})</strong></div><div class="bar-track" style="height:7px"><div class="bar-fill" style="width:${m.AUC*100}%;background:${m.modelo.startsWith("Regresión logística")&&!m.modelo.includes("+")?"#0D7377":"#9BA7A3"}"></div></div></div>`).join("");
+  document.getElementById("pgCoef").innerHTML = EXTRA.coef.map(c=>`<div style="display:flex;justify-content:space-between;font-size:.82rem;margin:6px 0"><span>${c.variable.replace(/_/g," ")}</span><strong>odds ×${a2(c.odds_ratio_por_1sd)} por 1 DE</strong></div>`).join("");
+  document.getElementById("pgHomes").innerHTML = EXTRA.mora.map(m=>{const col=m.p>=.5?"#D9532F":m.p>=.25?"#F2B705":"#1B9C5E";return `<div style="cursor:pointer;margin:7px 0" onclick="selectHome('${m.id}');document.getElementById('hogares').scrollIntoView({behavior:'smooth'})"><div style="display:flex;justify-content:space-between;font-size:.82rem"><span><span class="home-id-badge">${m.id}</span> ${m.n}</span><strong>${pc1(m.p)}</strong></div><div class="bar-track" style="height:7px"><div class="bar-fill" style="width:${m.p*100}%;background:${col}"></div></div></div>`}).join("");
+}
+function renderAporte(){
+  const g=EXTRA.glob, k=(l,v,s)=>`<div class="mini-stat"><div class="mini-stat-label">${l}</div><div class="mini-stat-val">${v}</div><div style="font-size:.74rem;color:var(--text-secondary)">${s}</div></div>`;
+  const e=EXTRA.esc.find(x=>x.adopcion==0.10&&x.factor_representatividad==1.0);
+  document.getElementById("apKpis").innerHTML = k("kW evitados en punta ("+g.hora_punta_coincidente+":00)",n2(g.kW_evitados_en_punta)+" <span>kW</span>",`${n2(g.demanda_punta_sin_ruta_kW)} → ${n2(g.demanda_punta_con_ruta_kW)} kW (−${n1(g.pct_reduccion_en_punta)} %)`)
+   + k("Ahorro de energía",n1(g.ahorro_kwh_mes)+" <span>kWh/mes</span>",`${g.ahorro_gwh_6_meses.toLocaleString("es-CO",{maximumFractionDigits:5})} GWh en 6 meses`)
+   + k("Clientes en riesgo por alza",g.clientes_en_riesgo_alza_tarifaria+" <span>de 22</span>",`${n1(g.pct_clientes_en_riesgo)} % (IC 95 % ${n0(g.pct_en_riesgo_IC95_inf)}–${n0(g.pct_en_riesgo_IC95_sup)} %)`)
+   + k("Si EPM adopta al 10 %",n1(e.MW_evitados_en_punta)+" <span>MW</span>",`${n1(e.GWh_ahorrados_6_meses)} GWh en 6 meses · supuesto`);
+  const mx=Math.max(...EXTRA.horas.map(h=>h.kW_sin_ruta));
+  document.getElementById("apHoras").innerHTML = '<div style="display:flex;align-items:flex-end;gap:3px;height:130px">'+EXTRA.horas.map(h=>`<div title="${h.hora}:00 · sin ruta ${h.kW_sin_ruta} kW, con ruta ${h.kW_con_ruta} kW" style="flex:1;position:relative;height:100%"><div style="position:absolute;bottom:0;width:100%;height:${h.kW_sin_ruta/mx*100}%;background:${h.hora==g.hora_punta_coincidente?"#D9532F":"#C9D3D0"};border-radius:3px 3px 0 0"></div><div style="position:absolute;bottom:0;width:100%;height:${h.kW_con_ruta/mx*100}%;background:#0D7377;border-radius:3px 3px 0 0;opacity:.85"></div></div>`).join("")+'</div><div style="display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-secondary)"><span>0 h</span><span>12 h</span><span>23 h</span></div><div style="font-size:.76rem;margin-top:6px"><span style="color:#D9532F">■</span> sin ruta (punta) &nbsp;<span style="color:#0D7377">■</span> con ruta</div>';
+  document.getElementById("apEsc").innerHTML = '<table style="width:100%;font-size:.8rem;border-collapse:collapse"><tr style="text-align:left;color:var(--text-secondary)"><th>Adopción</th><th>Repres.</th><th>MW punta</th><th>GWh 6 m</th></tr>'+EXTRA.esc.map(r=>`<tr><td>${pc1(r.adopcion)}</td><td>${r.factor_representatividad}</td><td><strong>${n1(r.MW_evitados_en_punta)}</strong></td><td>${n1(r.GWh_ahorrados_6_meses)}</td></tr>`).join("")+'</table><p style="font-size:.74rem;color:var(--text-secondary);margin-top:8px">Base: 2.835.290 usuarios de energía de EPM (cierre 2023, energiaestrategica.com, consultada 2-dic-2026). Representatividad 0,5–1,0 y adopción son supuestos.</p>';
+}
+function fichaExtra(h){
+  const rc=h.riesgo_mora==="Alto"?"#D9532F":h.riesgo_mora==="Medio"?"#F2B705":"#1B9C5E";
+  return `<div class="mini-stat-grid" style="margin-bottom:14px"><div class="mini-stat"><div class="mini-stat-label">Prob. de mora (modelo)</div><div class="mini-stat-val" style="color:${rc}">${pc1(h.prob_mora)} <span>${h.riesgo_mora}</span></div></div>
+  <div class="mini-stat"><div class="mini-stat-label">Alza El Niño sin ruta</div><div class="mini-stat-val">+${fmtCOP(h.alza_cop)} <span>/mes (+${fmtNum(h.alza_pct)}%)</span></div></div>
+  <div class="mini-stat"><div class="mini-stat-label">Ahorro de energía con ruta</div><div class="mini-stat-val" style="color:var(--emerald)">${fmtNum(h.ahorro_kwh_mes)} <span>kWh/mes</span></div></div>
+  <div class="mini-stat"><div class="mini-stat-label">Pico propio · kW evitado</div><div class="mini-stat-val">${h.hora_pico}:00 <span>${a2(h.kw_pico)} → ${a2(h.kw_pico_ruta)} kW</span></div></div></div>
+  ${h.en_riesgo?'<div style="font-size:.8rem;padding:8px 10px;border-radius:10px;background:rgba(217,83,47,.09);margin-bottom:12px"><strong>Cliente en riesgo por alza tarifaria</strong> (P(mora) ≥ 50 %). La ruta compensa el '+fmtNum(h.comp_pct,0)+' % del alza.</div>':''}
+  <div style="font-size:.78rem;color:var(--text-secondary);margin-bottom:12px"><strong>Señal de uso (inferencia, no certeza):</strong> ${h.uso}</div>
+  <div style="font-size:.78rem;color:var(--text-secondary);margin-bottom:12px">Ruta técnica: ${h.ruta_tec}</div>
+  <a href="outputs/fichas/fichas_hogares.html#${h.id}" target="_blank" style="font-size:.8rem;font-weight:700;color:var(--teal)">Abrir ficha imprimible / PDF de ${h.id} &rarr;</a>`;
+}
+/*/GEN*/
+// ==================== EVENTOS E INTERACTIVIDAD ====================
     document.querySelectorAll("#trendRangeTabs .pill-tab").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#trendRangeTabs .pill-tab").forEach(b => b.classList.remove("active"));
@@ -2569,7 +2599,7 @@
     });
 
     // Barra de progreso y resaltado de sección activa al hacer scroll
-    const sectionIds = ["resumen", "perfiles", "semaforo", "nino", "portafolio", "hogares"];
+    const sectionIds = ["resumen", "perfiles", "semaforo", "pago", "nino", "portafolio", "hogares"];
     window.addEventListener("scroll", () => {
       const h = document.documentElement;
       const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
@@ -2592,7 +2622,7 @@
     renderDumbbell();
     renderRoutesChart();
     renderPortfolioBars();
-    selectHome("H15");
+    renderPago(); renderAporte(); selectHome("H15");
   </script>
 </body>
 </html>

@@ -163,12 +163,15 @@ de filas ni por similitud aproximada de fechas. La suma `due_date + days`
 sugiere el 14 de septiembre de 2026 como corte común de las 32 filas, pero los
 archivos no contienen una fecha de corte explícita que lo confirme.
 
-**Conclusión:** por ahora, salud de pago se presenta como diagnóstico
-retrospectivo. Un modelo supervisado defendible requiere una llave `id_bill`
+**Conclusión de la auditoría:** el pilar de salud de pago del ICE es un
+diagnóstico retrospectivo. El modelo supervisado de mora (`modelo_salud_pago.py`,
+verificable en `docs/salud_pago_y_aporte_nino.md`: AUC 0,83 temporal y 0,71 en
+hogares no vistos, IC 95 % amplios) se construyó con los supuestos allí
+declarados. Para volverlo plenamente defendible hacen falta una llave `id_bill`
 compartida, fecha de extracción y estados históricos, reglas explícitas de
 objetivo y maduración (incluidas cancelaciones y pendientes), resolución de
 fechas/estados inconsistentes, variables disponibles en el momento de
 predicción y más hogares y periodos. La evaluación futura debe ser temporal,
 evitar mezclar facturas del mismo hogar entre particiones cuando se mida
 generalización a hogares nuevos y no usar variables posteriores al resultado.
-No se reportan métricas de un modelo.
+Las métricas del modelo supervisado se reportan en `pago_modelo_metricas.csv`.
