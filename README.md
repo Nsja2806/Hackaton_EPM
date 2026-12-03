@@ -35,7 +35,7 @@ Cada script también corre solo (`python src/modelo_salud_pago.py --datos data`)
 
 ## Uso de inteligencia artificial
 
-Para ser transparentes, usamos IA como apoyo en este trabajo. La principal herramienta fue **Claude (Anthropic)**, con la que:
+Para ser transparentes, usamos IA como apoyo en este trabajo. Las principales herramientas fueron **Claude (Anthropic)** y **Gemini (Google)**, con la que:
 
 - revisamos si el trabajo cumple los 5 retos y los 6 entregables, y buscamos contradicciones entre el código, los reportes y el dashboard;
 - actualizamos el dashboard (salud de pago, aporte ante El Niño, ficha por hogar) y escribimos `src/generar_dashboard_y_fichas.py`;
